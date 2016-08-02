@@ -1,0 +1,294 @@
+a100
+
+African proverb: "If you want to go fast, go alone. If you want to go far, go together."
+
+Make sure all test instances are made as intended
+
+Create batch scripts for each type
+batch_empty_square
+batch_grid
+batch_random
+batch_straight
+batch_test
+batch_tsplib
+
+Do I have a process that creates TSP instances?? NO!
+<-- New project! tsp_instance_generator
+<-- To create random instances in any bounding box
+<-- Square instances, straight lines, L-shaped instances, empty square
+<-- Generated 20 random instances for n = { 3 - 50 } increments of one
+<-- This isn't done. Need to create square, straight, L-shaped, and empty square still
+<-- Try creating different instances using different original bounding box sizes
+
+Need a script that tries to solve an instance using each different caching strategy
+
+Need to create a new github repo to the tsp generator and synch up all repositories
+
+Problem portalizing ulysses22
+Path anomaly on straight_line_10
+Program hangs up on test_case30, test_case40
+
+Also, want to add checks which ensure that no node contains zero data points
+
+Might want best distance stored with 4 bytes instead of 8
+
+Check out the book about 100 years of wisdom listed on ted.com
+
+The are unsolvable instances and maybe having different partition policies might help
+<-- Want ability to alternate partition direction
+<-- this looks more difficult than I first thought: currently orientation is determined in portalize.c, which is the wrong place!!
+<-- Remove ROOT_NODE as possible orientation
+<-- Resolve partition policies: alternate directions, cut longer dimension. Those both determine the direction. 
+<-- Bounding box of points determines the position of the cut.
+<-- Partitioning is broken!
+<-- I found out why the instance pr226 isn't being solved: it's because the outer loop isn't even entered once!
+<-- This is because partitioning doesn't set the orientation of the root node properly.
+<-- Something is wrong with solving. I need to find the smallest instance that doesn't work right. 
+<-- Currently, the smallest instance that has a problem is tsp225
+<-- Need debugging tool for looking at the details of a partition: bounding box, num top, num right, num bottom, num left, orientation
+
+Test a100 for size of largest instances solvable, and special/edge cases <-- IMPORTANT
+
+What are the constraints for table size and queue size in LRU?? <-- IMPORTANT
+
+Check and describe the format of the tspr file format: optionally have points for graphing <-- check if this is done
+
+Need ability to write results in batch mode in order to save to csv file  <-- IMPORTANT: is there a batch solver for a100?
+
+Need ability to write results in batch mode for other optimization problems <-- IMPORTANT
+
+Ensure cache doesn't allow illegal keys <-- IMPORTANT
+
+Synchronize github repos to Owl's Nest <-- IMPORTANT
+
+Run Concorde on Owl's Nest <-- IMPORTANT
+
+Add parameters to cache_eviction_analyzer: -p [generate, analyze, both], -i <input file name>  <-- IMPORTANT
+
+Add README files to various part of misc_phd <-- IMPORTANT
+
+Begin describing various parts of thesis <-- IMPORTANT: remember to include the prelim content
+
+Tests should output their results to files <-- maybe wait on this
+
+File extensions: tsp, tspr, lcss, lcssr, tsp.opt.tour. tsp.concorde.tour <-- maybe wait on this
+
+Ensure cache doesn't allow inserting item already present <-- not sure how important, ask Beigel
+
+Add demo.sh to selected projects <-- maybe wait on this
+
+Need to be able to pass caching options through to any optimization problem at command line <-- maybe wait on this & not necessarily true maybe
+
+See Knuth Volume 4A about bin packing <-- ask Beigel why
+
+=========================================================================================================================
+                                      D O N E
+=========================================================================================================================
+
+Still getting anomalies involving the path overlapping on a partition border, despite whether or not each leaf node has zero 
+data points, and despite whether all path points are rescaled
+<-- We need to stop considering such paths as anomalies, so when verifying a path, if such a segment is encountered that length
+<-- should offset the length, but this won't work, because it isn't clear how to determine which ones should count towards that offset.
+
+Major conceptual flaw in program design has just been discovered! Get path does not do what it is supposed to.
+Get_path does not get the best path!
+<-- To debug this I'll record during get_best_distance the best i, j, and k at every subproblem and compare it to that obtained during
+<-- get best path
+<-- Check that path length is the same as the calculated length
+<-- Did this both for the leaf level and for every subproblem
+
+Is it necessary to sort the points during portalize? Yes, because of the way in which indices are used with schemas
+
+
+There seems to be some sort of round off error, and it doesn't seem to depend on the scaling factor
+<-- I think I've located the bug. The cost obtained by get_best_distance is the same as that of the constructed
+<-- path when memoization is off. I think the problem lies with how I convert subproblems into cached data
+<-- Now I have to check the memo_tables function generate_key actually generates unique keys.
+<-- Plus, I want to write a test which calls set_table_cost and get_table_cost to make sure that works as well
+<-- For every subproblem, save the indices corresponding to the best distance and save the best distance as 
+<-- calculated by best distance. Then get the segments inside that partition and sum up their distances to make
+<-- sure the two are equal.
+<-- I'm adding a struct subproblem to every node in order make this verification easier, but I'm worried 
+<-- about slowing down the runtime performance, so maybe at some point I should add a define statement to 
+<-- disable that code.
+
+Portalization is wrong now. It incorrectly sets portals along outside borders
+
+Add the ability to rescale everything even after portalizing to ensure a minimum distance between all path points
+<-- Did this but it doesn't seem to affect the anomalies
+
+Need to allow batch solving to detect problems across several cases
+<-- columns to write: 
+Name, time, best dist, path len, tour len, a100 len, concorde len, opt len, cache misses, cache reads, reread misses, rereads, path anomalies, 
+
+Create test for generate key
+<-- seems to work but not quite that fast
+<-- done
+
+Path points must all be integers!
+Tour length and path length should be integers
+Concorde tour, optimal tour, and arora tour of original points can be floating point
+        double                                      a100_tour_length;
+        double                                      concorde_tour_length;
+        double                                      optimal_tour_length;        
+        int64_t                                     arora_path_length;
+        int64_t                                     arora_tour_length;
+
+Want ability to set root_best_i & root_best_j to avoid finding best cost when desired
+
+Beigel wants further testing about points in a line
+
+Problem: when solving ulysses22 a100 takes longer via non-memo than via linear probe hashing
+<-- hashing_test_read_write_delete is broken, first off due to the input file being in the wrong place (easy fix)
+<-- linear probe test 3 byte key 9 byte value - PASSED!
+<-- linear probe test fill table - PASSED!
+<-- might be a problem with memo_tables, where the key is created
+<-- currently key is eight bytes, but I think it should be ten bytes, ie. 2 bytes for partition number and 8 bytes for schema
+<-- how to create a ten byte key: discussed with Beigel about generating the key twice, passing a parameter to the key generation etc.
+<-- done
+
+Write to file: OPTIMAL_TOUR if an optimal tour is available <-- check if this is done
+
+Write to file: CONCORDE_TOUR if a Concorde tour is available <-- check if this is done
+
+Doesn't solve ulysses22 <-- IMPORTANT
+<-- seems to be a problem with get_path and it happens at several cases in get path
+<-- found it! it's a problem with portals to skip k and portals to skip j
+<-- These limit how many portals will be skipped, but they shouldn't make a loop completely get skipped
+<-- edge cases need to be set and tested
+<-- Each loop must execute at least once
+<-- Maybe it's a problem with portalization
+<-- Would be nice to have some way of viewing portalization without solving the instance: like a flag for get_distance & get_path
+<-- It seems to solve ulysses22 now: I added checks to see whether a valid distance has been found after get_best_distance finishes
+
+Add flag to decide whether or not to get best distance and/or get best path, so that graphing data can be produced for debugging
+<--   --do_not_solve  --do_not_find_tour
+
+Graphing doesn't work, in particular optimal tour & probably concorde tour too
+<-- but now it solves ulysses22
+<-- graphing seems to work now
+
+LRU has problems, should check table size & queue size, also which collision resolution policies are best? 
+<-- write_lru called delete instead of delete_
+
+Need to run all tests on lru now. List them:
+lru_test
+lru_test_evicts_least_recently_used
+lru_test_retrieves_written_items
+
+lru_test_retrieves_written_items doesn't run
+<-- doesn't find lcss_input_sequence
+<-- now it finds it but test runs with zero successes
+<-- This test needs to be reworked to read in its parameters from file
+<-- Maybe contains() doesn't work
+<-- contains_linear_probe_with_deletions doesn't have an implementation!!!
+<-- in debugging memo.c, certain code that was commented out isn't valid anymore
+<-- key ff ff 0 0 does not get written to the cache, but this is a known limitation of the cache
+<-- The test should be modified to reflect this: I modified it to skip keys with highest order byte 
+<-- equal to ff or fe and now it works
+
+
+lru_test_evicts_least_recently_used doesn't run
+<-- doesn't find lru_accesses because I've evidently moved it. But where?!
+<-- I think I changed the naming scheme, so I need to sort that first
+<-- moved lru_accesses to misc_phd/input/operation_sequences and now this test runs
+
+What does lru_accesses contain?
+table size
+queue size
+operation, position, key, access time
+
+lru_test2 doesn't run
+<-- copying generated key is failing 
+
+lru_test doesn't run
+<-- copying generated key is failing: k[j] = k+j
+
+LRU tests fail!! <-- rebuild threshold wasn't calculated properly
+
+Where are the tests for LRU? <-- They're in lcss100
+
+Make sure parse options works the same way accros all projects (use lcss_batch_solver as guide) <-- check if this is done
+a100: YES
+arora_tsp_schema_table_generator: No Options
+cache_eviction_analyzer: YES
+indexed_skiplist: No Options
+lcss100: YES
+lcss_batch_solver: No Options
+lcss_instance_generator: No Options
+memo100: YES
+
+Write to file: ARORA_TOUR
+
+Jave graphing app doesn't have choice: ARORA_TOUR in initial dialogue window
+
+Java graphing app writes weird green line
+
+4/11/16: graphs arora path now and partitions correctly {
+    Currently tspr file has header ARORA_TOUR for what should be ARORA_PATH
+
+    First count partitions, then load an array of struct integer_box
+    Already have set_partition so use that to load array of partitions
+
+    a100 doesn't write partitions correctly. Number of partitions is not equal to the number that are actually written.
+    And maybe the partitions themselves aren't correct
+
+    a100 doesn't write arora tour in correct order
+    int16_t * instance.shortest_path_ARORA[instance.num_shortest_path_points] has the Arora "path" loaded in solve_arora.c
+    Need to get tour and path: print out indices of both
+
+    Finish writing points off Arora Tour: order is wrong and java app doesn't read them properly
+
+    bring back the ability to write points for graphing to tspr file---> bring back array of partitions or recursively write them
+    Fix Java graphing app to account for new format
+}
+
+need ability to toggle the writing of points for graphing to tspr file via command line options
+-write_graphing_data
+
+need to be able to pass caching options through to a100 at command line
+
+Make sure tests work for input and output files being located in the misc_phd folder
+
+Where to list all tests? in run.sh for now
+
+How can I easily rerun all tests and make sure they all work properly? echo expected length and visually inspect for now
+
+Make sure a100 looks for an optimal tour
+
+scripts now refer to proper location for instances
+
+top_portals_to_skip & portals_to_skio robust and parametrized
+
+Parse options the right way, eg. -f <../filename>
+
+Neet to put output directory setting in one place
+
+Need to make sure a100 output's its results into the proper location in the misc_phd location
+
+Which copyright/protections/licenses should I apply to each module? Dave says, BSD, Apache, GPL
+
+weird error in solving test-3-001.tsp: top portals to skip was set to 2 and small instance
+
+Change schema tables to landscape and portrait
+schema tables: landscape and portrait
+How many projects are affected? 2
+arora_tsp_schema_table_generator: YES
+a100: YES
+remove schema_table_right_above.c/h
+remove schema_table_right_right.c/h
+add schema_table_portrait.c/h
+add schema_table_landscape.c/h
+Arora_TSP_Path_Viewer: NO
+cache_eviction_analyzer: NO
+hashing: NO
+indexed_skiplist: NO
+lcss100: NO
+lcss_batch_solver: NO
+lcss_instance_generator: NO
+memo100: NO
+memoization: NO
+misc_phd: NO
+random: NO
+statistics: NO
+
