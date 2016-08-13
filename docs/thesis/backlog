@@ -1,63 +1,37 @@
 a100
 
-African proverb: "If you want to go fast, go alone. If you want to go far, go together."
+Spend Fri, Aug 12, 2016 making sure a100 works solidly
+<-- run all batches with verify and careful modes on, plus remove short circuit and quick solve options
+<-- refactor and improve code, clean up everything, then rerun all batches
+<-- Replace bubblesort with insertion_sort
+<-- What other options must be refactored or added?
+<-- key generation: two modes? Small and large?
+<-- Must clean up memo_tables!!!
+<-- Ensure cache doesn't allow illegal keys <-- IMPORTANT
+<-- What to do with estimate of number of subproblems?
+<-- What is performance for all batches?
 
-Make sure all test instances are made as intended
 
-Create batch scripts for each type
-batch_empty_square
-batch_grid
-batch_random
-batch_straight
-batch_test
-batch_tsplib
+What are all options for solution?
+What are all caching options?
 
-Do I have a process that creates TSP instances?? NO!
-<-- New project! tsp_instance_generator
-<-- To create random instances in any bounding box
-<-- Square instances, straight lines, L-shaped instances, empty square
-<-- Generated 20 random instances for n = { 3 - 50 } increments of one
-<-- This isn't done. Need to create square, straight, L-shaped, and empty square still
-<-- Try creating different instances using different original bounding box sizes
+When will I be ready to obtain results with this solver??
+
+
 
 Need a script that tries to solve an instance using each different caching strategy
-
-Need to create a new github repo to the tsp generator and synch up all repositories
-
-Problem portalizing ulysses22
-Path anomaly on straight_line_10
-Program hangs up on test_case30, test_case40
-
-Also, want to add checks which ensure that no node contains zero data points
-
-Might want best distance stored with 4 bytes instead of 8
-
-Check out the book about 100 years of wisdom listed on ted.com
-
-The are unsolvable instances and maybe having different partition policies might help
-<-- Want ability to alternate partition direction
-<-- this looks more difficult than I first thought: currently orientation is determined in portalize.c, which is the wrong place!!
-<-- Remove ROOT_NODE as possible orientation
-<-- Resolve partition policies: alternate directions, cut longer dimension. Those both determine the direction. 
-<-- Bounding box of points determines the position of the cut.
-<-- Partitioning is broken!
-<-- I found out why the instance pr226 isn't being solved: it's because the outer loop isn't even entered once!
-<-- This is because partitioning doesn't set the orientation of the root node properly.
-<-- Something is wrong with solving. I need to find the smallest instance that doesn't work right. 
-<-- Currently, the smallest instance that has a problem is tsp225
-<-- Need debugging tool for looking at the details of a partition: bounding box, num top, num right, num bottom, num left, orientation
-
-Test a100 for size of largest instances solvable, and special/edge cases <-- IMPORTANT
+<-- batch_caching_strategies
 
 What are the constraints for table size and queue size in LRU?? <-- IMPORTANT
 
-Check and describe the format of the tspr file format: optionally have points for graphing <-- check if this is done
-
-Need ability to write results in batch mode in order to save to csv file  <-- IMPORTANT: is there a batch solver for a100?
+Other problems to test the caching module: tsp, edit distance, lcss, oblivious lcss
+<-- oblivious version of lcss that tries all three options regardless
 
 Need ability to write results in batch mode for other optimization problems <-- IMPORTANT
 
-Ensure cache doesn't allow illegal keys <-- IMPORTANT
+How to estimate run time?
+
+How to potentially keep searching until a desired goal is reached?
 
 Synchronize github repos to Owl's Nest <-- IMPORTANT
 
@@ -79,11 +53,108 @@ Add demo.sh to selected projects <-- maybe wait on this
 
 Need to be able to pass caching options through to any optimization problem at command line <-- maybe wait on this & not necessarily true maybe
 
-See Knuth Volume 4A about bin packing <-- ask Beigel why
+See Knuth Volume 4A about bin packing <-- ask Beigel why, and other approximation algorithms
+
+Might want best distance stored with 4 bytes instead of 8
 
 =========================================================================================================================
                                       D O N E
 =========================================================================================================================
+
+
+
+Change -d to --do_not_cache_distances
+
+identical points: what to do with them? Current solution is fine.
+
+Need ability to write results in batch mode in order to save to csv file  <-- IMPORTANT: is there a batch solver for a100?
+
+Check and describe the format of the tspr file format: optionally have points for graphing <-- check if this is done
+
+Test a100 for size of largest instances solvable, and special/edge cases <-- IMPORTANT
+<-- As of Aug 11, the solver can find a tour for instances as large as 3500 points
+
+The are unsolvable instances and maybe having different partition policies might help
+<-- Want ability to alternate partition direction
+<-- this looks more difficult than I first thought: currently orientation is determined in portalize.c, which is the wrong place!!
+<-- Remove ROOT_NODE as possible orientation
+<-- Resolve partition policies: alternate directions, cut longer dimension. Those both determine the direction. 
+<-- Bounding box of points determines the position of the cut.
+<-- Partitioning is broken!
+<-- I found out why the instance pr226 isn't being solved: it's because the outer loop isn't even entered once!
+<-- This is because partitioning doesn't set the orientation of the root node properly.
+<-- Something is wrong with solving. I need to find the smallest instance that doesn't work right. 
+<-- Currently, the smallest instance that has a problem is tsp225
+<-- Need debugging tool for looking at the details of a partition: bounding box, num top, num right, num bottom, num left, orientation
+
+gr96 takes a long time to solve, so I'm adding a module that estimates the number of subproblems
+<-- also want to report probes / access in order to know when the cache is slowing the solver too much
+<-- probes_per_operation = get_probe_count() / get_operation_count()   both of these in memo.c
+<-- Eventually want an option to run the solver and stop when probes_per_operation surpasses a threshold
+<-- also append estimated subproblems to report
+<-- for now subproblem count = operation count
+
+Add num points to batch results 
+
+tsplib
+<-- remove unsolvable cases
+
+perturb must ensure minimum distance at least eight and all data points aren't multiples of three
+<-- done
+
+Partitioning still has problems
+<-- Minimum integer distance must be at least eight, but for ali535 is as low as 1
+<-- Found bugs with getting min distance
+<-- Done
+
+Added QUICK_SOLVE and SHORT_CIRCUIT, which speeds up solving large instances
+
+gr96 partitioning problem: chooses cut line that is left of all points
+
+Test batch
+
+Random batch
+
+Check out the book about 100 years of wisdom listed on ted.com
+
+add checks which ensure that no node contains zero data points
+
+Need to create a new github repo to the tsp generator and synch up all repositories
+
+Problem portalizing ulysses22
+Path anomaly on straight_line_10
+Program hangs up on test_case30, test_case40
+
+Empty square: 
+full, upwards U, downwards U, left C, right C, left L, backwards L
+
+Decide on sets of test instances
+
+bug: certain partitions don't get portalized
+
+bug: doesn't determine outer bounding box properly, because of finding suitable extrema
+
+African proverb: "If you want to go fast, go alone. If you want to go far, go together."
+
+Do I have a process that creates TSP instances?? NO!
+<-- New project! tsp_instance_generator
+<-- To create random instances in any bounding box
+<-- Square instances, straight lines, L-shaped instances, empty square
+<-- Generated 20 random instances for n = { 3 - 50 } increments of one
+<-- This isn't done. Need to create square, straight, L-shaped, and empty square still
+<-- Try creating different instances using different original bounding box sizes
+
+Make sure all test instances are made as intended
+
+Create batch scripts for each type
+batch_empty_square
+batch_grid
+batch_random
+batch_straight
+batch_test
+batch_tsplib
+
+Just fixed difficult to find bug, when constructing arora path we now omit the last index if it is equal to the first one
 
 Still getting anomalies involving the path overlapping on a partition border, despite whether or not each leaf node has zero 
 data points, and despite whether all path points are rescaled
