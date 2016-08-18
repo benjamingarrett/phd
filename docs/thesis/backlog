@@ -1,5 +1,29 @@
 a100
 
+Investigate quick_solve variants
+
+Get NRU cache eviction analyzer notes from Lenovo
+
+QUICK_SOLVE_ONE_CROSSING  
+TWO_PASS_QUICK_SOLVE_ONE_CROSSING  
+QUICK_SOLVE_TWO_CROSSINGS  
+TWO_PASS_QUICK_SOLVE_TWO_CROSSINGS   <-- Not clear how to do this
+
+
+As of Tue, Aug 16 on the tsplib
+                                                   average sec/point, average ratio to optimal
+quick_solve and short_circuit                      0.0028054083, 1.3894251244
+two_pass_one_crossing, quick_solve_two_crossings   0.0028067847, 1.3894251244
+quick_solve_two_crossings                          0.0029605992, 1.3924853486
+quick_solve (both)                                 0.0030846703, 1.3320434198
+no short circuit, two_pass_one, quick_two          0.002850397, 1.2431653561  <-----This seems like best compromise
+quick_solve_one_crossing                           0.2821564037, 1.12662484    
+short_circuit                                      0.3525482397, 1.0670735311
+
+
+
+
+
 Spend Fri, Aug 12, 2016 making sure a100 works solidly
 <-- run all batches with verify and careful modes on, plus remove short circuit and quick solve options
 <-- refactor and improve code, clean up everything, then rerun all batches
@@ -12,56 +36,70 @@ Spend Fri, Aug 12, 2016 making sure a100 works solidly
 <-- What is performance for all batches?
 
 
+Tue, Aug 16, 2016: a100, linear probe hashing, LRU, NRU, cuckoo hashing, skiplists all seem to work finally
+<-- Beigel conversation: he's unsure of whether QUICK_SOLVE is interesting, so he suggested I compare the performance of a100 to other implementations
+<-- Chinese Arora, Argentinian Arora, Concorde, Christofides, ACO
+<-- Also, he reminded me to make sure the Cache Eviction Analyzer works and is able to verify the predictions he made about NRU.
+<-- How hard would it be to change the maximum number of crossings of the algorithm? Check for max crossing = 1, 3, and 4 (2 is the current implementation)
+<-- Test NRU with LCSS
+<-- Implement other optimization problems: edit distance
+<-- Other problems to test the caching module: tsp, edit distance, lcss, oblivious lcss
+<-- oblivious version of lcss tries all three options regardless.
+<-- See how much memory can be limited in order to solve TSP
+<-- He wants performance data with QUICK_SOLVE and SHORT_CIRCUIT shut off
+<-- With respect to expectation of committee, tell them what has been done, then what my system can do
+
+
 What are all options for solution?
+QUICK_SOLVE <-- extend this to two iterations per loop instead of just one
+TWO_PASS_QUICK_SOLVE ^^^ for one cross and for two cross
+SHORT_CIRCUIT <-- extend this allow a threshold to be met, for example the nth improvement
+SCHEMA_FILTERING 
+
+
+
+Also, need to add the two crossing option at the root
+<-- this has consequences for get path as well
+
 What are all caching options?
+linear probe hash table
+LRU using linear probe hashing with deletions (makes use of a priority queue to evict the least recently used item)
+NRU using cuckoo hashing with 2, 3, or 4 hash tables
 
-When will I be ready to obtain results with this solver??
-
-
+Does key generation check if the key length is acceptable for what's being stored?
+<--Might want best distance stored with 4 bytes instead of 8
 
 Need a script that tries to solve an instance using each different caching strategy
 <-- batch_caching_strategies
 
 What are the constraints for table size and queue size in LRU?? <-- IMPORTANT
 
-Other problems to test the caching module: tsp, edit distance, lcss, oblivious lcss
-<-- oblivious version of lcss that tries all three options regardless
-
-Need ability to write results in batch mode for other optimization problems <-- IMPORTANT
+Need ability to write results in batch mode for other optimization problems
 
 How to estimate run time?
 
-How to potentially keep searching until a desired goal is reached?
+Run Concorde on Owl's Nest
+<-- How does the speed of execution compare between the Toshiba, the Lenovo, and Owl's Nest?
+<-- Synchronize github repos to Owl's Nest
 
-Synchronize github repos to Owl's Nest <-- IMPORTANT
-
-Run Concorde on Owl's Nest <-- IMPORTANT
-
-Add parameters to cache_eviction_analyzer: -p [generate, analyze, both], -i <input file name>  <-- IMPORTANT
-
-Add README files to various part of misc_phd <-- IMPORTANT
+Add parameters to cache_eviction_analyzer: -p [generate, analyze, both], -i <input file name>
 
 Begin describing various parts of thesis <-- IMPORTANT: remember to include the prelim content
 
-Tests should output their results to files <-- maybe wait on this
-
-File extensions: tsp, tspr, lcss, lcssr, tsp.opt.tour. tsp.concorde.tour <-- maybe wait on this
-
 Ensure cache doesn't allow inserting item already present <-- not sure how important, ask Beigel
 
-Add demo.sh to selected projects <-- maybe wait on this
-
-Need to be able to pass caching options through to any optimization problem at command line <-- maybe wait on this & not necessarily true maybe
-
-See Knuth Volume 4A about bin packing <-- ask Beigel why, and other approximation algorithms
-
-Might want best distance stored with 4 bytes instead of 8
+See Knuth Volume 4A about bin packing and other approximation algorithms
 
 =========================================================================================================================
                                       D O N E
 =========================================================================================================================
 
 
+
+When will I be ready to obtain results with this solver?? <-- after the cache eviction analyzer is finished
+
+Need to be able to pass caching options through to a100 at command line for batch testing
+<-- --priority_queue_size --table_size
 
 Change -d to --do_not_cache_distances
 
