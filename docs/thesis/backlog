@@ -1,40 +1,228 @@
 a100
 
-Investigate quick_solve variants
+Efficiency and Productivity
+Willpower not enough
+Start the project
+Zeigarnik effect: the need to finish what is started
+More deliberate practice: focus energy in packets of intense work with 15-20 min break
+Deadline
+Accountability chart: timespan & activities accomplished in this timespan
+Stop multitasking
+Make list at night of what you'll accomplish tomorrow
+Establish a home for items
+Time activities
+Keep to a regular schedule
+Commit to downtime
+Impatience is the enemy of efficiency 
 
-Get NRU cache eviction analyzer notes from Lenovo
+Make questions that are easier to grade objectively and consistently
+fewer points per question for easier grading and more consistency
 
-QUICK_SOLVE_ONE_CROSSING  
-TWO_PASS_QUICK_SOLVE_ONE_CROSSING  
-QUICK_SOLVE_TWO_CROSSINGS  
-TWO_PASS_QUICK_SOLVE_TWO_CROSSINGS   <-- Not clear how to do this
+Evaluate the opportunity cost of dropping City Tech for Bronxville
+net 388.21 eight times per semester x 2 = 776.42 per month
+BFC 5 per week x 4 weeks x 50 per lesson = 1000 x 0.75 = 750 per month
+I dropped City Tech in order to simplify my commute and have more time.
+
+Now focus on ways to become more efficient at working.
+
+One major bottleneck that I've discovered is that my tests take too long to grade
+Make simpler tests!
+
+Teaching roles
+
+chroniclevitae.com/jobs/0000331221-01
+
+higheredjobs.com/faculty/details.cfm?JobCode=176361763&Title=Assistant%20Professor%20%2D%20Computer%20Systems
+
+higheredjobs.com/faculty/details.cfm?JobCode=176361730&Title=Lecturer%20%2D%20Computer%20Systems
+
+chroniclevitae.com/jobs/0000338354-01
+
+chroniclevitae.com/jobs/0000338306-01
+
+higheredjobs.com/faculty/details.cfm?JobCode=176345422&Title=Instructor%2C%20Assistant%2C%20Associate%20or%20Full%20Professor%20%2D%20Computer%20Information%20Systems
+
+academicjobs.columbia.edu/applicants/jsp/shared/frameset/Frameset.jsp?time=1477618031303
+
+engineering.columbia.edu/faculty-job-opportunities
+
+chroniclevitae.com/jobs/0000343936-01
+
+chroniclevitae.com/jobs/0000342608-01
+
+chroniclevitae.com/jobs/0000342336-01
+
+chroniclevitae.com/jobs/0000340690-01
+
+cuny.jobs/queens-ny/assistant-professor-computer-science/3417A1FF-FA3E423D96DBB772B2346B0A/job
+
+cuny.jobs/brooklyn-ny/lecturer-computer-science/262757E44BCF44F687C462AEEB-D3AD07/job
+
+cuny.jobs/queens-ny/assistant-or-associate-professor-department-of-mathematics-computer-science-york-collegecuny/B1432103CEDE4E22A07ED8373A256101/job
+
+chroniclevitae.com/jobs/0000339937-01
 
 
-As of Tue, Aug 16 on the tsplib
-                                                   average sec/point, average ratio to optimal
-quick_solve and short_circuit                      0.0028054083, 1.3894251244
-two_pass_one_crossing, quick_solve_two_crossings   0.0028067847, 1.3894251244
-quick_solve_two_crossings                          0.0029605992, 1.3924853486
-quick_solve (both)                                 0.0030846703, 1.3320434198
-no short circuit, two_pass_one, quick_two          0.002850397, 1.2431653561  <-----This seems like best compromise
-quick_solve_one_crossing                           0.2821564037, 1.12662484    
-short_circuit                                      0.3525482397, 1.0670735311
+change to vim for development: 
+commands for home, end, page up & down
+
+
+
+Grading
+
+Implement NRU completely: can NRU use any collision resolution policy? Seems like yes from Beigel's write-up.
+Need to get evicted item. When a cache write is performed, the item position is either empty, deleted, or deemed "available".
+If the item is deemed "available" and is not empty or deleted, then it is evicted. The reason this is currently difficult to implement
+is that the position is found that only selects among empty or deleted items. A compiler directive needs to be added to get_cuckoo that
+checks availability based on different policies.
+
+Check if various cache_write functions check whether the position returned by get is within bounds.
+write_hashing:
+write_lru:
+write_nru:
+
+The above call put() as they should, but my write_nru wrongly calls get()
+
+PhD: Cache Eviction Analyzer
+
+generate_eviction_analyzer: does reads and writes using a given caching mechanism and logs evictions
+for g=1 to N
+  switch(op){
+    case read:
+      result = READ(key[g])
+      write_line(op,key[g],result,0)
+    case write:
+      result = WRITE(key[g])
+      evicted = get_last_eviction()
+      write_line(op,key[g],result,evicted)
+  }
+
+
+Optimization Problems
+LCSS (marginally good)
+Arora (not confident)
+Edit distance (linear)
+Prefix/Suffix problem in automata theory
+
+
+analyze_evictions: simulates the cache by performing operations on an ordered list and manually evicting items when the 
+caching mechanism would've evicted them and keeps an updated record of the youngest item evicted so far
+
+for g=1 to N
+  switch(op){
+    case read:
+      if (key[g] not in skiplist AND result==true) OR (key[g] in skiplist AND result==FALSE)
+        log an error
+      if version_two
+        delete key from skiplist and hashtable
+        insert same key with new timestamp
+    case write:
+      if (key[g] not in skiplist AND result==true) OR (key[g] in skiplist AND result==FALSE)
+        log an error
+      delete the evicted key
+      update the youngest key
+      insert new eviction
+
+
+Add comments to input operation sequences, or just a readme file to the directory
+
+Work on generating the eviction sequence
+
+Need to find where evictions take place
+<-- LRU & NRU do evictions, but it's not clear where evictions happen with NRU
+
+
+
+Angelica
+
+
+Loosen up schedule!!
+
+
+Graham: interviewing Natalie this Thursday at 1:00, email the next one already
+<-- Graham blew up on me
+
+Bills: Modell's, Macy's, Bloomingdales
+
+
+
+George
+
+Chayse
+
+David
+
+Nicole
+
+clothes
+
+Music
+<-- microSD
+<-- mixer
+<-- Guitar
+<-- Josh: plan --> Scales, Chords
+
+Personal training: equipment, business cards, $90/ea, $80/ten
+<-- Cancellation policy on sessions
+<-- Kamilya $65
+<-- Amy $70
+<-- Rob $40
+
+Tutoring: Yassin $50, Abigail $80, Alex $60, Andrew $65
+
+Pyramid
+<-- school applications to Horace Mann, Millbrook, Rye Country Day (1), Riverdale
+<-- Maybe decline this due to scheduling constraints
+
+Teaching
+<-- Now: 2406 review exercise, test 2
+<--      127  review exercise, test 2
+<-- Spring: 150 Cullen timeline, TF 12:45-2:00 read material, do all homework
+<--         127                  TF 9:45-11:00, 11:10-12:25
+<--         2406 improvements,   TH 6:00-7:40 post documents about project, questions, and lecture materials
+
+
+Apt: eliminate excess
+
+BFC
+
+Bike: upgrade or maintain?
+
+Loans
+
+Investments
 
 
 
 
 
-Spend Fri, Aug 12, 2016 making sure a100 works solidly
-<-- run all batches with verify and careful modes on, plus remove short circuit and quick solve options
-<-- refactor and improve code, clean up everything, then rerun all batches
+Cover letter, CV, Statement of research interests, Statement of teaching interests, References, Publications
+Business cards
+
+Nov 6: list for today 1) PhD: determine evicted item 2) cache eviction analyzer
+
+Need the ability to determine the evicted item
+<-- Don't yet know where to record and save the evicted key
+<-- Evictions occur in LRU and NRU, so either a common eviction area or in areas specific in both
+
+The cache eviction analyzer is supposed to:
+<-- generate an eviction sequence: perform reads and writes and record what was evicted
+<-- analyze an eviction sequence: simulate the cache, read eviction sequence, determine youngest item evicted
+
+How to estimate approximation guarantee?
+<-- I have reread Arora's article and I cannot determine what directly affects the approximation factor c
+
+Get NRU cache eviction analyzer notes from Lenovo, no from google drive
+<-- what does each version do?
+<-- how many versions in total?
+
+check performance compared to Christofides and Concorde
+<-- List all solvers and place them into one of three categories: exact, approximation, heuristic
+<-- Performance of each solver
+<-- Runtime and memory requirements 
+
+a100
 <-- Replace bubblesort with insertion_sort
-<-- What other options must be refactored or added?
-<-- key generation: two modes? Small and large?
-<-- Must clean up memo_tables!!!
-<-- Ensure cache doesn't allow illegal keys <-- IMPORTANT
-<-- What to do with estimate of number of subproblems?
-<-- What is performance for all batches?
-
 
 Tue, Aug 16, 2016: a100, linear probe hashing, LRU, NRU, cuckoo hashing, skiplists all seem to work finally
 <-- Beigel conversation: he's unsure of whether QUICK_SOLVE is interesting, so he suggested I compare the performance of a100 to other implementations
@@ -49,25 +237,16 @@ Tue, Aug 16, 2016: a100, linear probe hashing, LRU, NRU, cuckoo hashing, skiplis
 <-- He wants performance data with QUICK_SOLVE and SHORT_CIRCUIT shut off
 <-- With respect to expectation of committee, tell them what has been done, then what my system can do
 
-
 What are all options for solution?
 QUICK_SOLVE <-- extend this to two iterations per loop instead of just one
 TWO_PASS_QUICK_SOLVE ^^^ for one cross and for two cross
 SHORT_CIRCUIT <-- extend this allow a threshold to be met, for example the nth improvement
 SCHEMA_FILTERING 
 
-
-
-Also, need to add the two crossing option at the root
-<-- this has consequences for get path as well
-
 What are all caching options?
 linear probe hash table
 LRU using linear probe hashing with deletions (makes use of a priority queue to evict the least recently used item)
 NRU using cuckoo hashing with 2, 3, or 4 hash tables
-
-Does key generation check if the key length is acceptable for what's being stored?
-<--Might want best distance stored with 4 bytes instead of 8
 
 Need a script that tries to solve an instance using each different caching strategy
 <-- batch_caching_strategies
@@ -76,13 +255,9 @@ What are the constraints for table size and queue size in LRU?? <-- IMPORTANT
 
 Need ability to write results in batch mode for other optimization problems
 
-How to estimate run time?
-
 Run Concorde on Owl's Nest
 <-- How does the speed of execution compare between the Toshiba, the Lenovo, and Owl's Nest?
 <-- Synchronize github repos to Owl's Nest
-
-Add parameters to cache_eviction_analyzer: -p [generate, analyze, both], -i <input file name>
 
 Begin describing various parts of thesis <-- IMPORTANT: remember to include the prelim content
 
@@ -94,7 +269,213 @@ See Knuth Volume 4A about bin packing and other approximation algorithms
                                       D O N E
 =========================================================================================================================
 
+How to estimate run time?
+<-- Currently, the only indication I have is that the number of portals visited is the main parameter affecting runtime.
+<-- Now it also seems to directly correlate with the number of schemas that are in the table
 
+Resolve speed up techniques
+<-- skip portals as a function of either the level in the tree and/or how many portals there are
+<-- Save this for future items
+
+Now that the solver works with options.POINTS_PER_BORDER = 2; I should probably try setting it to 1, 3, or 4
+<-- Save this until the next time that the structure of the solver is revisited
+
+Also, need to add the four, six, and eight crossing option at the root
+<-- this has consequences for get path as well
+
+Plus, need to add root level search to include four and maybe even six and eight crossings
+<-- Maybe once I integrate five segments
+
+How much bigger would the table be if the number of crossings allowed were increased?
+Can the number of the crossings be decreased?
+How would this affect the code?
+
+Must work on generating all tables: TWO_SEGMENT, THREE_SEGMENT, and FIVE_SEGMENT
+<-- all schemas for FIVE_SEGMENT, 42 extra schemas
+<-- currently generate.c is broken and in the course of expanding to support four types of tables
+<-- MAX_TWO_SEGMENTS, MAX_THREE_SEGMENTS, MAX_FOUR_SEGMENTS, MAX_FIVE_SEGMENTS
+<-- Each type of table is meant to work with a different type of partition
+<-- MAX_TWO_SEGMENTS needs NUM_LEAF_PORTALS_MAX_TWO_CROSSINGS
+<-- MAX_THREE_SEGMENTS needs NUM_LEAF_PORTALS_MAX_TWO_CROSSINGS
+<-- MAX_FOUR_SEGMENTS needs NUM_LEAF_PORTALS_MAX_TWO_CROSSINGS
+<-- MAX_FIVE_SEGMENTS needs NUM_LEAF_PORTALS_MAX_THREE_CROSSINGS
+<--
+<-- Note that implicitly max crossings per side has been limited too, but that's ok. 
+
+Plan for supporting TWO_SEGMENT_TABLE & THREE_SEGMENT_TABLE
+1) add modules in project arora_tsp_schema_table_generator to generate
+schema_table_landscape_TWO_SEGMENT_MAXIMUM.c
+schema_table_portrait_TWO_SEGMENT_MAXIMUM.c
+schema_table_landscape_THREE_SEGMENT_MAXIMUM.c
+schema_table_portrait_THREE_SEGMENT_MAXIMUM.c
+
+2) add modules to project a100
+initialize_schema_tables_TWO_SEGMENT_MAXIMUM.c
+initialize_schema_tables_THREE_SEGMENT_MAXIMUM.c
+initialize_schema_tables_FIVE_SEGMENT_MAXIMUM.c
+
+3) generalize modules in a100
+estimate.c: count_subproblems needs to check some option based on which tables are used
+initialize_options.c: add option variable that stores which table is in use
+memo_tables.c: needs to generalize such that BYTES_PER_INDEX determines the size of the key
+schema_table_landscape.c becomes schema_table_landscape_FOUR_SEGMENT_MAXIMUM.c
+schema_table_portrait.c becomes schema_table_portrait_FOUR_SEGMENT_MAXIMUM.c
+initialize_schema_tables.c becomes initialize_schema_tables_FOUR_SEGMENT_MAXIMUM.c
+initialize.c: based on which table is chosen, the proper initialize_schema_tables method is called
+solve_arora.c: CAREFUL_SOLVE additions to check that no additional problems occur from using smaller schema tables
+
+
+Examine effect of different sized tables
+<-- To go bigger, i.e. up to five segments, would require adding more hard-coded canonical schemas
+<-- in generate.c: add_all_schemas is hard-coded for four segments
+
+What are the effects on the solver code of changing the size of the table used?
+Affected modules:
+estimate.c: small changes, just for larger tables
+initialize_options.c: maybe just schema_filter and points_per_border
+initialize_schema_tables.c: this is completely specific to the current table size
+memo_tables.c: would need to expect more or less indices, and would change key_length -- MAX_INDICES & BYTES_PER_INDEX
+schema_table_landscape.c & schema_table_portrait.c: add other tables to allow schema table selection via parameter
+solve_arora.c: leaf and best position would need to be expanded for larger tables, also path generation portions
+portalize.c: needs a minimum of 12 twelve portals per partition
+constants.h: MAX_INDICES is now 8 but this changes
+
+
+
+Also, next must draw diagram for MAX_THREE_CROSSINGS partition in order to resolve
+int64_t convert_index_MAX_THREE_CROSSINGS( int64_t index, int64_t orientation, int64_t side )
+AND
+int64_t are_compatible_MAX_THREE_CROSSINGS(int64_t ls[9], int64_t nl, int64_t rs[9], int64_t nr, int64_t orientation)
+AND
+int64_t isSibling_MAX_THREE_CROSSINGS( int64_t i )
+
+Then get_canonical_ordering can be simply extended
+
+Make sure all schema tables aren't needlessly sparse
+
+Maybe break out solve_arora into difference modules at this point!
+<-- Only once five segments is implemented. 
+How much work is needed to integrate five segment tables into the solver?
+<-- for MAX_FIVE_SEGMENTS data point rescaling, portalization, and partitioning all have to be redone!!
+
+Unsure of whether these new tables make much of a difference. <-- seem to save time with negligible difference in quality
+Unsure of whether they are correct. <-- found a couple of errors which I fixed
+
+Seems to work with two, three, and four segments using the new tables.
+<-- Need some test scripts!
+
+add schema_sort for additional schemas
+
+int64_t get_schema_MAX_TWO_CROSSINGS( int64_t index[NUM_LEAF_PORTALS_MAX_TWO_CROSSINGS], int64_t n )
+<-- should this become generalized? Yes, using a function parameter!
+<-- No, it seems easier for the moment to just produce versions for each type of table, because the implementation
+<-- refers to the different specific types of schema_tables
+
+cst_landscape and cst_portrait need to be refactored into four tables each, ie 2, 3, 4, and 5 segments
+
+memo get best has to be updated to deal with new tables
+
+num_segments option
+
+schema_sort: DONE
+
+Email Eric Schweitzer about evaluation and syllabus
+
+Choose courses for Spring 2017: System Design, 127, Discrete, 335, Architecture
+
+Beigel's feedback about generating the large table
+<-- generate half of the combinations then use a nested loop
+<-- no more memory than the size of the table should be necessary to create the table
+
+Beigel's testing feedback
+<-- multiple curves, easier and clearer questions
+<-- homeworks about things students did badly in
+
+Allocation of schemas was fixed. The case for five segments wasn't too big after all, nor was it necessary to batch process
+choose(8,2) + 2 * choose(8,4) + 5 * choose(8,6) + 14 * choose(8,8)
+
+# of one segment sets for max two crossings = 28
+# of two segment sets for max two crossings = 140
+# of three segment sets for max two crossings = 140
+# of four segment sets for max two crossings = 14
+Total = 322
+
+choose(12,2) + 2 * choose(12,4) + 5 * choose(12,6) + 14 * choose(12,8) + 42 * choose(12,10)
+
+# of one segment sets for max three crossings = 66
+# of two segment sets for max three crossings = 990
+# of three segment sets for max three crossings = 4620
+# of four segment sets for max three crossings = 6930
+# of five segment sets for max three crossings = 2772
+Total = 15378
+
+Catalan numbers indicates number of schemas
+c[# of segments] = # of segments
+c[1] = 1    total: 1
+c[2] = 2    total: 3
+c[3] = 5    total: 8
+c[4] = 14   total: 22
+c[5] = 42   total: 64
+c[6] = 132  total: 196
+
+For one segment, the table would have 1 schema (probably would not solve large instances)
+For two segments, the table would have 3 schemas (need to make)
+For three segments, the table would have 8 schemas (need to make)
+For four segments, the table would have 22 schemas (have)
+For five segments, the table would have 64 schemas (need to make)
+For six segments, the table would have 196 schemas (just describe)
+
+temp_interface receives too large a memory allocation: DONE
+
+Previously perceived error may not be an error: DONE
+
+Sept 14, 2016, 00:27
+no short, two pass one, two pass two, ps < 7 filtered: 0.0236, 1.0948
+no short, normal one, two pass two, ps < 3 filtered: 0.0189, 1.0788
+This totally argues for generating smaller schema tables and considering more portals, instead of the current scenario which
+uses 22 schemas and skips portals
+
+book: "Philosophical explanation"
+
+Want key length as parameter
+
+Which applications use operation sequences?
+<-- hashing_test_read_write_delete.c
+#define READ 0
+#define WRITE 1
+#define DELETE 2
+#define FAILURE 0
+#define SUCCESS 1
+
+How to model which program to run in cache eviction analyzer?
+
+Add parameters to cache_eviction_analyzer: -p [generate, analyze, both], -i <input file name>
+
+As of Sept 5, a100 can obtain a solution to instances as big as n=85900
+
+Does key generation check if the key length is acceptable for what's being stored? <-- done
+<--Might want best distance stored with 4 bytes instead of 8: No, 8 bytes for now is fine
+
+Now solver works for 9, 18, and 27 byte keys
+
+18-byte key needs to support higher index values: this appears to work now
+
+Use pointers to functions generate long or short key according to initialization
+9-byte:  0.03486224,   1.1188713246
+18-byte: 0.0418468455, 1.1188713246
+
+Investigate quick_solve variants
+As of Tue, Aug 16 on the tsplib
+                                                   average sec/point, average ratio to optimal
+quick_solve and short_circuit                      0.0028054083, 1.3894251244
+two_pass_one_crossing, quick_solve_two_crossings   0.0028067847, 1.3894251244
+quick_solve_two_crossings                          0.0029605992, 1.3924853486
+quick_solve (both)                                 0.0030846703, 1.3320434198
+no short circuit, two_pass_one, quick_two          0.002850397, 1.2431653561  
+no short, two_pass_one, multi-pass_two             0.0465469755, 1.1188713246 <-----This seems like best compromise
+no short circuit, normal one, multi-pass_two       0.0904835755, 1.1093664346
+quick_solve_one_crossing                           0.2821564037, 1.12662484    
+short_circuit                                      0.3525482397, 1.0670735311
 
 When will I be ready to obtain results with this solver?? <-- after the cache eviction analyzer is finished
 
