@@ -1,109 +1,158 @@
 a100
 
-Efficiency and Productivity
-Willpower not enough
-Start the project
-Zeigarnik effect: the need to finish what is started
-More deliberate practice: focus energy in packets of intense work with 15-20 min break
-Deadline
-Accountability chart: timespan & activities accomplished in this timespan
-Stop multitasking
-Make list at night of what you'll accomplish tomorrow
-Establish a home for items
-Time activities
-Keep to a regular schedule
-Commit to downtime
-Impatience is the enemy of efficiency 
+do filename at the end
 
-Make questions that are easier to grade objectively and consistently
-fewer points per question for easier grading and more consistency
+finish operation sequence writer based partially off generate_artificial_operation_sequence_feedback
 
-Evaluate the opportunity cost of dropping City Tech for Bronxville
-net 388.21 eight times per semester x 2 = 776.42 per month
-BFC 5 per week x 4 weeks x 50 per lesson = 1000 x 0.75 = 750 per month
-I dropped City Tech in order to simplify my commute and have more time.
+How did indexes get written?
 
-Now focus on ways to become more efficient at working.
+IS_ARTIFICIAL_FEEDBACK needs to follow TRUE=1 FALSE=0
 
-One major bottleneck that I've discovered is that my tests take too long to grade
-Make simpler tests!
+Need to recreate input sequences. Where does that happen currently?
+Right now it's in meme100 as a set of tests
 
-Teaching roles
+Where is the code that generates input sequences with indexes and feedback?
 
-chroniclevitae.com/jobs/0000331221-01
+Add comments area to operation sequences in order to record the results of manually implemented tests
+- which modules are affected? memo_batch_test & skiplist_batch_test
+- which symbol encodes comment? using field-based input sequences
+- should this be modularized? Yes, because it is used in at least two places
+- what to call the module? input_sequence_reader
+- consolidate without_feedback, with_feedback, and with_indexes
 
-higheredjobs.com/faculty/details.cfm?JobCode=176361763&Title=Assistant%20Professor%20%2D%20Computer%20Systems
+Work out by hand what the proper event_log content should be using a given operation sequence
 
-higheredjobs.com/faculty/details.cfm?JobCode=176361730&Title=Lecturer%20%2D%20Computer%20Systems
+Work out by hand what the results of the cache eviction analyzer should be using a given event_log
 
-chroniclevitae.com/jobs/0000338354-01
+nri_clock_absolute
+nri_drunken_absolute
+nru_clock_absolute
+nru_drunken_absolute
 
-chroniclevitae.com/jobs/0000338306-01
+nri_clock_relative
+nri_drunken_relative
+nru_clock_relative
+nru_drunken_relative
 
-higheredjobs.com/faculty/details.cfm?JobCode=176345422&Title=Instructor%2C%20Assistant%2C%20Associate%20or%20Full%20Professor%20%2D%20Computer%20Information%20Systems
+Largest timestamp that doesn't hang up nru is 20
 
-academicjobs.columbia.edu/applicants/jsp/shared/frameset/Frameset.jsp?time=1477618031303
-
-engineering.columbia.edu/faculty-job-opportunities
-
-chroniclevitae.com/jobs/0000343936-01
-
-chroniclevitae.com/jobs/0000342608-01
-
-chroniclevitae.com/jobs/0000342336-01
-
-chroniclevitae.com/jobs/0000340690-01
-
-cuny.jobs/queens-ny/assistant-professor-computer-science/3417A1FF-FA3E423D96DBB772B2346B0A/job
-
-cuny.jobs/brooklyn-ny/lecturer-computer-science/262757E44BCF44F687C462AEEB-D3AD07/job
-
-cuny.jobs/queens-ny/assistant-or-associate-professor-department-of-mathematics-computer-science-york-collegecuny/B1432103CEDE4E22A07ED8373A256101/job
-
-chroniclevitae.com/jobs/0000339937-01
-
-
-change to vim for development: 
-commands for home, end, page up & down
+CityTech docs from past semesters
+PhD: backup all work
+127 grading
+150 grading
+AES deferment
+journal: incorporate dreams from past few days
+music: practice
+new ideas: find sources
 
 
 
-Grading
+Now would be a good time to clean up the cuckoo hashing stuff
 
-Implement NRU completely: can NRU use any collision resolution policy? Seems like yes from Beigel's write-up.
+In analyzing LRU evicted item should always be the oldest
+
+Implement NRU completely: 
 Need to get evicted item. When a cache write is performed, the item position is either empty, deleted, or deemed "available".
-If the item is deemed "available" and is not empty or deleted, then it is evicted. The reason this is currently difficult to implement
-is that the position is found that only selects among empty or deleted items. A compiler directive needs to be added to get_cuckoo that
-checks availability based on different policies.
+If the item is deemed "available" and is not empty or deleted, then it is evicted. 
+Part A
+NRI
+clock
+d-drunken
 
-Check if various cache_write functions check whether the position returned by get is within bounds.
-write_hashing:
-write_lru:
-write_nru:
+Part B
+NRU recalculates in a pseudorandom way the timestamps when recent timestamps change to non-recent?
 
-The above call put() as they should, but my write_nru wrongly calls get()
+Part C
 
-PhD: Cache Eviction Analyzer
+---AFTER NRU STUFF---
 
-generate_eviction_analyzer: does reads and writes using a given caching mechanism and logs evictions
-for g=1 to N
-  switch(op){
-    case read:
-      result = READ(key[g])
-      write_line(op,key[g],result,0)
-    case write:
-      result = WRITE(key[g])
-      evicted = get_last_eviction()
-      write_line(op,key[g],result,evicted)
-  }
+lru_accesses could be structured the way input sequences are structured
 
+Currently memo_tables has
+int64_t get_table_cost( struct tree_node * p, int64_t index[MAX_INDICES], int8_t n )
+void set_table_cost( struct tree_node * p, int64_t index[MAX_INDICES], int8_t n, int64_t cost )
 
-Optimization Problems
+New cache wrapper for a100?
+int64_t cache_read_extended(unsigned char * key);
+void cache_write_extended(unsigned char * key, int64_t * value);
+
+Do I still need to collect data about number of rebuilds / insertion compared to n^2  ???
+
+for k=2 establish that probability of rebuild is much higher after table is 51% full
+
+Begin writing about the cache
+
+See Stanford article on cuckoo hashing by Charles Chen
+
+See double buffering and their relation to compilers, and mention this during LRU
+
+Graph of theoretical behavior on same graph as empirical behavior ???
+
+NRU with Optimization Problems
 LCSS (marginally good)
 Arora (not confident)
 Edit distance (linear)
 Prefix/Suffix problem in automata theory
 
+How to estimate approximation guarantee?
+
+How to estimate runtime performance of a100?
+
+check performance compared to Christofides and Concorde
+<-- List all solvers and place them into one of three categories: exact, approximation, heuristic
+<-- Performance of each solver
+<-- Runtime and memory requirements 
+
+What are all options for solution?
+QUICK_SOLVE <-- extend this to two iterations per loop instead of just one
+TWO_PASS_QUICK_SOLVE ^^^ for one cross and for two cross
+SHORT_CIRCUIT <-- extend this allow a threshold to be met, for example the nth improvement
+SCHEMA_FILTERING 
+
+What are the constraints for table size and queue size in LRU?? <-- IMPORTANT
+
+Replace bubblesort with insertion_sort in a100
+
+Also, it is currently not possible to spawn more than one cache, which may or may not be a problem...
+
+Make a set_available operation as a future development
+
+Evictions to disk? Future direction to explore
+
+Three papers
+1) Arora Implementation
+2) Data caching
+3) Automatic memoization
+
+Need ability to write results in batch mode for other optimization problems
+
+See Knuth Volume 4A about bin packing and other approximation algorithms
+
+Susanna Epp Discrete Math book
+
+=========================================================================================================================
+                                      D O N E
+=========================================================================================================================
+
+Make sure memo works with more timestamps, only need two sentinel values
+
+Cache Eviction Analyzer
+The cache eviction analyzer is supposed to:
+generate an eviction sequence: perform reads and writes and record what was evicted
+INPUT: sequence of (op, key)
+OUTPUT: sequence of (op, key, res, evicted)
+
+analyze an eviction sequence: simulate the cache, read eviction sequence, determine youngest item evicted
+INPUT: sequence of (op, key, res, evicted)
+OUTPUT: (youngest_1, youngest_2, youngest_3, youngest_4)
+
+first skiplist keeps track of insertion time
+age_1 = current_time - insertion_time     <-- absolute age
+age_2 = position in first skiplist        <-- relative age
+
+second skiplist keeps track of last access time
+age_3 = current_time - last access time   <-- absolute age
+age_4 = position in second skiplist       <-- relative age
 
 analyze_evictions: simulates the cache by performing operations on an ordered list and manually evicting items when the 
 caching mechanism would've evicted them and keeps an updated record of the youngest item evicted so far
@@ -119,155 +168,193 @@ for g=1 to N
     case write:
       if (key[g] not in skiplist AND result==true) OR (key[g] in skiplist AND result==FALSE)
         log an error
-      delete the evicted key
+      delete the evicted key from both skiplist and hashtable
       update the youngest key
-      insert new eviction
+      insert new eviction into both skiplist and hashtable
 
 
-Add comments to input operation sequences, or just a readme file to the directory
+Took event_logging out of memo_batch_test
 
-Work on generating the eviction sequence
+Beigel was saying to allocate only certain number of bits to the timestamp. Right now there are two bits allocated to DELETED & EMPTY flags.
+Two bits for vacancy, six bits for timestamp
 
-Need to find where evictions take place
-<-- LRU & NRU do evictions, but it's not clear where evictions happen with NRU
+Macros all changed in order to handle vacancy properly
 
+mar 9, 2017 cache eviction analyzer works!!
 
+cache analyzer integrates skiplists with hashtables, so make sure they both work together
+hashtable: (key, time)
+skiplist: (time, key)
 
-Angelica
+LRU has delete_enabled permanently set so that internal deletions always work, but external deletions are disabled
 
+Logging evictions was challenging because the result is determined in a different module than where the eviction is determined
+So just log (op<-{EVICTION,NO-EVICTION},key, evicted_key) on one line, then (op <-{READ,WRITE}, key, result) on second line
+This is just for LRU and NRU because no other caching strategy does evictions
 
-Loosen up schedule!!
+Have eviction sequence that logs each operation on two lines
+event_log
+num_lines
+{EVICTION/NON-EVICTION},new_key,old_key
+{READ/WRITE/DELETE},key,result
 
+This was my original plan
+generate_eviction_analyzer: does reads and writes using a given caching mechanism and logs evictions
+for g=1 to N
+  switch(op){
+    case read:
+      result = READ(key[g])
+      write_line(op,key[g],result,0)
+    case write:
+      result = WRITE(key[g])
+      evicted = get_last_eviction()
+      write_line(op,key[g],result,evicted)
+  }
 
-Graham: interviewing Natalie this Thursday at 1:00, email the next one already
-<-- Graham blew up on me
+NRU cuckoo hashing shouldn't automatically fail when the table is full
 
-Bills: Modell's, Macy's, Bloomingdales
+skiplist_long_int wrapper is done
 
+skiplist_batch_tester now tests the skiplist the same way the memo_batch_tester tests the cache
 
+---New wrapper for cache---
+void initialize_long_int_cache(uint64_t table_size, uint64_t queue_size, const char * caching_strategy);
+int64_t * cache_read_long_int(int64_t * key);
+int64_t * cache_write_long_int(int64_t * key, int64_t * value);
+int64_t * cache_delete_long_int(int64_t * key);
 
-George
+rerun and double check lru
 
-Chayse
+lru_access_generator simply performs operations with the cache initialized to use LRU & memo must have WRITE_LRU_ACCESSES turned on
+lru_test_evicts_least_recently_used reads lru_accesses
 
-David
+fix broken file path for skiplist 
 
-Nicole
+Currently need -s nru  AND  -c cuckoo in order to run NRU. Fix it so that -s nru forces cuckoo
 
-clothes
+Resolve caching strategy & collision resolution mechanism restrictions
+caching strategy        collision resolution
+hashing                 linear probe
+hashing                 linear probe with deletions
+hashing                 cuckoo
+lru                     linear probe with deletions
+nru                     cuckoo
 
-Music
-<-- microSD
-<-- mixer
-<-- Guitar
-<-- Josh: plan --> Scales, Chords
+Would it ever happen, eg. during a rebuild, that more than one item is evicted? If so, find a scenario.
+If so, then it is unclear how to determine what was the evicted item.
+The answer to this is that I will log all evictions
 
-Personal training: equipment, business cards, $90/ea, $80/ten
-<-- Cancellation policy on sessions
-<-- Kamilya $65
-<-- Amy $70
-<-- Rob $40
+Beigel's desired changes to my cuckoo implementation
+1. rebuild calls put
+2. put calls rebuild when needed
+3. hanging item is inserted after rebuild
+4. nothing extra is done to insert the hanging item
 
-Tutoring: Yassin $50, Abigail $80, Alex $60, Andrew $65
+Beigel thinks I should rehash everything then insert the hanging item when I do a cuckoo rebuild
 
-Pyramid
-<-- school applications to Horace Mann, Millbrook, Rye Country Day (1), Riverdale
-<-- Maybe decline this due to scheduling constraints
-
-Teaching
-<-- Now: 2406 review exercise, test 2
-<--      127  review exercise, test 2
-<-- Spring: 150 Cullen timeline, TF 12:45-2:00 read material, do all homework
-<--         127                  TF 9:45-11:00, 11:10-12:25
-<--         2406 improvements,   TH 6:00-7:40 post documents about project, questions, and lecture materials
-
-
-Apt: eliminate excess
-
-BFC
-
-Bike: upgrade or maintain?
-
-Loans
-
-Investments
-
-
-
-
-
-Cover letter, CV, Statement of research interests, Statement of teaching interests, References, Publications
-Business cards
-
-Nov 6: list for today 1) PhD: determine evicted item 2) cache eviction analyzer
-
-Need the ability to determine the evicted item
-<-- Don't yet know where to record and save the evicted key
-<-- Evictions occur in LRU and NRU, so either a common eviction area or in areas specific in both
-
-The cache eviction analyzer is supposed to:
-<-- generate an eviction sequence: perform reads and writes and record what was evicted
-<-- analyze an eviction sequence: simulate the cache, read eviction sequence, determine youngest item evicted
-
-How to estimate approximation guarantee?
-<-- I have reread Arora's article and I cannot determine what directly affects the approximation factor c
-
-Get NRU cache eviction analyzer notes from Lenovo, no from google drive
-<-- what does each version do?
-<-- how many versions in total?
-
-check performance compared to Christofides and Concorde
-<-- List all solvers and place them into one of three categories: exact, approximation, heuristic
-<-- Performance of each solver
-<-- Runtime and memory requirements 
-
-a100
-<-- Replace bubblesort with insertion_sort
-
-Tue, Aug 16, 2016: a100, linear probe hashing, LRU, NRU, cuckoo hashing, skiplists all seem to work finally
-<-- Beigel conversation: he's unsure of whether QUICK_SOLVE is interesting, so he suggested I compare the performance of a100 to other implementations
-<-- Chinese Arora, Argentinian Arora, Concorde, Christofides, ACO
-<-- Also, he reminded me to make sure the Cache Eviction Analyzer works and is able to verify the predictions he made about NRU.
-<-- How hard would it be to change the maximum number of crossings of the algorithm? Check for max crossing = 1, 3, and 4 (2 is the current implementation)
-<-- Test NRU with LCSS
-<-- Implement other optimization problems: edit distance
-<-- Other problems to test the caching module: tsp, edit distance, lcss, oblivious lcss
-<-- oblivious version of lcss tries all three options regardless.
-<-- See how much memory can be limited in order to solve TSP
-<-- He wants performance data with QUICK_SOLVE and SHORT_CIRCUIT shut off
-<-- With respect to expectation of committee, tell them what has been done, then what my system can do
-
-What are all options for solution?
-QUICK_SOLVE <-- extend this to two iterations per loop instead of just one
-TWO_PASS_QUICK_SOLVE ^^^ for one cross and for two cross
-SHORT_CIRCUIT <-- extend this allow a threshold to be met, for example the nth improvement
-SCHEMA_FILTERING 
+Ensure cache doesn't allow inserting item already present <-- do this for all types of insertions
 
 What are all caching options?
-linear probe hash table
+linear probe hash table with and without deletions
+cuckoo hashing with 2, 3, or 4 tables
 LRU using linear probe hashing with deletions (makes use of a priority queue to evict the least recently used item)
 NRU using cuckoo hashing with 2, 3, or 4 hash tables
 
-Need a script that tries to solve an instance using each different caching strategy
-<-- batch_caching_strategies
+Efficiency and Productivity
+Willpower not enough
+Start the project
+Zeigarnik effect: the need to finish what is started
+More deliberate practice: focus energy in packets of intense work with 15-20 min break
+Deadline
+Accountability chart: timespan & activities accomplished in this timespan
+Stop multitasking
+Make list at night of what you'll accomplish tomorrow
+Establish a home for items
+Time activities
+Keep to a regular schedule
+Commit to downtime
+Impatience is the enemy of efficiency
 
-What are the constraints for table size and queue size in LRU?? <-- IMPORTANT
+Rework the way availability is implemented in cuckoo hashing, then retest
+Per conversation with Beigel, cuckoo and NRU/NRI are now understandably tied to one another
+Made sure cuckoo hashing all makes use of pointers to function available_
 
-Need ability to write results in batch mode for other optimization problems
+the ratio of capacity to max_key determines how many repeat keys will be encountered. Try high, medium, and low ratios.
+keep max_key around 256 and vary capacity
+the size of max_key determines how many bytes will be allocated to the key --> not as important for now
+basically vary up capacity
 
-Run Concorde on Owl's Nest
-<-- How does the speed of execution compare between the Toshiba, the Lenovo, and Owl's Nest?
-<-- Synchronize github repos to Owl's Nest
+Which collision resolution policies must be tested? <-- linear_probe, linear_probe_with_deletions, cuckoo
 
-Begin describing various parts of thesis <-- IMPORTANT: remember to include the prelim content
+Make two categories of operation sequences with feedback: with deletions and without deletions
 
-Ensure cache doesn't allow inserting item already present <-- not sure how important, ask Beigel
+memoization tests are in memo100
 
-See Knuth Volume 4A about bin packing and other approximation algorithms
+----------------------------
+How many tests use operation sequences with feedback? Because I want to add a parameter which says whether deletions are used.
 
-=========================================================================================================================
-                                      D O N E
-=========================================================================================================================
+in project: lcss100
+input_sequence_generator (remove?) <-- update
+lru_access_generator (old operation sequences?) <-- update
+
+in project: memo100
+generate_artificial_operation_sequence_feedback <-- update
+generate_operation_sequence_without_feedback <-- update
+hashing_test_read_write_delete <-- update
+
+in project: memo_batch_tester
+memo_tests.sh
+test_calculate_table_size.sh
+----------------------------
+
+Capacity must be even too
+Cache does not support sizes lower than 8 apparently. I need to add warning messages and change the tests.
+
+---------------------
+Check calculate_table_size. These are the table sizes
+
+linear_probe
+      table_size <= 8   --> 8
+9  <= table_size <= 16  --> 16
+17 <= table_size <= 32  --> 32
+33 <= table_size <= 64  --> 64
+
+cuckoo (k=2)
+      table_size <= 8   --> 8
+9  <= table_size <= 16  --> 16
+17 <= table_size <= 32  --> 32
+33 <= table_size <= 64  --> 64
+
+cuckoo (k=3)
+      table_size <= 12  --> 12
+13 <= table_size <= 24  --> 24
+25 <= table_size <= 48  --> 48
+49 <= table_size <= 96  --> 96
+
+cuckoo (k=4)
+      table_size <= 16  --> 16
+17 <= table_size <= 32  --> 32
+33 <= table_size <= 64  --> 64
+65 <= table_size <= 128 --> 128
+---------------------
+
+How is CUCKOO_LOAD_FACTOR supposed to be set? <-- right now this is table_size = cuckoo_k * 2^k and choose k such that table_size >= original_size
+
+Make one test that checks what the table size should be then make all tests correspond
+
+Resolutions and goals for 2017
+1. Improve time management
+2. Take my shots early (on the squash court and in life)
+3. Develop musical depth
+4. Cultivate peace of mind
+5. Learn Bengali
+6. Express gratitude to everyone in my life
+7. Laugh at myself whenever I take life too seriously
+8. Assert myself more often
+9. Find and practice many creative & artistic outlets
+10. Be the change I wish to see in the world
+One major bottleneck that I've discovered is that my tests take too long to grade
+Make simpler tests!
 
 How to estimate run time?
 <-- Currently, the only indication I have is that the number of portals visited is the main parameter affecting runtime.
@@ -471,10 +558,10 @@ quick_solve and short_circuit                      0.0028054083, 1.3894251244
 two_pass_one_crossing, quick_solve_two_crossings   0.0028067847, 1.3894251244
 quick_solve_two_crossings                          0.0029605992, 1.3924853486
 quick_solve (both)                                 0.0030846703, 1.3320434198
-no short circuit, two_pass_one, quick_two          0.002850397, 1.2431653561  
+no short circuit, two_pass_one, quick_two          0.0028503970, 1.2431653561  
 no short, two_pass_one, multi-pass_two             0.0465469755, 1.1188713246 <-----This seems like best compromise
 no short circuit, normal one, multi-pass_two       0.0904835755, 1.1093664346
-quick_solve_one_crossing                           0.2821564037, 1.12662484    
+quick_solve_one_crossing                           0.2821564037, 1.1266248400    
 short_circuit                                      0.3525482397, 1.0670735311
 
 When will I be ready to obtain results with this solver?? <-- after the cache eviction analyzer is finished
@@ -489,6 +576,19 @@ identical points: what to do with them? Current solution is fine.
 Need ability to write results in batch mode in order to save to csv file  <-- IMPORTANT: is there a batch solver for a100?
 
 Check and describe the format of the tspr file format: optionally have points for graphing <-- check if this is done
+
+Tue, Aug 16, 2016: a100, linear probe hashing, LRU, NRU, cuckoo hashing, skiplists all seem to work finally
+<-- Beigel conversation: he's unsure of whether QUICK_SOLVE is interesting, so he suggested I compare the performance of a100 to other implementations
+<-- Chinese Arora, Argentinian Arora, Concorde, Christofides, ACO
+<-- Also, he reminded me to make sure the Cache Eviction Analyzer works and is able to verify the predictions he made about NRU.
+<-- How hard would it be to change the maximum number of crossings of the algorithm? Check for max crossing = 1, 3, and 4 (2 is the current implementation)
+<-- Test NRU with LCSS
+<-- Implement other optimization problems: edit distance
+<-- Other problems to test the caching module: tsp, edit distance, lcss, oblivious lcss
+<-- oblivious version of lcss tries all three options regardless.
+<-- See how much memory can be limited in order to solve TSP
+<-- He wants performance data with QUICK_SOLVE and SHORT_CIRCUIT shut off
+<-- With respect to expectation of committee, tell them what has been done, then what my system can do
 
 Test a100 for size of largest instances solvable, and special/edge cases <-- IMPORTANT
 <-- As of Aug 11, the solver can find a tour for instances as large as 3500 points
@@ -698,7 +798,7 @@ LRU tests fail!! <-- rebuild threshold wasn't calculated properly
 
 Where are the tests for LRU? <-- They're in lcss100
 
-Make sure parse options works the same way accros all projects (use lcss_batch_solver as guide) <-- check if this is done
+Make sure parse options works the same way across all projects (use lcss_batch_solver as guide) <-- check if this is done
 a100: YES
 arora_tsp_schema_table_generator: No Options
 cache_eviction_analyzer: YES
@@ -733,10 +833,10 @@ Java graphing app writes weird green line
     Fix Java graphing app to account for new format
 }
 
-need ability to toggle the writing of points for graphing to tspr file via command line options
+Toggles the writing of points for graphing to tspr file via command line options
 -write_graphing_data
 
-need to be able to pass caching options through to a100 at command line
+Passes caching options through to a100 at command line
 
 Make sure tests work for input and output files being located in the misc_phd folder
 
