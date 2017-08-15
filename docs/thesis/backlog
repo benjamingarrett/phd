@@ -1,138 +1,212 @@
-a100
+----------Begin software backlog----------
 
-do filename at the end
+skiplist in decreasing order
+1) add one on write
+2) subtract one on read
+3) sentinel is now zero
+3) greater_than instead of less_than
 
-finish operation sequence writer based partially off generate_artificial_operation_sequence_feedback
+(billion operations) skiplist with sentinel = zero, swap parameters of less_than, add one
+in order to test item recency faster
 
-How did indexes get written?
+need knuth-morris-pratt as recursive version, same for edit distance
 
-IS_ARTIFICIAL_FEEDBACK needs to follow TRUE=1 FALSE=0
+start with desired alpha and phi and reverse engineer k, d, a, and number of cuckoo tables
 
-Need to recreate input sequences. Where does that happen currently?
-Right now it's in meme100 as a set of tests
+first version doesn't give good alpha and phi but is faster
 
-Where is the code that generates input sequences with indexes and feedback?
+using tool we can figure out what load factor and freshness
 
-Add comments area to operation sequences in order to record the results of manually implemented tests
-- which modules are affected? memo_batch_test & skiplist_batch_test
-- which symbol encodes comment? using field-based input sequences
-- should this be modularized? Yes, because it is used in at least two places
-- what to call the module? input_sequence_reader
-- consolidate without_feedback, with_feedback, and with_indexes
+parts b and c obtain load factor and recency
 
-Work out by hand what the proper event_log content should be using a given operation sequence
+setup projects for edit distance
 
-Work out by hand what the results of the cache eviction analyzer should be using a given event_log
+compare clock with drunken where d=k-1
 
-nri_clock_absolute
-nri_drunken_absolute
-nru_clock_absolute
-nru_drunken_absolute
+consolidate drunken and clock
 
-nri_clock_relative
-nri_drunken_relative
-nru_clock_relative
-nru_drunken_relative
+measure freshness and check against prediction
 
-Largest timestamp that doesn't hang up nru is 20
+add parameters k_timestamps, d_recent_timestamps
 
-CityTech docs from past semesters
-PhD: backup all work
-127 grading
-150 grading
-AES deferment
-journal: incorporate dreams from past few days
-music: practice
-new ideas: find sources
+code up additional optimization problems: prefix/suffix, edit distance
 
+can testing nru be streamlined
 
+synch with github
 
-Now would be a good time to clean up the cuckoo hashing stuff
+Not easy to produce different random sequences
+
+Need sequences that test part C
+
+Need to check whether item is already there in NRU. I thought this was already the case!
+
+Check that get_cuckoo has been redesigned to work with the revised notions of availability
+
+There is an illegal eviction. Find out why it happened. nri_drunken
+
+without_deletions/operation_sequence_with_feedback-100-32-16-16 with k = 7, d = 2
+
+Make smaller examples. Find smallest example that features an illegal eviction
+
+Make sure all versions work as expected and deliver on their performance promises
+
+**fix problem with skiplist: skiplist sorts in ascending order, but I need descending order!!!
+-->Perhaps skiplist can have a parameter to choose which direction to sort items
+-->No sure how to solve this at the moment. There seems to be an off-by-one error...
+-->finish analyze_sequence_nri_clock() in cache_eviction_analyzer
+-->cache using linear probe hashing & skiplist in order to track insertions and their ages
+-->get_relative_age & get_absolute_age not working in fast versions
+
+**Replace bubblesort with insertion_sort in a100
+
+----------End software backlog----------
+
+Should I place constraints for table size and queue size in LRU? --> queue size in LRU is the intended cache size
+In LRU the queue size is the capacity of the cache!
+
+I don't think lru_accesses has the proper format, or maybe cache_eviction_analyzer needs to have an added function which reads it
+
+add pointer to function eviction
+
+How to encode the different versions of NRU? Right now there's only one version.
+These are the versions of NRU to be created:
+Not recently inserted caching with absolute timestamps and sequential time mod k:     nri_clock
+Not recently inserted caching with absolute timestamps and d-drunken time:            nri_drunken
+ 
+Not recently used caching with absolute timestamps and sequential time mod k:         nru_clock_absolute
+Not recently used caching with absolute timestamps and d-drunken time:                nru_drunken_absolute
+ 
+Not recently used caching with relative timestamps and sequential time mod k:         nru_clock_relative
+Not recently used caching with relative timestamps and d-drunken time:                nru_drunken_relative
 
 In analyzing LRU evicted item should always be the oldest
 
-Implement NRU completely: 
-Need to get evicted item. When a cache write is performed, the item position is either empty, deleted, or deemed "available".
-If the item is deemed "available" and is not empty or deleted, then it is evicted. 
-Part A
-NRI
-clock
-d-drunken
-
-Part B
-NRU recalculates in a pseudorandom way the timestamps when recent timestamps change to non-recent?
-
-Part C
-
----AFTER NRU STUFF---
-
-lru_accesses could be structured the way input sequences are structured
-
-Currently memo_tables has
-int64_t get_table_cost( struct tree_node * p, int64_t index[MAX_INDICES], int8_t n )
-void set_table_cost( struct tree_node * p, int64_t index[MAX_INDICES], int8_t n, int64_t cost )
-
-New cache wrapper for a100?
-int64_t cache_read_extended(unsigned char * key);
-void cache_write_extended(unsigned char * key, int64_t * value);
-
 Do I still need to collect data about number of rebuilds / insertion compared to n^2  ???
 
-for k=2 establish that probability of rebuild is much higher after table is 51% full
+----------Begin thesis items----------
 
-Begin writing about the cache
+**for k=2 establish that probability of rebuild is much higher after table is 51% full
 
-See Stanford article on cuckoo hashing by Charles Chen
-
-See double buffering and their relation to compilers, and mention this during LRU
-
-Graph of theoretical behavior on same graph as empirical behavior ???
-
+**Estimates
 NRU with Optimization Problems
-LCSS (marginally good)
-Arora (not confident)
-Edit distance (linear)
-Prefix/Suffix problem in automata theory
 
-How to estimate approximation guarantee?
+1) Arora (not confident)
+2) LCSS: (marginally good) NRU should be within constant factor of LRU
+3) Oblivious LCSS: LRU should do better than LCSS
+4) Edit distance: (quadratic table size) similar to oblivious LCSS 
+5) KMP algorithm: (linear table size)
 
-How to estimate runtime performance of a100?
+load factor and recency
 
-check performance compared to Christofides and Concorde
+LRU is slower and uses more memory
+
+
+
+
+Prefix/Suffix problem in automata theory: 
+see article, Gusfield, D.; Landau, G.M.; Schieber, B.; (1992). An efficient algorithm for the 
+all pairs suffix-prefix problem. Information Processing Letter, v. 41, n. 4, p. 181-185.
+
+
+**Graph of theoretical behavior on same graph as empirical behavior ???
+
+**See double buffering and their relation to compilers, and mention this during LRU
+
+**Estimate approximation guarantee?
+
+**Estimate runtime performance of a100?
+
+**check performance compared to Christofides and Concorde
 <-- List all solvers and place them into one of three categories: exact, approximation, heuristic
 <-- Performance of each solver
 <-- Runtime and memory requirements 
 
-What are all options for solution?
-QUICK_SOLVE <-- extend this to two iterations per loop instead of just one
-TWO_PASS_QUICK_SOLVE ^^^ for one cross and for two cross
-SHORT_CIRCUIT <-- extend this allow a threshold to be met, for example the nth improvement
-SCHEMA_FILTERING 
+**Held-Karp
 
-What are the constraints for table size and queue size in LRU?? <-- IMPORTANT
+**See Stanford article on cuckoo hashing by Charles Chen
 
-Replace bubblesort with insertion_sort in a100
+**See Knuth Volume 4A about bin packing and other approximation algorithms
 
-Also, it is currently not possible to spawn more than one cache, which may or may not be a problem...
-
-Make a set_available operation as a future development
-
-Evictions to disk? Future direction to explore
-
-Three papers
+**Three papers
 1) Arora Implementation
 2) Data caching
 3) Automatic memoization
 
-Need ability to write results in batch mode for other optimization problems
+----------End thesis items----------
 
-See Knuth Volume 4A about bin packing and other approximation algorithms
+----------Begin future development----------
 
-Susanna Epp Discrete Math book
+Ability to write results in batch mode for other optimization problems
+
+Evictions to disk for certain caching strategies
+
+Make a set_available operation for certain caching strategies
+
+Code stand alone version of NRU that's less modular for the sake of efficiency
+
+Ability to instantiate more than one cache using a struct to contain everything that's global
+
+Does anyone except me actually care about the following items?
+What are all options for solution?
+QUICK_SOLVE <-- extend this to two iterations per loop instead of just one
+TWO_PASS_QUICK_SOLVE ^^^ for one cross and for two cross
+SHORT_CIRCUIT <-- extend this allow a threshold to be met, for example the nth improvement
+SCHEMA_FILTERING
+ 
+----------End future development----------
 
 =========================================================================================================================
                                       D O N E
 =========================================================================================================================
+
+(8/9/17) nri_clock has been thoroughly tested and seems to work
+
+(8/7/17) When I log the percentage of table entries that are available the number seem to be right. All six versions of 
+non-recent caching seem to be implemented. The following are all of the pointers to function in use:
+uint64_t (*MurmurHash)( const void * key, int len, uint64_t seed );
+void (*initialize_)(uint64_t table_size, uint64_t queue_size, uint8_t cuckoo_k);
+void * (*write_)(unsigned char key[HASHTABLE_KEY_LENGTH]);
+void * (*read_)(unsigned char key[HASHTABLE_KEY_LENGTH]);
+void (*report_)();
+uint64_t (*put_)(unsigned char key[HASHTABLE_KEY_LENGTH]);
+uint64_t (*get_)(unsigned char key[HASHTABLE_KEY_LENGTH]);
+char (*contains_)(unsigned char key[HASHTABLE_KEY_LENGTH]);
+void * (*delete_)(uint64_t position);
+char (*available_)(uint8_t current, uint64_t position);
+char (*expired_)(uint8_t current, uint64_t position);
+void (*timestamp_update_on_write_)();
+void (*timestamp_update_on_read_)(uint8_t current, uint64_t position);
+char (*recently_accessed_)(uint8_t current, uint64_t position);
+void (*evict_)(uint8_t current, uint64_t position);
+
+(8/2/17) cache_eviction_analyzer now has a function analyze_sequence_nri_clock() which analyzes result_sequences (event_log). It uses two arrays,
+timestamp[k] and key[t] which tell the timestamp of key k and the key having timestamp t respectively. The result sequence event_log is produced by
+memo_batch_tester. To the top of this file I manually add a line containing the tag NUM_OPERATIONS. This allows me to place an arbitrary number of 
+comment lines above that tag. The cache_eviction_analyzer outputs the minimum and maximum absolute and relative ages of all evicted items. 
+
+(7/2/17) Ensured timestamps are being set properly. I think nri_clock works now! 
+
+(7/1/17) Added manual retally of timestamp counts in write_nru if a rebuild happened. 
+
+(6/30/17) Created operation sequences, which means deciding which ones to create for now: 100, 1000, 10000, 100000, 1000000 with feedback without deletions. 
+
+(6/30/17) nri_clock decrements timestamp_count on insertion to a slot where an expired item resides. 
+
+(6/30/17) Cleaned up the cuckoo hashing stuff. 
+my original version(Beigel took issue with its design)
+put_cuckoo calls rebuild_cuckoo which calls itself
+Beigel's first version(currently in use)
+put_cuckoo_BEIGEL calls insert_cuckoo_BEIGEL which calls rebuild_cuckoo_BEIGEL which calls insert_cuckoo_BEIGEL
+Beigel's second version(seems not to work) 
+put_cuckoo_BEIGEL_2 calls rebuild_cuckoo_BEIGEL_2 which calls put_cuckoo_BEIGEL_2
+
+(6/30/17) Finished operation_sequence_reader and integrate this into memo_batch_tester 
+
+Sunday, June 16, 2017
+**Operation sequence writer
+parse parameters
+resolve directory name for operation sequences
 
 Make sure memo works with more timestamps, only need two sentinel values
 
@@ -881,4 +955,3 @@ memoization: NO
 misc_phd: NO
 random: NO
 statistics: NO
-
