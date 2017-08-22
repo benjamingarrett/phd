@@ -1,68 +1,51 @@
 ----------Begin software backlog----------
 
-skiplist in decreasing order
-1) add one on write
-2) subtract one on read
-3) sentinel is now zero
-3) greater_than instead of less_than
+Get memo_batch_tester fully tested then commit before handling anything else
+Check version 1 against 3 & 2 against 3
 
-(billion operations) skiplist with sentinel = zero, swap parameters of less_than, add one
-in order to test item recency faster
+1) do nru update on read in the correct way
 
-need knuth-morris-pratt as recursive version, same for edit distance
+2) currently analyzer doesn't update timestamps according to reads, this needs to be done in order for part B & C to be tested
 
-start with desired alpha and phi and reverse engineer k, d, a, and number of cuckoo tables
+I don't see what savings can be had from implementing version 2 as being separate from version 3 <-- and it seems like Beigel agrees!
 
-first version doesn't give good alpha and phi but is faster
+3) need knuth-morris-pratt as recursive version
 
-using tool we can figure out what load factor and freshness
+4) make edit distance project
+int editDistance (string x, string y){
+  if (x == "")
+     return y.length(); // base case
+  else if (y == "")
+     return x.length(); // base case
+  else {
+      int addDistance = editDistance(x, y.substr(0,y.length()-1)) + 1;
+      int removeDistance = editDistance(x.substr(0,x.length()-1), y) + 1;
+      int changeDistance = editDistance(x.substr(0,x.length()-1), 
+                                        y.substr(0,y.length()-1)) 
+        + (x[x.length()-1] == y[y.length()-1]) ? 0 : 1;
+      return min(min(addDistance, removeDistance), changeDistance);
+  }
+}
 
-parts b and c obtain load factor and recency
+a100 must be updated to initialize the cache the new way
 
-setup projects for edit distance
+need to replicate the test results obtained about lru
 
-compare clock with drunken where d=k-1
-
-consolidate drunken and clock
-
-measure freshness and check against prediction
-
-add parameters k_timestamps, d_recent_timestamps
-
-code up additional optimization problems: prefix/suffix, edit distance
-
-can testing nru be streamlined
-
-synch with github
-
-Not easy to produce different random sequences
+Test with these problems
+1) Arora (not confident): a100
+2) LCSS: (marginally good) NRU should be within constant factor of LRU: lcss100
+3) Oblivious LCSS: LRU should do better than LCSS: lcss100 with parameter; this version solves all three subproblems
+4) Edit distance: (quadratic table size) similar to oblivious LCSS: edit_distance100
+5) KMP algorithm: (linear table size) kmp100
 
 Need sequences that test part C
-
-Need to check whether item is already there in NRU. I thought this was already the case!
-
-Check that get_cuckoo has been redesigned to work with the revised notions of availability
-
-There is an illegal eviction. Find out why it happened. nri_drunken
-
-without_deletions/operation_sequence_with_feedback-100-32-16-16 with k = 7, d = 2
-
-Make smaller examples. Find smallest example that features an illegal eviction
-
-Make sure all versions work as expected and deliver on their performance promises
-
-**fix problem with skiplist: skiplist sorts in ascending order, but I need descending order!!!
--->Perhaps skiplist can have a parameter to choose which direction to sort items
--->No sure how to solve this at the moment. There seems to be an off-by-one error...
--->finish analyze_sequence_nri_clock() in cache_eviction_analyzer
--->cache using linear probe hashing & skiplist in order to track insertions and their ages
--->get_relative_age & get_absolute_age not working in fast versions
 
 **Replace bubblesort with insertion_sort in a100
 
 ----------End software backlog----------
 
-Should I place constraints for table size and queue size in LRU? --> queue size in LRU is the intended cache size
+Queue size in LRU is the intended cache size
+
 In LRU the queue size is the capacity of the cache!
 
 I don't think lru_accesses has the proper format, or maybe cache_eviction_analyzer needs to have an added function which reads it
@@ -101,13 +84,9 @@ load factor and recency
 
 LRU is slower and uses more memory
 
-
-
-
 Prefix/Suffix problem in automata theory: 
 see article, Gusfield, D.; Landau, G.M.; Schieber, B.; (1992). An efficient algorithm for the 
 all pairs suffix-prefix problem. Information Processing Letter, v. 41, n. 4, p. 181-185.
-
 
 **Graph of theoretical behavior on same graph as empirical behavior ???
 
@@ -159,6 +138,8 @@ SCHEMA_FILTERING
 =========================================================================================================================
                                       D O N E
 =========================================================================================================================
+
+(8/19/17) memo is now initialized the right way, namely using (argc,argv)
 
 (8/9/17) nri_clock has been thoroughly tested and seems to work
 
