@@ -1,73 +1,69 @@
 ----------Begin software backlog----------
 
-Get memo_batch_tester fully tested then commit before handling anything else
-Check version 1 against 3 & 2 against 3
+Update all a100 scripts
 
-1) do nru update on read in the correct way
+a100 scripts need to give key length always
 
-2) currently analyzer doesn't update timestamps according to reads, this needs to be done in order for part B & C to be tested
+1) Update all lcss100 scripts
 
-I don't see what savings can be had from implementing version 2 as being separate from version 3 <-- and it seems like Beigel agrees!
+2) Update lcss_batch_solver scripts
 
-3) need knuth-morris-pratt as recursive version
+3) Add ability to process command line parameters to edit_distance100
 
-4) make edit distance project
-int editDistance (string x, string y){
-  if (x == "")
-     return y.length(); // base case
-  else if (y == "")
-     return x.length(); // base case
-  else {
-      int addDistance = editDistance(x, y.substr(0,y.length()-1)) + 1;
-      int removeDistance = editDistance(x.substr(0,x.length()-1), y) + 1;
-      int changeDistance = editDistance(x.substr(0,x.length()-1), 
-                                        y.substr(0,y.length()-1)) 
-        + (x[x.length()-1] == y[y.length()-1]) ? 0 : 1;
-      return min(min(addDistance, removeDistance), changeDistance);
-  }
-}
+4) Implement Knuth-Morris-Pratt as recursive algorithm
 
-a100 must be updated to initialize the cache the new way
+5) Make sure LRU writes eviction logs that make sense?
 
-need to replicate the test results obtained about lru
-
-Test with these problems
-1) Arora (not confident): a100
-2) LCSS: (marginally good) NRU should be within constant factor of LRU: lcss100
-3) Oblivious LCSS: LRU should do better than LCSS: lcss100 with parameter; this version solves all three subproblems
-4) Edit distance: (quadratic table size) similar to oblivious LCSS: edit_distance100
-5) KMP algorithm: (linear table size) kmp100
-
-Need sequences that test part C
-
-**Replace bubblesort with insertion_sort in a100
+----
+LCSS: (marginally good) NRU should be within constant factor of LRU: lcss100
+Oblivious LCSS: LRU should do better than LCSS: lcss100 with parameter; this version solves all three subproblems
+Edit distance (quadratic table size) similar to oblivious LCSS: edit_distance100
+Arora (not confident): a100
+KMP algorithm (linear table size): kmp100
 
 ----------End software backlog----------
 
-Queue size in LRU is the intended cache size
-
-In LRU the queue size is the capacity of the cache!
-
-I don't think lru_accesses has the proper format, or maybe cache_eviction_analyzer needs to have an added function which reads it
-
-add pointer to function eviction
-
-How to encode the different versions of NRU? Right now there's only one version.
-These are the versions of NRU to be created:
-Not recently inserted caching with absolute timestamps and sequential time mod k:     nri_clock
-Not recently inserted caching with absolute timestamps and d-drunken time:            nri_drunken
- 
-Not recently used caching with absolute timestamps and sequential time mod k:         nru_clock_absolute
-Not recently used caching with absolute timestamps and d-drunken time:                nru_drunken_absolute
- 
-Not recently used caching with relative timestamps and sequential time mod k:         nru_clock_relative
-Not recently used caching with relative timestamps and d-drunken time:                nru_drunken_relative
-
-In analyzing LRU evicted item should always be the oldest
-
-Do I still need to collect data about number of rebuilds / insertion compared to n^2  ???
-
 ----------Begin thesis items----------
+
+Discuss problems solved with NRU in order of memory requirements
+
+Curtail or limit discussion on the heuristics which limit runtime and solution quality
+
+Change order of thesis: caching then arora --> need introductory discussions about caching theory
+
+Sparse dynamic programming deserves its own treatment. Sparsity in dynamic programming has been used in LCSS, but
+I need to find out if and where it has been studied in trying to solve edit distance, tsp, and KMP
+
+Make a master list of all topics about which to carry out a literature search
+
+Organize thesis into two parts:
+
+================ 
+I) Arora's algorithm
+for analysis of runtime performance look at max number of portals as a function of the number of input
+    points
+
+II) NRI/NRU Caching
+
+Versions:
+1) NRI
+2) NRU
+3) NRU relative
+
+Performance on LCSS, Oblivious, Edit, KMP, Arora
+
+Compare with LRU
+
+Discussion of LRU:
+--Queue size in LRU is the intended cache size.
+--In analyzing LRU evicted item should always be the oldest.
+================
+
+Discuss sparse dynamic programming
+
+See articles on sparse dynamic programming
+
+See Aho, Hopcroft, Ullman "Data Structures and Algorithms"
 
 **for k=2 establish that probability of rebuild is much higher after table is 51% full
 
@@ -83,10 +79,6 @@ NRU with Optimization Problems
 load factor and recency
 
 LRU is slower and uses more memory
-
-Prefix/Suffix problem in automata theory: 
-see article, Gusfield, D.; Landau, G.M.; Schieber, B.; (1992). An efficient algorithm for the 
-all pairs suffix-prefix problem. Information Processing Letter, v. 41, n. 4, p. 181-185.
 
 **Graph of theoretical behavior on same graph as empirical behavior ???
 
@@ -111,20 +103,98 @@ all pairs suffix-prefix problem. Information Processing Letter, v. 41, n. 4, p. 
 1) Arora Implementation
 2) Data caching
 3) Automatic memoization
+4) Sparse dynamic programming for LCSS (see numerous articles on this)
+
+Cache oblivious algorithms or optimal cache-oblivious algorithm
+
+See Harald Prokop. "Cache-Oblivious Algorithms" Master's thesis, MIT. 1999.
+The idea (and name) for cache-oblivious algorithms was conceived by Charles E. Leiserson as early as 1996 and first 
+published
+by Harald Prokop in his master's thesis at MIT in 1999.
+
+Paul V. Bolotoff. "Functional Principles of Cache Memory". 2007.
+
+Hong-Tai Chou and David J. Dewitt. An Evaluation of Buffer Management Strategies for Relational Database Systems. VLDB, 
+1985.
+
+An Efficient Simulation Algorithm for Cache of Random Replacement Policy
+
+Ramakrishna Karedia, J. Spencer Love, and Bradley G. Wherry. Caching Strategies to Improve Disk System Performance. 
+In Computer, 1994.
+
+Bilal, Muhammad, et al. "A Cache Management Scheme for Efficient Content Eviction and Replication in Cache Networks" 
+IEEE Access.
+
+Background about caching, aka cache replacement algorithms, aka cache replacement policies
+
+Belady's Algorithm: the clairvoyant algorithm "farthest in the future", "the optimal algorithm"
+
+tardos book about lru
+
+Least Recently Used LRU 
+Time aware LRU (TLRU)
+Segmented (SLRU)
+
+
+FIFO
+LIFO
+Most Recently Used (MRU)
+Pseudo-LRU
+Random Replacement
+Least-Frequently Used (LFU)
+LFU with Dynamic Aging (LFUDA)
+Low Inter-reference Recency Set (LIRS)
+Adaptive Replacement Cache (ARC)
+Clock with Adaptive Replacement (CAR)
+Multi Queue (MQ) caching algorithm
+
+
+Random-access machine is an abstract machine in the general class of register machines. 
+
+Random-access stored-program machine (RASP)
+
+The Harvard architecture is a computer architecture with physically separate storage and signal pathways for 
+instructions and data.
 
 ----------End thesis items----------
 
 ----------Begin future development----------
 
-Ability to write results in batch mode for other optimization problems
+Talk about patenting versus open sourcing
 
+Compare performance with STL
+
+Develop a distributed version
+
+Add the ability to use from other programming languages, eg. Java Native Interface
+
+Thesis:
 Evictions to disk for certain caching strategies
-
 Make a set_available operation for certain caching strategies
 
-Code stand alone version of NRU that's less modular for the sake of efficiency
+Other problems for dynamic programming:
+Longest Increasing Subsequence
+Minimum Partition
+Ways to cover a distance (see: www.geeksforgeeks.org/top-10-algorithms-in-interview_questions)
+Longest Path in Matrix
+Subset Sum Problem
+Optimal Strategy for a Game
+0-1 Knapsack Problem
+Boolean Parenthesization Problem
 
+With respect to the future work that this research could lead to in paging, an update operation and a dirty bit which
+indicates which pages need to be written to disk
+
+Omitted:
+Ability to write results in batch mode for other optimization problems
+Code stand alone version of NRU that's less modular for the sake of efficiency
 Ability to instantiate more than one cache using a struct to contain everything that's global
+Replace bubblesort with insertion_sort in a100, but actually shell sort seems to be better!
+Make sure the cache_size is set properly and take the value given and apply it directly but merely checking that
+hashtable size = k2^q
+Fix fast versus slow operations in cache_eviction_analyzer
+
+Do I still need to collect data about number of rebuilds / insertion compared to n^2  ??? What part was this from?
 
 Does anyone except me actually care about the following items?
 What are all options for solution?
@@ -134,10 +204,115 @@ SHORT_CIRCUIT <-- extend this allow a threshold to be met, for example the nth i
 SCHEMA_FILTERING
  
 ----------End future development----------
+----------Begin general backlog-----------
 
+335_common repo then add several matrices and testing script
+Freivalds' algorithm verifies in O(n^2) if AB=C
+Strothers-Williams
+Harwell-Boeing file format (HB format)
+MatrixMarket format
+the Matrix Market is NIST repository for test data for use in caparative studies of algorithms for numerical linear 
+algebra
+
+----------End general backlog-----------
+----------Begin background list----------
+
+Big Data, Storm, Clojure, AWS, Spark, Hadoop, NoSQL, JSON, ElasticSearch, RabbitMQ
+
+C++: vector, map, and all other container classes
+Java
+Scala
+Clojure
+Python
+
+priority queue insert and delete min
+Cholesky Decomposition
+GNU Scientific Library
+Algorithms for mathematical operations
+Strassen's algorithm for matrix multiplication
+
+----------End background list----------
 =========================================================================================================================
                                       D O N E
 =========================================================================================================================
+
+(11/2/17) All scripts in a100/scripts point to input and output in the correct pathnames. In memo it is now possible to 
+turn off eviction logging using a preprocessor directive. When doing a read in nru, we need to check how many non-recent 
+items there are before looking through the whole table. Scripts interleave running memo_batch_tester & 
+cache_eviction_analyzer
+
+(10/17/17) nru appears to be tested in all of its flavors
+
+(10/14/17) a100 now works with the new caching interface, plus I cleaned up the way builds are done and put scripts where
+they should be. Now edit_distance100 now is updated to initialize the cache the new way and works. Same for lcss100. 
+Added oblivious option to lcss --oblivious_lcss 1
+
+(10/10/17) In memo added function pointers for most_recently_accessed_ because nru didn't seem to be running properly.
+Made four input operation sequences.
+First two sequences:
+write 2nlog(n) sequential items
+read the last 2(ka-1)n items written, oldest to newest
+write n sequential items
+Second two sequences:
+write 2nlog(n) sequential items
+loop k times:
+    read the last 2(ka-1)n items written, oldest to newest
+write n sequential items
+----
+I made the sequence writer module create longer streaks of reads, plus more writes until it 
+gave enough evictions.
+
+(10/4/17) Added the ability to operation_sequence_writer to perform repeat reads with a given percentage probability and 
+having length falling between a given min and max. 
+
+(9/29/17) Seems like timestamp_update_on_read_nru works now. I rewrote it with new variables, and I changed the way 
+timestamp updates are logged. The cache_eviction_analyzer didn't need to be changed. I also added the ability to control 
+the percentage of reads in an operation sequence (operation_sequence_writer). Now the event_log files that the 
+memo_batch_test module makes can be read directly by the cache_eviction_analyzer without that slow preprocessing I 
+needed to do before.
+
+(9/24/17) Just fixed a very hard to find bug: timestamp_update_on_read_nru was not incrementing correctly after a change
+in timestamps
+
+(9/22/17) NRI is fully tested and meets performance expectations
+
+(9/20/17) Tested alpha and phi guarantees for n={16, 32, 64}, k={3,...,9}, for all valid values of aN for nri_clock
+
+(9/19/17) Add the ability to check that MAX_ITEMS_PER_TIMESTAMP is within bounds
+
+(9/16/17) Maintain max_alpha
+
+(9/15/17) Tested cuckoo hashing by adding auxiliary table and if a rebuild happened double check before and after. 
+If any item that was in the cache prior to a rebuild is in the cache a number of times not equal to one, then it is 
+checked among a list of evicted items
+
+test_temp_cache_copy, test_temp_evicted_list, test_temp_cache_copy_count
+
+(9/14/17) nri_clock seems to meet performance expectations for alpha and phi
+
+(9/13/17) I fixed cuckoo hashing and ran nri_clock and nri_d_drunken, both of which seem to work.
+Added code which can be activated or deactivated to perform correctness checks using macro CAREFUL.
+Question for Beigel: what should happen if the table is not full and every timestamp has reached
+MAX_ITEMS_PER_TIMESTAMP? Answer: it should never happen. This accounts for my doubt about 
+Three cases to account for and describe what happens
+1) max_items_per_timestamp < N / k
+2) max_items_per_timestamp = N / k
+3) N / k < max_items_per_timestamp
+Added parameter --max_items_per_timestamp
+Beigel agrees that part A versions 2 & 3 are not different enough to implement them separately.
+Removed get_current_time() and just use nru_time, plus the timestamp queue is implemented in the proper way
+
+(9/10/17) I finally realized that eviction of a random item must be done in both part A and B. This is the ONLY way in 
+which the parameters can work out.
+
+(8/24/17) cache_eviction_analyzer now read handle evictions arising from reads and writes. It is refined and simplified.
+Plus, now memo logs events arising from reads and writes. Beigel agrees that there is likely little to be saved from a 
+separate implementation of drunken versus d_drunken
+
+(8/23/17) calculate_table_size now is based off of caching_strategy_type and correctly ensures that cuckoo tables have 
+size that is evenly divisible by cuckoo_k
+
+(8/22/17) cuckoo runs faster now because I calculate pointers to the k tables one time, plus calculate one time the mask
 
 (8/19/17) memo is now initialized the right way, namely using (argc,argv)
 
@@ -161,16 +336,19 @@ void (*timestamp_update_on_read_)(uint8_t current, uint64_t position);
 char (*recently_accessed_)(uint8_t current, uint64_t position);
 void (*evict_)(uint8_t current, uint64_t position);
 
-(8/2/17) cache_eviction_analyzer now has a function analyze_sequence_nri_clock() which analyzes result_sequences (event_log). It uses two arrays,
-timestamp[k] and key[t] which tell the timestamp of key k and the key having timestamp t respectively. The result sequence event_log is produced by
-memo_batch_tester. To the top of this file I manually add a line containing the tag NUM_OPERATIONS. This allows me to place an arbitrary number of 
-comment lines above that tag. The cache_eviction_analyzer outputs the minimum and maximum absolute and relative ages of all evicted items. 
+(8/2/17) cache_eviction_analyzer now has a function analyze_sequence_nri_clock() which analyzes result_sequences 
+(event_log). It uses two arrays, timestamp[k] and key[t] which tell the timestamp of key k and the key having 
+timestamp t respectively. The result sequence event_log is produced by memo_batch_tester. To the top of this file I 
+manually add a line containing the tag NUM_OPERATIONS. This allows me to place an arbitrary number of comment lines 
+above that tag. The cache_eviction_analyzer outputs the minimum and maximum absolute and relative ages of all evicted 
+items. 
 
 (7/2/17) Ensured timestamps are being set properly. I think nri_clock works now! 
 
 (7/1/17) Added manual retally of timestamp counts in write_nru if a rebuild happened. 
 
-(6/30/17) Created operation sequences, which means deciding which ones to create for now: 100, 1000, 10000, 100000, 1000000 with feedback without deletions. 
+(6/30/17) Created operation sequences, which means deciding which ones to create for now: 100, 1000, 10000, 100000, 
+1000000 with feedback without deletions. 
 
 (6/30/17) nri_clock decrements timestamp_count on insertion to a slot where an expired item resides. 
 
@@ -230,7 +408,8 @@ for g=1 to N
 
 Took event_logging out of memo_batch_test
 
-Beigel was saying to allocate only certain number of bits to the timestamp. Right now there are two bits allocated to DELETED & EMPTY flags.
+Beigel was saying to allocate only certain number of bits to the timestamp. Right now there are two bits allocated to 
+DELETED & EMPTY flags.
 Two bits for vacancy, six bits for timestamp
 
 Macros all changed in order to handle vacancy properly
@@ -243,9 +422,9 @@ skiplist: (time, key)
 
 LRU has delete_enabled permanently set so that internal deletions always work, but external deletions are disabled
 
-Logging evictions was challenging because the result is determined in a different module than where the eviction is determined
-So just log (op<-{EVICTION,NO-EVICTION},key, evicted_key) on one line, then (op <-{READ,WRITE}, key, result) on second line
-This is just for LRU and NRU because no other caching strategy does evictions
+Logging evictions was challenging because the result is determined in a different module than where the eviction is 
+determined. So just log (op<-{EVICTION,NO-EVICTION},key, evicted_key) on one line, then (op <-{READ,WRITE}, key, result) 
+on second line. This is just for LRU and NRU because no other caching strategy does evictions
 
 Have eviction sequence that logs each operation on two lines
 event_log
@@ -346,7 +525,8 @@ Make two categories of operation sequences with feedback: with deletions and wit
 memoization tests are in memo100
 
 ----------------------------
-How many tests use operation sequences with feedback? Because I want to add a parameter which says whether deletions are used.
+How many tests use operation sequences with feedback? Because I want to add a parameter which says whether deletions are 
+used.
 
 in project: lcss100
 input_sequence_generator (remove?) <-- update
@@ -393,7 +573,8 @@ cuckoo (k=4)
 65 <= table_size <= 128 --> 128
 ---------------------
 
-How is CUCKOO_LOAD_FACTOR supposed to be set? <-- right now this is table_size = cuckoo_k * 2^k and choose k such that table_size >= original_size
+How is CUCKOO_LOAD_FACTOR supposed to be set? <-- right now this is table_size = cuckoo_k * 2^k and choose k such that 
+table_size >= original_size
 
 Make one test that checks what the table size should be then make all tests correspond
 
@@ -533,8 +714,8 @@ Beigel's testing feedback
 <-- multiple curves, easier and clearer questions
 <-- homeworks about things students did badly in
 
-Allocation of schemas was fixed. The case for five segments wasn't too big after all, nor was it necessary to batch process
-choose(8,2) + 2 * choose(8,4) + 5 * choose(8,6) + 14 * choose(8,8)
+Allocation of schemas was fixed. The case for five segments wasn't too big after all, nor was it necessary to batch 
+process choose(8,2) + 2 * choose(8,4) + 5 * choose(8,6) + 14 * choose(8,8)
 
 # of one segment sets for max two crossings = 28
 # of two segment sets for max two crossings = 140
@@ -574,8 +755,8 @@ Previously perceived error may not be an error: DONE
 Sept 14, 2016, 00:27
 no short, two pass one, two pass two, ps < 7 filtered: 0.0236, 1.0948
 no short, normal one, two pass two, ps < 3 filtered: 0.0189, 1.0788
-This totally argues for generating smaller schema tables and considering more portals, instead of the current scenario which
-uses 22 schemas and skips portals
+This totally argues for generating smaller schema tables and considering more portals, instead of the current scenario 
+which uses 22 schemas and skips portals
 
 book: "Philosophical explanation"
 
