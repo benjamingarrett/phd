@@ -1,0 +1,32 @@
+Pseudocode for KMP failure function using 1-dimensional tables for T() and for SuffixPrefix().
+
+
+function SuffixPrefix(int k) { // return the length of the longest proper suffix of word[0..k] that is also a proper prefix of word[0..k]
+   if k < 0 then {
+      error("empty string has no proper suffix")
+   }
+   if k == 0 then {
+      return 0
+   }
+   c = word[k]
+   prev = SuffixPrefix(k-1)
+   while word[prev] !=c do {
+       prev = T(prev+1)
+   }
+   return prev+1
+}
+
+function T(int k) {
+   if k < 0 then {
+      error("")
+   }
+   if k == 0 then {
+      return -1
+   }
+   c = word[k]
+   prev = SuffixPref(k-1)
+   while word[prev] == k do {
+      prev = T(prev+1)
+   }
+   return prev
+}

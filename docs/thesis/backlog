@@ -1,5 +1,59 @@
 ----------Begin software backlog----------
 
+What does returning something correspond to?
+
+match the other direction
+
+next algorithm uses more space but saves time
+
+He's curious to find out what ___ does in terms of table lookups
+
+Nonrecursive version, build f table
+
+Turn next function back into an iterative one that uses the f table
+
+Big picture: if you use a cache for the recursive version, it is suspected that
+the f table won't really need to be stored. In other words the cache won't have
+to be as big as two tables
+
+
+
+
+
+investigate
+
+knuth iter 11 weird   <--- I realize why. The loop iterates one time too many
+knuth recu 10 too low <--- I realize why. This doesn't include the references to the Cormen function
+
+
+
+
+
+Beigel is surprised and impressed by the efficiency of the Knuth algorithm
+
+Count the number of references to the cache 
+Sum refs to cache
+reads and writes and total
+iterative too
+columns for sum of text refs, cache reads, and writes
+
+
+
+
+count the number of references to the text string
+
+email pseudocode
+
+
+
+write sequence of accesses for kmp
+
+edit_distance: add scripts
+
+Beigel says the table is the only thing that matters
+
+Implement KMP, need to ask Beigel about his pseudocode
+
 Update all a100 scripts
 
 a100 scripts need to give key length always
@@ -9,8 +63,6 @@ a100 scripts need to give key length always
 2) Update lcss_batch_solver scripts
 
 3) Add ability to process command line parameters to edit_distance100
-
-4) Implement Knuth-Morris-Pratt as recursive algorithm
 
 5) Make sure LRU writes eviction logs that make sense?
 
@@ -235,6 +287,12 @@ Strassen's algorithm for matrix multiplication
 =========================================================================================================================
                                       D O N E
 =========================================================================================================================
+
+(12/31/17) The other day I finally wrote a recursive version of the Knuth-Morris-Pratt algorithm. Beigel wanted me to 
+count the number of times the pattern was referenced, and he was surprised and impressed by the efficiency of the Knuth
+recursive algorithm I wrote
+
+(11/25/17) Reformatted all source and committed.
 
 (11/2/17) All scripts in a100/scripts point to input and output in the correct pathnames. In memo it is now possible to 
 turn off eviction logging using a preprocessor directive. When doing a read in nru, we need to check how many non-recent 
