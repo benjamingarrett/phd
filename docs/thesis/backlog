@@ -1,58 +1,116 @@
 ----------Begin software backlog----------
 
-What does returning something correspond to?
+    It seems that 0^k 1^k and 1^k 0^k would be interesting inputs for longest common subsequence.
+        So would 0^k 1^k ... 9^k and 9^k 8^k ... 0^k
+        So would 0^k 1^k ... 9^k and 1^k 2^k ... 9^k 0^k
+    Create a combined view so that you can visualize the information using fewer spreadsheets
+        Remove uninformative columns for the combined view if possible
+    Speed up the search process if possible so that you can collect data on longer instances.
+    There could be 6 versions of OLCS depending on which order you make the 3 recursive calls in.  See if order matters.
+    There could be 2 versions of LCS depending on which order you make the pair of recursive calls in.  See if order matters.
 
-match the other direction
+-----------LCSS & Oblivious LCSS-------------
 
-next algorithm uses more space but saves time
+Instance types:
+random from difference alphabets
+aaa to bbb
+aaa to aaa
+abab to baba
+abc to cba
 
-He's curious to find out what ___ does in terms of table lookups
+Sizes: 40, 80, 160, 320
 
+Decrease cache size until change in number of recursive calls is observed
+
+Make sure oblivious LCSS is implemented
+
+--------------KMP--------------------
+
+
+-------------Arora-------------------
+
+
+-----------then other caching strategies-----------------
+
+
+
+-----------then are we finally done????-----------------
+
+Explore hypothesis of confirming cache misses
+
+nri_clock is very slow, need to tweak parameters to make it faster <-- this was because CAREFUL
+was turned on
+
+
+
+Create instances for edit distance. No, for now use LCSS instances.
+So, modify the edit distance to read in those types of instances as well as
+reading in one at a time.
+
+Read in two instances for the edit distance
+
+Create a layer in between problem and cache which records accesses
+
+Beigel told me to work on measuring the number of references for each problem
+
+
+
+Most recently Dr. Beigel told me to get some things done.
+I take this to mean that I should focus on other tasks apart from KMP.
+So, I'll run the problems using the cache
+
+LCSS
+LCSS (oblivious)
+Edit distance
+Arora
+Knuth-Morris-Pratt
+
+We want to measure the performance of the NRU cache for each problem as input size
+increases.
+
+Survey caching strategies
+
+fix a100 scripts to use cache parameters
+
+
+a100 path length uses rescaled points, but it shouldn't
+
+----
+below is from the last time I spoke with Dr. Beigel
+
+
+What does returning something correspond to? It corresponds to setting a table value.
+match the other direction, ie. recursive to iterative
+"next" algorithm uses more space but saves time compared to the "f" algorithm
+He's curious to find out what next_from_f does in terms of table lookups
 Nonrecursive version, build f table
-
 Turn next function back into an iterative one that uses the f table
 
 Big picture: if you use a cache for the recursive version, it is suspected that
 the f table won't really need to be stored. In other words the cache won't have
 to be as big as two tables
 
-
-
-
-
 investigate
 
 knuth iter 11 weird   <--- I realize why. The loop iterates one time too many
 knuth recu 10 too low <--- I realize why. This doesn't include the references to the Cormen function
 
-
-
-
-
 Beigel is surprised and impressed by the efficiency of the Knuth algorithm
 
-Count the number of references to the cache 
+Count the number of references to the cache
 Sum refs to cache
 reads and writes and total
 iterative too
 columns for sum of text refs, cache reads, and writes
 
-
-
-
 count the number of references to the text string
 
 email pseudocode
 
-
-
 write sequence of accesses for kmp
 
+
 edit_distance: add scripts
-
-Beigel says the table is the only thing that matters
-
-Implement KMP, need to ask Beigel about his pseudocode
 
 Update all a100 scripts
 
@@ -90,7 +148,7 @@ Make a master list of all topics about which to carry out a literature search
 
 Organize thesis into two parts:
 
-================ 
+================
 I) Arora's algorithm
 for analysis of runtime performance look at max number of portals as a function of the number of input
     points
@@ -115,7 +173,7 @@ Discuss sparse dynamic programming
 
 See articles on sparse dynamic programming
 
-See Aho, Hopcroft, Ullman "Data Structures and Algorithms"
+See Aho, Hopcroft, Ullman "Data Structures and Algorithms" --> I finally have this!!
 
 **for k=2 establish that probability of rebuild is much higher after table is 51% full
 
@@ -125,7 +183,7 @@ NRU with Optimization Problems
 1) Arora (not confident)
 2) LCSS: (marginally good) NRU should be within constant factor of LRU
 3) Oblivious LCSS: LRU should do better than LCSS
-4) Edit distance: (quadratic table size) similar to oblivious LCSS 
+4) Edit distance: (quadratic table size) similar to oblivious LCSS
 5) KMP algorithm: (linear table size)
 
 load factor and recency
@@ -143,7 +201,7 @@ LRU is slower and uses more memory
 **check performance compared to Christofides and Concorde
 <-- List all solvers and place them into one of three categories: exact, approximation, heuristic
 <-- Performance of each solver
-<-- Runtime and memory requirements 
+<-- Runtime and memory requirements
 
 **Held-Karp
 
@@ -160,21 +218,21 @@ LRU is slower and uses more memory
 Cache oblivious algorithms or optimal cache-oblivious algorithm
 
 See Harald Prokop. "Cache-Oblivious Algorithms" Master's thesis, MIT. 1999.
-The idea (and name) for cache-oblivious algorithms was conceived by Charles E. Leiserson as early as 1996 and first 
+The idea (and name) for cache-oblivious algorithms was conceived by Charles E. Leiserson as early as 1996 and first
 published
 by Harald Prokop in his master's thesis at MIT in 1999.
 
 Paul V. Bolotoff. "Functional Principles of Cache Memory". 2007.
 
-Hong-Tai Chou and David J. Dewitt. An Evaluation of Buffer Management Strategies for Relational Database Systems. VLDB, 
+Hong-Tai Chou and David J. Dewitt. An Evaluation of Buffer Management Strategies for Relational Database Systems. VLDB,
 1985.
 
 An Efficient Simulation Algorithm for Cache of Random Replacement Policy
 
-Ramakrishna Karedia, J. Spencer Love, and Bradley G. Wherry. Caching Strategies to Improve Disk System Performance. 
+Ramakrishna Karedia, J. Spencer Love, and Bradley G. Wherry. Caching Strategies to Improve Disk System Performance.
 In Computer, 1994.
 
-Bilal, Muhammad, et al. "A Cache Management Scheme for Efficient Content Eviction and Replication in Cache Networks" 
+Bilal, Muhammad, et al. "A Cache Management Scheme for Efficient Content Eviction and Replication in Cache Networks"
 IEEE Access.
 
 Background about caching, aka cache replacement algorithms, aka cache replacement policies
@@ -183,7 +241,7 @@ Belady's Algorithm: the clairvoyant algorithm "farthest in the future", "the opt
 
 tardos book about lru
 
-Least Recently Used LRU 
+Least Recently Used LRU
 Time aware LRU (TLRU)
 Segmented (SLRU)
 
@@ -201,11 +259,11 @@ Clock with Adaptive Replacement (CAR)
 Multi Queue (MQ) caching algorithm
 
 
-Random-access machine is an abstract machine in the general class of register machines. 
+Random-access machine is an abstract machine in the general class of register machines.
 
 Random-access stored-program machine (RASP)
 
-The Harvard architecture is a computer architecture with physically separate storage and signal pathways for 
+The Harvard architecture is a computer architecture with physically separate storage and signal pathways for
 instructions and data.
 
 ----------End thesis items----------
@@ -240,7 +298,10 @@ indicates which pages need to be written to disk
 Omitted:
 Ability to write results in batch mode for other optimization problems
 Code stand alone version of NRU that's less modular for the sake of efficiency
-Ability to instantiate more than one cache using a struct to contain everything that's global
+
+Ability to instantiate more than one cache using a struct to contain everything that's global, Beigel doesn't
+think caches work like that
+
 Replace bubblesort with insertion_sort in a100, but actually shell sort seems to be better!
 Make sure the cache_size is set properly and take the value given and apply it directly but merely checking that
 hashtable size = k2^q
@@ -254,7 +315,7 @@ QUICK_SOLVE <-- extend this to two iterations per loop instead of just one
 TWO_PASS_QUICK_SOLVE ^^^ for one cross and for two cross
 SHORT_CIRCUIT <-- extend this allow a threshold to be met, for example the nth improvement
 SCHEMA_FILTERING
- 
+
 ----------End future development----------
 ----------Begin general backlog-----------
 
@@ -263,7 +324,7 @@ Freivalds' algorithm verifies in O(n^2) if AB=C
 Strothers-Williams
 Harwell-Boeing file format (HB format)
 MatrixMarket format
-the Matrix Market is NIST repository for test data for use in caparative studies of algorithms for numerical linear 
+the Matrix Market is NIST repository for test data for use in caparative studies of algorithms for numerical linear
 algebra
 
 ----------End general backlog-----------
@@ -284,25 +345,61 @@ Algorithms for mathematical operations
 Strassen's algorithm for matrix multiplication
 
 ----------End background list----------
+
 =========================================================================================================================
                                       D O N E
 =========================================================================================================================
 
-(12/31/17) The other day I finally wrote a recursive version of the Knuth-Morris-Pratt algorithm. Beigel wanted me to 
+(2/3/18) I just sent Beigel 16 files which give results for LCS and OLCS tested using LRU and decreasing the cache size
+by one until trials take too long. LCS exhibits different behavior depending on what type of input is used, but OLCS
+exhibits the same behavior regardless of input type.
+
+(2/2/18) I fixed OLCS. It must make three recursive calls or zero, while LCS makes zero, one, or two recursive calls.
+
+(2/1/18) I sent him last night evidence that 0,1,2 to 2,1,0 comparisons, and 0,1,0,1 to 1,0,1,0 comparisons behave like
+the other instances I've tried so far. This evening he said he is satisfied with my progress and wants me to move on to
+other problems. Now I'm going to do experiments on LCSS and the oblivious version. Today I corrected my implementation
+of oblivious LCS and cleaned up my implementation of LCS to make sure it behaves like edit distance.
+
+(1/29/18) I sent him recursive function call counts for 40x40, 80x80, 160x160, 320x320, for alphabets {0,1}, {0,...,9},
+and {0,...,19}. Alphabet size has no effect on the counts. As string lengths are doubled the cache threshold appears to
+double.
+
+(1/26/18) I sent the same results as last time except for this time I use LRU. The cache size was able to get smaller.
+
+(1/25/18) I sent Beigel number of pattern references, cache reads and writes for one 80x80 random edit distance problem,
+where I halve the cache size using NRI_CLOCK. He asked for results about LRU.
+
+(1/8/18) In a100 results_directory needed adjusting, but after that the graphing ability works and the path viewer
+works too. I added the ability to search for an optimal tour having the same name as the instance filename. I modified
+a couple of the bash scripts to use the cache parameters. I added code to log the keys that are written and read.
+A bug in a100 that I found today after much investigation was that indexes weren't being zeroed and this caused
+millions of cache misses, many of which came after a100 had found the best distance. After I zero out the unused index
+values, I don't get any cache misses during get_path. As of now a100 is stable and finds solutions that are within
+5% of optimal for n=100 in 5-10 seconds.
+
+(1/6/18) Committed all code after I broke my screen in anger following a conversation with Beigel.
+Beigel does not want to make the cache encapsulated in order to be able to be instantiated multiple times.
+I added the ability to calculate next iteratively using the precomputed f table.
+I've been sending Beigel spreadsheets containing the number of references to the pattern, as well as the number of
+references to the tables being built.
+I've gotten kmp100 to work correctly, although Beigel says the table is the only thing that matters.
+
+(12/31/17) The other day I finally wrote a recursive version of the Knuth-Morris-Pratt algorithm. Beigel wanted me to
 count the number of times the pattern was referenced, and he was surprised and impressed by the efficiency of the Knuth
 recursive algorithm I wrote
 
 (11/25/17) Reformatted all source and committed.
 
-(11/2/17) All scripts in a100/scripts point to input and output in the correct pathnames. In memo it is now possible to 
-turn off eviction logging using a preprocessor directive. When doing a read in nru, we need to check how many non-recent 
-items there are before looking through the whole table. Scripts interleave running memo_batch_tester & 
+(11/2/17) All scripts in a100/scripts point to input and output in the correct pathnames. In memo it is now possible to
+turn off eviction logging using a preprocessor directive. When doing a read in nru, we need to check how many non-recent
+items there are before looking through the whole table. Scripts interleave running memo_batch_tester &
 cache_eviction_analyzer
 
 (10/17/17) nru appears to be tested in all of its flavors
 
 (10/14/17) a100 now works with the new caching interface, plus I cleaned up the way builds are done and put scripts where
-they should be. Now edit_distance100 now is updated to initialize the cache the new way and works. Same for lcss100. 
+they should be. Now edit_distance100 now is updated to initialize the cache the new way and works. Same for lcss100.
 Added oblivious option to lcss --oblivious_lcss 1
 
 (10/10/17) In memo added function pointers for most_recently_accessed_ because nru didn't seem to be running properly.
@@ -317,16 +414,16 @@ loop k times:
     read the last 2(ka-1)n items written, oldest to newest
 write n sequential items
 ----
-I made the sequence writer module create longer streaks of reads, plus more writes until it 
+I made the sequence writer module create longer streaks of reads, plus more writes until it
 gave enough evictions.
 
-(10/4/17) Added the ability to operation_sequence_writer to perform repeat reads with a given percentage probability and 
-having length falling between a given min and max. 
+(10/4/17) Added the ability to operation_sequence_writer to perform repeat reads with a given percentage probability and
+having length falling between a given min and max.
 
-(9/29/17) Seems like timestamp_update_on_read_nru works now. I rewrote it with new variables, and I changed the way 
-timestamp updates are logged. The cache_eviction_analyzer didn't need to be changed. I also added the ability to control 
-the percentage of reads in an operation sequence (operation_sequence_writer). Now the event_log files that the 
-memo_batch_test module makes can be read directly by the cache_eviction_analyzer without that slow preprocessing I 
+(9/29/17) Seems like timestamp_update_on_read_nru works now. I rewrote it with new variables, and I changed the way
+timestamp updates are logged. The cache_eviction_analyzer didn't need to be changed. I also added the ability to control
+the percentage of reads in an operation sequence (operation_sequence_writer). Now the event_log files that the
+memo_batch_test module makes can be read directly by the cache_eviction_analyzer without that slow preprocessing I
 needed to do before.
 
 (9/24/17) Just fixed a very hard to find bug: timestamp_update_on_read_nru was not incrementing correctly after a change
@@ -340,8 +437,8 @@ in timestamps
 
 (9/16/17) Maintain max_alpha
 
-(9/15/17) Tested cuckoo hashing by adding auxiliary table and if a rebuild happened double check before and after. 
-If any item that was in the cache prior to a rebuild is in the cache a number of times not equal to one, then it is 
+(9/15/17) Tested cuckoo hashing by adding auxiliary table and if a rebuild happened double check before and after.
+If any item that was in the cache prior to a rebuild is in the cache a number of times not equal to one, then it is
 checked among a list of evicted items
 
 test_temp_cache_copy, test_temp_evicted_list, test_temp_cache_copy_count
@@ -351,7 +448,7 @@ test_temp_cache_copy, test_temp_evicted_list, test_temp_cache_copy_count
 (9/13/17) I fixed cuckoo hashing and ran nri_clock and nri_d_drunken, both of which seem to work.
 Added code which can be activated or deactivated to perform correctness checks using macro CAREFUL.
 Question for Beigel: what should happen if the table is not full and every timestamp has reached
-MAX_ITEMS_PER_TIMESTAMP? Answer: it should never happen. This accounts for my doubt about 
+MAX_ITEMS_PER_TIMESTAMP? Answer: it should never happen. This accounts for my doubt about
 Three cases to account for and describe what happens
 1) max_items_per_timestamp < N / k
 2) max_items_per_timestamp = N / k
@@ -360,14 +457,14 @@ Added parameter --max_items_per_timestamp
 Beigel agrees that part A versions 2 & 3 are not different enough to implement them separately.
 Removed get_current_time() and just use nru_time, plus the timestamp queue is implemented in the proper way
 
-(9/10/17) I finally realized that eviction of a random item must be done in both part A and B. This is the ONLY way in 
+(9/10/17) I finally realized that eviction of a random item must be done in both part A and B. This is the ONLY way in
 which the parameters can work out.
 
 (8/24/17) cache_eviction_analyzer now read handle evictions arising from reads and writes. It is refined and simplified.
-Plus, now memo logs events arising from reads and writes. Beigel agrees that there is likely little to be saved from a 
+Plus, now memo logs events arising from reads and writes. Beigel agrees that there is likely little to be saved from a
 separate implementation of drunken versus d_drunken
 
-(8/23/17) calculate_table_size now is based off of caching_strategy_type and correctly ensures that cuckoo tables have 
+(8/23/17) calculate_table_size now is based off of caching_strategy_type and correctly ensures that cuckoo tables have
 size that is evenly divisible by cuckoo_k
 
 (8/22/17) cuckoo runs faster now because I calculate pointers to the k tables one time, plus calculate one time the mask
@@ -376,7 +473,7 @@ size that is evenly divisible by cuckoo_k
 
 (8/9/17) nri_clock has been thoroughly tested and seems to work
 
-(8/7/17) When I log the percentage of table entries that are available the number seem to be right. All six versions of 
+(8/7/17) When I log the percentage of table entries that are available the number seem to be right. All six versions of
 non-recent caching seem to be implemented. The following are all of the pointers to function in use:
 uint64_t (*MurmurHash)( const void * key, int len, uint64_t seed );
 void (*initialize_)(uint64_t table_size, uint64_t queue_size, uint8_t cuckoo_k);
@@ -394,31 +491,31 @@ void (*timestamp_update_on_read_)(uint8_t current, uint64_t position);
 char (*recently_accessed_)(uint8_t current, uint64_t position);
 void (*evict_)(uint8_t current, uint64_t position);
 
-(8/2/17) cache_eviction_analyzer now has a function analyze_sequence_nri_clock() which analyzes result_sequences 
-(event_log). It uses two arrays, timestamp[k] and key[t] which tell the timestamp of key k and the key having 
-timestamp t respectively. The result sequence event_log is produced by memo_batch_tester. To the top of this file I 
-manually add a line containing the tag NUM_OPERATIONS. This allows me to place an arbitrary number of comment lines 
-above that tag. The cache_eviction_analyzer outputs the minimum and maximum absolute and relative ages of all evicted 
-items. 
+(8/2/17) cache_eviction_analyzer now has a function analyze_sequence_nri_clock() which analyzes result_sequences
+(event_log). It uses two arrays, timestamp[k] and key[t] which tell the timestamp of key k and the key having
+timestamp t respectively. The result sequence event_log is produced by memo_batch_tester. To the top of this file I
+manually add a line containing the tag NUM_OPERATIONS. This allows me to place an arbitrary number of comment lines
+above that tag. The cache_eviction_analyzer outputs the minimum and maximum absolute and relative ages of all evicted
+items.
 
-(7/2/17) Ensured timestamps are being set properly. I think nri_clock works now! 
+(7/2/17) Ensured timestamps are being set properly. I think nri_clock works now!
 
-(7/1/17) Added manual retally of timestamp counts in write_nru if a rebuild happened. 
+(7/1/17) Added manual retally of timestamp counts in write_nru if a rebuild happened.
 
-(6/30/17) Created operation sequences, which means deciding which ones to create for now: 100, 1000, 10000, 100000, 
-1000000 with feedback without deletions. 
+(6/30/17) Created operation sequences, which means deciding which ones to create for now: 100, 1000, 10000, 100000,
+1000000 with feedback without deletions.
 
-(6/30/17) nri_clock decrements timestamp_count on insertion to a slot where an expired item resides. 
+(6/30/17) nri_clock decrements timestamp_count on insertion to a slot where an expired item resides.
 
-(6/30/17) Cleaned up the cuckoo hashing stuff. 
+(6/30/17) Cleaned up the cuckoo hashing stuff.
 my original version(Beigel took issue with its design)
 put_cuckoo calls rebuild_cuckoo which calls itself
 Beigel's first version(currently in use)
 put_cuckoo_BEIGEL calls insert_cuckoo_BEIGEL which calls rebuild_cuckoo_BEIGEL which calls insert_cuckoo_BEIGEL
-Beigel's second version(seems not to work) 
+Beigel's second version(seems not to work)
 put_cuckoo_BEIGEL_2 calls rebuild_cuckoo_BEIGEL_2 which calls put_cuckoo_BEIGEL_2
 
-(6/30/17) Finished operation_sequence_reader and integrate this into memo_batch_tester 
+(6/30/17) Finished operation_sequence_reader and integrate this into memo_batch_tester
 
 Sunday, June 16, 2017
 **Operation sequence writer
@@ -445,7 +542,7 @@ second skiplist keeps track of last access time
 age_3 = current_time - last access time   <-- absolute age
 age_4 = position in second skiplist       <-- relative age
 
-analyze_evictions: simulates the cache by performing operations on an ordered list and manually evicting items when the 
+analyze_evictions: simulates the cache by performing operations on an ordered list and manually evicting items when the
 caching mechanism would've evicted them and keeps an updated record of the youngest item evicted so far
 
 for g=1 to N
@@ -466,7 +563,7 @@ for g=1 to N
 
 Took event_logging out of memo_batch_test
 
-Beigel was saying to allocate only certain number of bits to the timestamp. Right now there are two bits allocated to 
+Beigel was saying to allocate only certain number of bits to the timestamp. Right now there are two bits allocated to
 DELETED & EMPTY flags.
 Two bits for vacancy, six bits for timestamp
 
@@ -480,8 +577,8 @@ skiplist: (time, key)
 
 LRU has delete_enabled permanently set so that internal deletions always work, but external deletions are disabled
 
-Logging evictions was challenging because the result is determined in a different module than where the eviction is 
-determined. So just log (op<-{EVICTION,NO-EVICTION},key, evicted_key) on one line, then (op <-{READ,WRITE}, key, result) 
+Logging evictions was challenging because the result is determined in a different module than where the eviction is
+determined. So just log (op<-{EVICTION,NO-EVICTION},key, evicted_key) on one line, then (op <-{READ,WRITE}, key, result)
 on second line. This is just for LRU and NRU because no other caching strategy does evictions
 
 Have eviction sequence that logs each operation on two lines
@@ -520,7 +617,7 @@ rerun and double check lru
 lru_access_generator simply performs operations with the cache initialized to use LRU & memo must have WRITE_LRU_ACCESSES turned on
 lru_test_evicts_least_recently_used reads lru_accesses
 
-fix broken file path for skiplist 
+fix broken file path for skiplist
 
 Currently need -s nru  AND  -c cuckoo in order to run NRU. Fix it so that -s nru forces cuckoo
 
@@ -583,7 +680,7 @@ Make two categories of operation sequences with feedback: with deletions and wit
 memoization tests are in memo100
 
 ----------------------------
-How many tests use operation sequences with feedback? Because I want to add a parameter which says whether deletions are 
+How many tests use operation sequences with feedback? Because I want to add a parameter which says whether deletions are
 used.
 
 in project: lcss100
@@ -631,7 +728,7 @@ cuckoo (k=4)
 65 <= table_size <= 128 --> 128
 ---------------------
 
-How is CUCKOO_LOAD_FACTOR supposed to be set? <-- right now this is table_size = cuckoo_k * 2^k and choose k such that 
+How is CUCKOO_LOAD_FACTOR supposed to be set? <-- right now this is table_size = cuckoo_k * 2^k and choose k such that
 table_size >= original_size
 
 Make one test that checks what the table size should be then make all tests correspond
@@ -681,7 +778,7 @@ Must work on generating all tables: TWO_SEGMENT, THREE_SEGMENT, and FIVE_SEGMENT
 <-- MAX_FOUR_SEGMENTS needs NUM_LEAF_PORTALS_MAX_TWO_CROSSINGS
 <-- MAX_FIVE_SEGMENTS needs NUM_LEAF_PORTALS_MAX_THREE_CROSSINGS
 <--
-<-- Note that implicitly max crossings per side has been limited too, but that's ok. 
+<-- Note that implicitly max crossings per side has been limited too, but that's ok.
 
 Plan for supporting TWO_SEGMENT_TABLE & THREE_SEGMENT_TABLE
 1) add modules in project arora_tsp_schema_table_generator to generate
@@ -735,7 +832,7 @@ Then get_canonical_ordering can be simply extended
 Make sure all schema tables aren't needlessly sparse
 
 Maybe break out solve_arora into difference modules at this point!
-<-- Only once five segments is implemented. 
+<-- Only once five segments is implemented.
 How much work is needed to integrate five segment tables into the solver?
 <-- for MAX_FIVE_SEGMENTS data point rescaling, portalization, and partitioning all have to be redone!!
 
@@ -772,7 +869,7 @@ Beigel's testing feedback
 <-- multiple curves, easier and clearer questions
 <-- homeworks about things students did badly in
 
-Allocation of schemas was fixed. The case for five segments wasn't too big after all, nor was it necessary to batch 
+Allocation of schemas was fixed. The case for five segments wasn't too big after all, nor was it necessary to batch
 process choose(8,2) + 2 * choose(8,4) + 5 * choose(8,6) + 14 * choose(8,8)
 
 # of one segment sets for max two crossings = 28
@@ -813,7 +910,7 @@ Previously perceived error may not be an error: DONE
 Sept 14, 2016, 00:27
 no short, two pass one, two pass two, ps < 7 filtered: 0.0236, 1.0948
 no short, normal one, two pass two, ps < 3 filtered: 0.0189, 1.0788
-This totally argues for generating smaller schema tables and considering more portals, instead of the current scenario 
+This totally argues for generating smaller schema tables and considering more portals, instead of the current scenario
 which uses 22 schemas and skips portals
 
 book: "Philosophical explanation"
@@ -852,67 +949,90 @@ quick_solve and short_circuit                      0.0028054083, 1.3894251244
 two_pass_one_crossing, quick_solve_two_crossings   0.0028067847, 1.3894251244
 quick_solve_two_crossings                          0.0029605992, 1.3924853486
 quick_solve (both)                                 0.0030846703, 1.3320434198
-no short circuit, two_pass_one, quick_two          0.0028503970, 1.2431653561  
+no short circuit, two_pass_one, quick_two          0.0028503970, 1.2431653561
 no short, two_pass_one, multi-pass_two             0.0465469755, 1.1188713246 <-----This seems like best compromise
 no short circuit, normal one, multi-pass_two       0.0904835755, 1.1093664346
-quick_solve_one_crossing                           0.2821564037, 1.1266248400    
+quick_solve_one_crossing                           0.2821564037, 1.1266248400
 short_circuit                                      0.3525482397, 1.0670735311
 
-When will I be ready to obtain results with this solver?? <-- after the cache eviction analyzer is finished
+When will I be ready to obtain results with this solver?? <-- after the
+cache eviction analyzer is finished
 
-Need to be able to pass caching options through to a100 at command line for batch testing
+Need to be able to pass caching options through to a100 at command line for
+batch testing
 <-- --priority_queue_size --table_size
 
 Change -d to --do_not_cache_distances
 
 identical points: what to do with them? Current solution is fine.
 
-Need ability to write results in batch mode in order to save to csv file  <-- IMPORTANT: is there a batch solver for a100?
+Need ability to write results in batch mode in order to save to csv file
+<-- IMPORTANT: is there a batch solver for a100?
 
-Check and describe the format of the tspr file format: optionally have points for graphing <-- check if this is done
+Check and describe the format of the tspr file format: optionally have points
+for graphing <-- check if this is done
 
-Tue, Aug 16, 2016: a100, linear probe hashing, LRU, NRU, cuckoo hashing, skiplists all seem to work finally
-<-- Beigel conversation: he's unsure of whether QUICK_SOLVE is interesting, so he suggested I compare the performance of a100 to other implementations
+Tue, Aug 16, 2016: a100, linear probe hashing, LRU, NRU, cuckoo hashing,
+skiplists all seem to work finally
+<-- Beigel conversation: he's unsure of whether QUICK_SOLVE is interesting,
+so he suggested I compare the performance of a100 to other implementations
 <-- Chinese Arora, Argentinian Arora, Concorde, Christofides, ACO
-<-- Also, he reminded me to make sure the Cache Eviction Analyzer works and is able to verify the predictions he made about NRU.
-<-- How hard would it be to change the maximum number of crossings of the algorithm? Check for max crossing = 1, 3, and 4 (2 is the current implementation)
+<-- Also, he reminded me to make sure the Cache Eviction Analyzer works and
+is able to verify the predictions he made about NRU.
+<-- How hard would it be to change the maximum number of crossings of the
+algorithm? Check for max crossing = 1, 3, and 4 (2 is the current implementation)
 <-- Test NRU with LCSS
 <-- Implement other optimization problems: edit distance
-<-- Other problems to test the caching module: tsp, edit distance, lcss, oblivious lcss
+<-- Other problems to test the caching module: tsp, edit distance, lcss,
+oblivious lcss
 <-- oblivious version of lcss tries all three options regardless.
 <-- See how much memory can be limited in order to solve TSP
 <-- He wants performance data with QUICK_SOLVE and SHORT_CIRCUIT shut off
-<-- With respect to expectation of committee, tell them what has been done, then what my system can do
+<-- With respect to expectation of committee, tell them what has been done,
+then what my system can do
 
-Test a100 for size of largest instances solvable, and special/edge cases <-- IMPORTANT
+Test a100 for size of largest instances solvable, and special/edge cases
+<-- IMPORTANT
 <-- As of Aug 11, the solver can find a tour for instances as large as 3500 points
 
-The are unsolvable instances and maybe having different partition policies might help
+The are unsolvable instances and maybe having different partition policies
+might help
 <-- Want ability to alternate partition direction
-<-- this looks more difficult than I first thought: currently orientation is determined in portalize.c, which is the wrong place!!
+<-- this looks more difficult than I first thought: currently orientation is
+determined in portalize.c, which is the wrong place!!
 <-- Remove ROOT_NODE as possible orientation
-<-- Resolve partition policies: alternate directions, cut longer dimension. Those both determine the direction. 
+<-- Resolve partition policies: alternate directions, cut longer dimension.
+Those both determine the direction.
 <-- Bounding box of points determines the position of the cut.
 <-- Partitioning is broken!
-<-- I found out why the instance pr226 isn't being solved: it's because the outer loop isn't even entered once!
-<-- This is because partitioning doesn't set the orientation of the root node properly.
-<-- Something is wrong with solving. I need to find the smallest instance that doesn't work right. 
+<-- I found out why the instance pr226 isn't being solved: it's because the
+outer loop isn't even entered once!
+<-- This is because partitioning doesn't set the orientation of the root node
+properly.
+<-- Something is wrong with solving. I need to find the smallest instance
+that doesn't work right.
 <-- Currently, the smallest instance that has a problem is tsp225
-<-- Need debugging tool for looking at the details of a partition: bounding box, num top, num right, num bottom, num left, orientation
+<-- Need debugging tool for looking at the details of a partition:
+bounding box, num top, num right, num bottom, num left, orientation
 
-gr96 takes a long time to solve, so I'm adding a module that estimates the number of subproblems
-<-- also want to report probes / access in order to know when the cache is slowing the solver too much
-<-- probes_per_operation = get_probe_count() / get_operation_count()   both of these in memo.c
-<-- Eventually want an option to run the solver and stop when probes_per_operation surpasses a threshold
+gr96 takes a long time to solve, so I'm adding a module that estimates the
+number of subproblems
+<-- also want to report probes / access in order to know when the cache is
+slowing the solver too much
+<-- probes_per_operation = get_probe_count() / get_operation_count()
+both of these in memo.c
+<-- Eventually want an option to run the solver and stop when
+probes_per_operation surpasses a threshold
 <-- also append estimated subproblems to report
 <-- for now subproblem count = operation count
 
-Add num points to batch results 
+Add num points to batch results
 
 tsplib
 <-- remove unsolvable cases
 
-perturb must ensure minimum distance at least eight and all data points aren't multiples of three
+perturb must ensure minimum distance at least eight and all data points
+aren't multiples of three
 <-- done
 
 Partitioning still has problems
@@ -938,7 +1058,7 @@ Problem portalizing ulysses22
 Path anomaly on straight_line_10
 Program hangs up on test_case30, test_case40
 
-Empty square: 
+Empty square:
 full, upwards U, downwards U, left C, right C, left L, backwards L
 
 Decide on sets of test instances
@@ -947,7 +1067,8 @@ bug: certain partitions don't get portalized
 
 bug: doesn't determine outer bounding box properly, because of finding suitable extrema
 
-African proverb: "If you want to go fast, go alone. If you want to go far, go together."
+African proverb:
+"If you want to go fast, go alone. If you want to go far, go together."
 
 Do I have a process that creates TSP instances?? NO!
 <-- New project! tsp_instance_generator
@@ -967,43 +1088,61 @@ batch_straight
 batch_test
 batch_tsplib
 
-Just fixed difficult to find bug, when constructing arora path we now omit the last index if it is equal to the first one
+Just fixed difficult to find bug, when constructing arora path we now omit
+the last index if it is equal to the first one
 
-Still getting anomalies involving the path overlapping on a partition border, despite whether or not each leaf node has zero 
+Still getting anomalies involving the path overlapping on a partition border,
+despite whether or not each leaf node has zero
 data points, and despite whether all path points are rescaled
-<-- We need to stop considering such paths as anomalies, so when verifying a path, if such a segment is encountered that length
-<-- should offset the length, but this won't work, because it isn't clear how to determine which ones should count towards that offset.
+<-- We need to stop considering such paths as anomalies, so when verifying a
+path, if such a segment is encountered that length
+<-- should offset the length, but this won't work, because it isn't clear how
+to determine which ones should count towards that offset.
 
-Major conceptual flaw in program design has just been discovered! Get path does not do what it is supposed to.
+Major conceptual flaw in program design has just been discovered! Get path
+does not do what it is supposed to.
 Get_path does not get the best path!
-<-- To debug this I'll record during get_best_distance the best i, j, and k at every subproblem and compare it to that obtained during
+<-- To debug this I'll record during get_best_distance the best i, j, and k
+at every subproblem and compare it to that obtained during
 <-- get best path
 <-- Check that path length is the same as the calculated length
 <-- Did this both for the leaf level and for every subproblem
 
-Is it necessary to sort the points during portalize? Yes, because of the way in which indices are used with schemas
+Is it necessary to sort the points during portalize? Yes, because of the
+way in which indices are used with schemas
 
 
-There seems to be some sort of round off error, and it doesn't seem to depend on the scaling factor
-<-- I think I've located the bug. The cost obtained by get_best_distance is the same as that of the constructed
-<-- path when memoization is off. I think the problem lies with how I convert subproblems into cached data
-<-- Now I have to check the memo_tables function generate_key actually generates unique keys.
-<-- Plus, I want to write a test which calls set_table_cost and get_table_cost to make sure that works as well
-<-- For every subproblem, save the indices corresponding to the best distance and save the best distance as 
-<-- calculated by best distance. Then get the segments inside that partition and sum up their distances to make
+There seems to be some sort of round off error, and it doesn't seem to
+depend on the scaling factor
+<-- I think I've located the bug. The cost obtained by get_best_distance is
+the same as that of the constructed
+<-- path when memoization is off. I think the problem lies with how I convert
+subproblems into cached data
+<-- Now I have to check the memo_tables function generate_key actually
+generates unique keys.
+<-- Plus, I want to write a test which calls set_table_cost and get_table_cost
+to make sure that works as well
+<-- For every subproblem, save the indices corresponding to the best distance
+and save the best distance as
+<-- calculated by best distance. Then get the segments inside that partition
+and sum up their distances to make
 <-- sure the two are equal.
-<-- I'm adding a struct subproblem to every node in order make this verification easier, but I'm worried 
-<-- about slowing down the runtime performance, so maybe at some point I should add a define statement to 
+<-- I'm adding a struct subproblem to every node in order make this
+verification easier, but I'm worried
+<-- about slowing down the runtime performance, so maybe at some point I
+should add a define statement to
 <-- disable that code.
 
 Portalization is wrong now. It incorrectly sets portals along outside borders
 
-Add the ability to rescale everything even after portalizing to ensure a minimum distance between all path points
+Add the ability to rescale everything even after portalizing to ensure a
+minimum distance between all path points
 <-- Did this but it doesn't seem to affect the anomalies
 
 Need to allow batch solving to detect problems across several cases
-<-- columns to write: 
-Name, time, best dist, path len, tour len, a100 len, concorde len, opt len, cache misses, cache reads, reread misses, rereads, path anomalies, 
+<-- columns to write:
+Name, time, best dist, path len, tour len, a100 len, concorde len, opt len,
+cache misses, cache reads, reread misses, rereads, path anomalies,
 
 Create test for generate key
 <-- seems to work but not quite that fast
@@ -1014,21 +1153,26 @@ Tour length and path length should be integers
 Concorde tour, optimal tour, and arora tour of original points can be floating point
         double                                      a100_tour_length;
         double                                      concorde_tour_length;
-        double                                      optimal_tour_length;        
+        double                                      optimal_tour_length;
         int64_t                                     arora_path_length;
         int64_t                                     arora_tour_length;
 
-Want ability to set root_best_i & root_best_j to avoid finding best cost when desired
+Want ability to set root_best_i & root_best_j to avoid finding best cost
+when desired
 
 Beigel wants further testing about points in a line
 
-Problem: when solving ulysses22 a100 takes longer via non-memo than via linear probe hashing
-<-- hashing_test_read_write_delete is broken, first off due to the input file being in the wrong place (easy fix)
+Problem: when solving ulysses22 a100 takes longer via non-memo than via
+linear probe hashing
+<-- hashing_test_read_write_delete is broken, first off due to the input
+file being in the wrong place (easy fix)
 <-- linear probe test 3 byte key 9 byte value - PASSED!
 <-- linear probe test fill table - PASSED!
 <-- might be a problem with memo_tables, where the key is created
-<-- currently key is eight bytes, but I think it should be ten bytes, ie. 2 bytes for partition number and 8 bytes for schema
-<-- how to create a ten byte key: discussed with Beigel about generating the key twice, passing a parameter to the key generation etc.
+<-- currently key is eight bytes, but I think it should be ten bytes,
+ie. 2 bytes for partition number and 8 bytes for schema
+<-- how to create a ten byte key: discussed with Beigel about generating
+the key twice, passing a parameter to the key generation etc.
 <-- done
 
 Write to file: OPTIMAL_TOUR if an optimal tour is available <-- check if this is done
@@ -1036,23 +1180,28 @@ Write to file: OPTIMAL_TOUR if an optimal tour is available <-- check if this is
 Write to file: CONCORDE_TOUR if a Concorde tour is available <-- check if this is done
 
 Doesn't solve ulysses22 <-- IMPORTANT
-<-- seems to be a problem with get_path and it happens at several cases in get path
+<-- seems to be a problem with get_path and it happens at several cases in
+get path
 <-- found it! it's a problem with portals to skip k and portals to skip j
-<-- These limit how many portals will be skipped, but they shouldn't make a loop completely get skipped
+<-- These limit how many portals will be skipped, but they shouldn't make a
+loop completely get skipped
 <-- edge cases need to be set and tested
 <-- Each loop must execute at least once
 <-- Maybe it's a problem with portalization
-<-- Would be nice to have some way of viewing portalization without solving the instance: like a flag for get_distance & get_path
-<-- It seems to solve ulysses22 now: I added checks to see whether a valid distance has been found after get_best_distance finishes
+<-- Would be nice to have some way of viewing portalization without solving
+the instance: like a flag for get_distance & get_path
+<-- It seems to solve ulysses22 now: I added checks to see whether a valid
+distance has been found after get_best_distance finishes
 
-Add flag to decide whether or not to get best distance and/or get best path, so that graphing data can be produced for debugging
+Add flag to decide whether or not to get best distance and/or get best path,
+so that graphing data can be produced for debugging
 <--   --do_not_solve  --do_not_find_tour
 
 Graphing doesn't work, in particular optimal tour & probably concorde tour too
 <-- but now it solves ulysses22
 <-- graphing seems to work now
 
-LRU has problems, should check table size & queue size, also which collision resolution policies are best? 
+LRU has problems, should check table size & queue size, also which collision resolution policies are best?
 <-- write_lru called delete instead of delete_
 
 Need to run all tests on lru now. List them:
@@ -1068,7 +1217,7 @@ lru_test_retrieves_written_items doesn't run
 <-- contains_linear_probe_with_deletions doesn't have an implementation!!!
 <-- in debugging memo.c, certain code that was commented out isn't valid anymore
 <-- key ff ff 0 0 does not get written to the cache, but this is a known limitation of the cache
-<-- The test should be modified to reflect this: I modified it to skip keys with highest order byte 
+<-- The test should be modified to reflect this: I modified it to skip keys with highest order byte
 <-- equal to ff or fe and now it works
 
 
@@ -1083,7 +1232,7 @@ queue size
 operation, position, key, access time
 
 lru_test2 doesn't run
-<-- copying generated key is failing 
+<-- copying generated key is failing
 
 lru_test doesn't run
 <-- copying generated key is failing: k[j] = k+j
@@ -1092,7 +1241,8 @@ LRU tests fail!! <-- rebuild threshold wasn't calculated properly
 
 Where are the tests for LRU? <-- They're in lcss100
 
-Make sure parse options works the same way across all projects (use lcss_batch_solver as guide) <-- check if this is done
+Make sure parse options works the same way across all projects
+(use lcss_batch_solver as guide) <-- check if this is done
 a100: YES
 arora_tsp_schema_table_generator: No Options
 cache_eviction_analyzer: YES
@@ -1114,16 +1264,20 @@ Java graphing app writes weird green line
     First count partitions, then load an array of struct integer_box
     Already have set_partition so use that to load array of partitions
 
-    a100 doesn't write partitions correctly. Number of partitions is not equal to the number that are actually written.
+    a100 doesn't write partitions correctly. Number of partitions is not equal
+        to the number that are actually written.
     And maybe the partitions themselves aren't correct
 
     a100 doesn't write arora tour in correct order
-    int16_t * instance.shortest_path_ARORA[instance.num_shortest_path_points] has the Arora "path" loaded in solve_arora.c
+    int16_t * instance.shortest_path_ARORA[instance.num_shortest_path_points]
+        has the Arora "path" loaded in solve_arora.c
     Need to get tour and path: print out indices of both
 
-    Finish writing points off Arora Tour: order is wrong and java app doesn't read them properly
+    Finish writing points off Arora Tour: order is wrong and java app doesn't
+        read them properly
 
-    bring back the ability to write points for graphing to tspr file---> bring back array of partitions or recursively write them
+    bring back the ability to write points for graphing to tspr file--->
+        bring back array of partitions or recursively write them
     Fix Java graphing app to account for new format
 }
 
@@ -1142,11 +1296,11 @@ Make sure a100 looks for an optimal tour
 
 scripts now refer to proper location for instances
 
-top_portals_to_skip & portals_to_skio robust and parametrized
+top_portals_to_skip & portals_to_skip robust and parametrized
 
 Parse options the right way, eg. -f <../filename>
 
-Neet to put output directory setting in one place
+Need to put output directory setting in one place
 
 Need to make sure a100 output's its results into the proper location in the misc_phd location
 
