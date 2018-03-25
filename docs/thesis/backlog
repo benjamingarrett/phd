@@ -1,13 +1,27 @@
 ----------Begin software backlog----------
 
-    It seems that 0^k 1^k and 1^k 0^k would be interesting inputs for longest common subsequence.
-        So would 0^k 1^k ... 9^k and 9^k 8^k ... 0^k
-        So would 0^k 1^k ... 9^k and 1^k 2^k ... 9^k 0^k
-    Create a combined view so that you can visualize the information using fewer spreadsheets
-        Remove uninformative columns for the combined view if possible
-    Speed up the search process if possible so that you can collect data on longer instances.
-    There could be 6 versions of OLCS depending on which order you make the 3 recursive calls in.  See if order matters.
-    There could be 2 versions of LCS depending on which order you make the pair of recursive calls in.  See if order matters.
+Report new results for OLCS now that I've fixed the bug which has to do with
+the way keys are generated.
+
+
+
+
+Beigel wants me to merge the results into one table
+
+olcs_see_if_order_matters.sh
+
+It occurs to me that the real way to automate all of these tests would be
+to return to the batch_lcs application
+
+Create a combined view so that you can visualize the information using fewer spreadsheets
+
+Remove uninformative columns for the combined view if possible
+
+Speed up the search process if possible so that you can collect data on longer instances.
+
+
+
+There could be 2 versions of LCS depending on which order you make the pair of recursive calls in.  See if order matters.
 
 -----------LCSS & Oblivious LCSS-------------
 
@@ -350,9 +364,50 @@ Strassen's algorithm for matrix multiplication
                                       D O N E
 =========================================================================================================================
 
+(3/12/18) I found the bugs with OLCS. The main problem seems to have the way I generate keys.
+
+(2/11/18) Beigel wrote:
+Previously you said "Only two files are attached for OLCS, because for a given input size all types of input exhibit
+identical cache behavior."  The latest data seems to contradict that.
+This was about file: different_olcs_versions_summary_all_input_types.xlsx
+
+(2/9/18) It turns out that of the ten types of input that I tested using six versions of OLCS, only input pair 000 & 111
+exhibits cache behavior that depends on the version
+
+(2/8/18)
+Created new versions of OLCS
+There could be 6 versions of OLCS depending on which order you make the 3 recursive calls in.  See if order matters.
+v1: c1, c2, c3
+v2: c1, c3, c2
+v3: c2, c1, c3
+v4: c2, c3, c1
+v5: c3, c1, c2
+v6: c3, c2, c1
+
+Created some new instances for LCS following Beigel's feedback:
+It seems that 0^k 1^k and 1^k 0^k would be interesting inputs for longest common subsequence.
+40-000111-111000
+80-000111-111000
+
+So would 0^k 1^k ... 9^k and 9^k 8^k ... 0^k
+40-001122-221100
+80-001122-221100
+
+So would 0^k 1^k ... 9^k and 1^k 2^k ... 9^k 0^k
+40-001122-112200
+80-001122-112200
+
+Script see_if_order_matters.sh
+Inputs used:
+  sizes in {40, 80}
+  types in { 000-111, 012-210, 0101-1010, 111-111, rand {0,1}, rand {0,...,9}, rand {0,...,19}, 000111-111000, 001122-221100, 001122-112200 }
+
+
+
 (2/3/18) I just sent Beigel 16 files which give results for LCS and OLCS tested using LRU and decreasing the cache size
 by one until trials take too long. LCS exhibits different behavior depending on what type of input is used, but OLCS
 exhibits the same behavior regardless of input type.
+Inputs used: sizes in {40, 80} types in { 000-111, 012-210, 0101-1010, 111-111, rand {0,1}, rand {0,...,9}, rand {0,...,19} }
 
 (2/2/18) I fixed OLCS. It must make three recursive calls or zero, while LCS makes zero, one, or two recursive calls.
 
