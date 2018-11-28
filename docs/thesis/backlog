@@ -1,10 +1,79 @@
 ---------Begin software backlog----------
 
-Push results soon!!!
+for the random instances need at least ten samples for each range and for each size
 
-Investigate bug with memo_batch_tester
 
-Obtain results for olcs1, for several instance types
+Check status
+
+
+
+memo_batch_tester: obtains experimental results
+
+memo: must fix vulnerability because event_log is written to by default
+
+
+Should I refactor cache_eviction_analyzer to not need to read in all operations? Done! Now get it to work!
+
+
+just looked at lru_accesses and have no idea what it is
+
+lru_accesses has four columns
+
+
+event_log has seven columns
+
+operation, eviction, new_key, evicted_key, result, new_timestamp, old_timestamp
+
+
+cache_eviction_analyzer was my way of testing LRU and NRU and it's outdated
+
+in memo_batch_tester: calloc isn't working for some small values
+
+
+make a test for lru that has operations without feedback
+
+
+
+check that lcs and batch testing code doesn't try to destruct_memo
+check that resizing works and make sure not to delete and reallocate the cache (unneeded)
+byproduct of lru is that putting an item that's already there causes a promote
+rebuild_lru doesn't look like it works!!
+
+must make tests for memo
+
+should add function to delete keys from lru queue
+
+Must keep track of num_empty in LRU
+
+I must redesign and reimplement LRU! Perhaps I should look at it in terms of operations
+First pin down which data to keep. The previous setup seemed like it worked.
+
+
+on the priority queue
+
+lru is definitely broken!!
+
+make sure viewing functions in memo behave as exprected
+
+when using memo100 to test the cache, the values don't look right
+
+In fixing memo100, I realize that I should be using the long int version
+
+Should use memo100 to begin some testing of LRU
+
+fix Arora_TSP_Path_Viewer
+
+check a100 and generate tspr files, once I have some, I need to archive them to my phd folder
+
+fix scripts in a100
+
+Need to find my old tests of LRU
+
+Something seems to be wrong with LRU and/or LCS
+
+Check out Nico Disseldorp's site about fractals
+
+Not sure if everything is behaving properly. For 000-111 characteristic cache misses don't increase monotonically.
 
 The manner in which I decrease the cache size doesn't seem generalizable to the other caching strategies
 
@@ -12,9 +81,6 @@ Perhaps I shouldn't destroy the cache but instead just reset it
 
 Finish consolidating arora parameters
 
-Now test the memo_batch_tester, in particular make sure it gives the same results as before
-
-Also must consolidate the command line parameters of the all applications involved
 
 memo_batch_tester
 
@@ -620,7 +686,19 @@ Segmented (SLRU)
 FIFO
 LIFO
 Most Recently Used (MRU)
-Pseudo-LRU
+Pseudo-L
+Random-access machine is an abstract machine in the general class of register machines.
+
+Random-access stored-program machine (RASP)
+
+The Harvard architecture is a computer architecture with physically separate storage and signal pathways for
+instructions and data.
+
+----------End thesis items----------
+
+----------Begin future development----------
+
+CRU
 Random Replacement
 Least-Frequently Used (LFU)
 LFU with Dynamic Aging (LFUDA)
@@ -713,21 +791,374 @@ Algorithms for mathematical operations
 Strassen's algorithm for matrix multiplication
 
 crispe
-reluquer
-
 ----------End background list----------
 
-(9/7/18) Friday
-(9/6/18) Thursday
-(9/5/18) Wednesday
-(9/4/18) Tuesday
-(9/3/18) Monday
-(9/2/18) Sunday
-
 
 =========================================================================================================================
-                                      D O N E
+                                                    D O N E
 =========================================================================================================================
+
+(11/28/18) (S) Wednesday, up at 6:25, in office by 8:21, ___ hours. 
+
+(11/27/18) (S) Tuesday, up at 6:58, in office by 9:24, 3 hours. 
+Finally got all data for n = 80, 160
+
+c(n) = ar^n + f(n)     and find f, a, and r
+
+r_(n) = 2r_(n-1) + 3r_(n-2)
+
+f_(n) = f_(n-1) + f_(n-2)
+
+rand 0-1
+n = 10 --> 12.42  +/- 0.61
+n = 20 --> 38.92  +/- 1.48
+n = 40 --> 129.27 +/- 3.96
+n = 80 --> 378.56 +/- 9.34
+n = 160 --> 1163.13 +/- 26.47
+n = 320 ~~~ 3621 +/- 75
+
+(11/26/18) (S) Monday, up at 7:32, in office by 9:27, 2 hours. Had a nice evening with Pinki. Went to bed very early.
+Dreamt about folding uzi at convenience store, then fled to residential street, waiting, hiding out, then tension just 
+dissipated when I folded it up, stashed it in my backpack then walked away. I woke up very thirsty at 1:00AM. Went back 
+to bed and dreamt about UPenn campus, very different from the way the real one is, and met Elon Musk as he was conducting
+some kind of invited tour/retreat with UPenn students, and I felt as though I didn't belong there but that nobody even 
+noticed or cared. I felt lucky to have been able to get that close contact to him and learn from how he thinks, although 
+I don't remember any specific insights from his intellect that I came away with. After that meeting dispersed I made my 
+way back to the campus, found Pinki, was trying to recount to her what had happened, but she wasn't listening.
+
+Spoke to Beigel this evening, we agreed to discuss input size as being the sum of the lengths. I will send him results 
+about lcs/lru for random instances over four alphabet sizes. He applauded my having noticed that 0-1 seems to be the 
+odd one among the four sizes. 
+
+First, come up with a formula that predicts the behavior
+Second, confirm the conjecture using empirical data
+
+We agreed to speak again Thursday morning, since I'm getting results faster.
+
+conjecture c(n) = 
+
+rand 0-1
+n = 80 ~~> 420
+n = 160 ~~> 1213
+
+(11/25/18) (S) Sunday, up at 7:07, 1 hour. Obtained rand 0-7 and rand 0-15 lcs/lru results for n=10, 20, 40
+characteristic cache size for lcs/lru
+rand 0-1
+n = 10 --> 12.42  +/- 0.61
+n = 20 --> 38.92  +/- 1.48
+n = 40 --> 129.27 +/- 3.96
+
+rand 0-3
+n = 10 --> 17.64  +/- 0.59
+n = 20 --> 53.69  +/- 1.67
+n = 40 --> 158.20 +/- 3.72
+
+rand 0-7
+n = 10 --> 17.82  +/- 0.44
+n = 20 --> 53.10  +/- 1.44
+n = 40 --> 158.11 +/- 4.36
+
+rand 0-15
+n = 10 -->
+n = 20 -->
+n = 40 -->
+
+
+(11/24/18) (S) Saturday, up at 7:08, 10 hours. Created 100 instances of rand 0-1, 0-3, 0-7, 0-15 lcs instances, then 
+ran memo_batch_tester experiments to obtain characteristic cache size for lcs original over lru for 0-1 and 0-3.
+
+(11/23/18) (S) Friday, up at 7:28, in office by 9:31, 5 hours. cache eviction analyzer now works correctly with 
+scalable cache. Plus got some lcs/lru results. I need to get more data about the rand 0-1 case.
+
+lcs/lru characteristic cache size
+111-111 = 2 constant
+0101-1010 = 2 constant
+000-111 = 10, 20, 40, ... equals n
+rand 0-1 = {10:10, 20:22, 40:102, 80: 319, 160:596}
+001122-221100 = 10
+012-210 = 10
+rand 0-19 = 16
+rand 0-9 = 23
+000111-111000 = 35
+
+(11/22/18) (S) Thursday, up at 6:07, Thanksgiving, 2 hours. Found a vulnerability in cache: event_log is written to by 
+default
+
+(11/21/18) (S) Wednesday, up at 8:10, in office by 9:29, 2 hours. I have eliminated tracking of insertion times, 
+because I can just ignore usage if needed.
+
+(11/20/18) (S) Tuesday, up at 6:47, in office by 9:29, 7 hours. I think cache_eviction_analyzer works now, but I want to
+test it with an instance of LCS/LRU. Now cache_eviction_analyzer reads one line of event_log at a time and processes it, 
+instead of storing all of them first
+
+(11/19/18) (S) Monday, up at 6:46, in office by 9:40, 4 hours. Julie Skrocki is not longer the program coordinator at 
+CIS. My deadline to complete the PhD is December 2020. I got confused about what the cache_eviction_analyzer is supposed
+to be doing. I looked it up in my notes and found: 
+
+Cache Eviction Analyzer
+The cache eviction analyzer is supposed to:
+generate an eviction sequence: perform reads and writes and record what was evicted
+INPUT: sequence of (op, key)
+OUTPUT: sequence of (op, key, res, evicted)
+
+analyze an eviction sequence: simulate the cache, read eviction sequence, determine youngest item evicted
+INPUT: sequence of (op, key, res, evicted)
+OUTPUT: (youngest_1, youngest_2, youngest_3, youngest_4)
+
+first skiplist keeps track of insertion time
+age_1 = current_time - insertion_time     <-- absolute age
+age_2 = position in first skiplist        <-- relative age
+
+second skiplist keeps track of last access time
+age_3 = current_time - last access time   <-- absolute age
+age_4 = position in second skiplist       <-- relative age
+
+analyze_evictions: simulates the cache by performing operations on an ordered list and manually evicting items when the
+caching mechanism would've evicted them and keeps an updated record of the youngest item evicted so far
+
+for g=1 to N
+  switch(op){
+    case read:
+      if (key[g] not in skiplist AND result==true) OR (key[g] in skiplist AND result==FALSE)
+        log an error
+      if version_two
+        delete key from skiplist and hashtable
+        insert same key with new timestamp
+    case write:
+      if (key[g] not in skiplist AND result==true) OR (key[g] in skiplist AND result==FALSE)
+        log an error
+      delete the evicted key from both skiplist and hashtable
+      update the youngest key
+      insert new eviction into both skiplist and hashtable
+
+
+
+
+(11/18/18) (S) Sunday, up at 6:50, 0 hours. Graded quizzes. Long session with Alwyn and Ben Goldstein.
+
+(11/17/18) (S) Saturday, up at 7:02, 10 hours. LRU seems to be tested now, because cache_eviction_analyzer has been 
+rewritten and produces expected results. I think it's time to run OLCS/LRU. I've also begun placing experiments scripts 
+in a new folder and wrote memo_batch_tester/experiments/olcs_lru.sh
+
+(11/16/18) (S) Friday, up at 7:00, in office by 9:30, 0 hours. Very tired.
+
+(11/15/18) (S) Thursday, up at 6:42, in office by 8:23, 0 hours. Squash after work, stayed on BNP project until 7:00.
+
+(11/14/18) (S) Wednesday, up at 6:41, in office by 9:23, 1 hours. Still working on cache_eviction_analyzer refactor.
+
+(11/13/18) (S) Tuesday, up at 7:38, in office by 9:37, 0 hours. 
+
+(11/12/18) (S) Monday, up at 6:05, in office by 9:15, 0 hours. Squash with Taru Goel
+
+(11/11/18) (S) Sunday, up at 6:14, 2 hours. Still refactored cache_eviction_analyzer.
+
+(11/10/18) (S) Saturday, up at 6:00, 2 hours. Understood again how cache_eviction_analyzer works. Wrote summary document. 
+
+(11/9/18)  (S) Friday, up at 6:02, in office by 9:43, 2 hours. Cuckoo hashing tested after refactoring hash position.
+
+(11/8/18)  (S) Thursday, up at 6:00, 0 hours. Day off from work. Hindu temple and Dosa hutt.
+
+(11/7/18)  (S) Wednesday, up at 6:08, in office by 9:11, 1 hour. Refactored calls by cuckoo hash to hash position
+
+(11/6/18)  (S) Tuesday, up at 6:07, in office by 9:30. 2 hours. Tested linear probe with deletions.
+
+(11/5/18)  (S) Monday, up at 6:07, in office by 9:27. 0 hours. Very tired after teaching.
+
+(11/4/18)  (S) Sunday, up at 7:10, 0 hours. 
+
+(11/3/18)  (S) Saturday, up at 7:06, 3 hours. one million operations without errors for linear probe without deletions
+
+(11/2/18)  (S) Friday, 8 hours. linear_probe_hashing seems to work finally.
+
+(11/1/18)  (S) Thursday, up at 7:22, in office by 9:39, 3 hours. Nothing works. Every type of cache strategy seems broken
+I need to bring back the ability to run tests using memo_batch_tester
+
+(10/31/18) (S) Wednesday, up at 7:33, in office by 9:28, 3 hours. I think LRU works now.
+
+(10/30/18) (S) Tuesday, up at 6:53, in office by 8:38, 0 hours. 
+
+(10/29/18) (S) Monday, up at 7:50, in office by 9:20, 1 hour. Minor testing of LRU enqueue
+
+(10/28/18) (S) Sunday, up at 7:28, 3 hours. Queens zoo with Pinki and the boys. Finished promote, memo compiles but 
+gives segmentation fault. Must make tests. Discovered a bug with my enqueue algorithm: queue_key must have a position in 
+the lru queue.
+
+(10/27/18)     Saturday, up at 7:35, 2 hours. Finished enqueue and integrated with writelru.
+
+(10/26/18) (S) Friday, up at 7:15, in office by 9:20, 0.5 hours. Took care of 2D byte array.
+
+(10/25/18) (S) Thursday, up at 6:48, in office by 9:35, 0 hours. Some good ghosting + games at Equinox.
+
+(10/24/18) (S) Wednesday, up at 7:22, in office by 9:33, 1 hour. Filled out enqueue. Need a 2D array.
+
+(10/23/18) (S) Tuesday, up at 6:00, in office by 9:22, 0 hours. Very tired.
+
+(10/22/18) (S) Monday, 0 hours. Back from LA.
+
+(10/21/18)     Sunday, 0 hours
+(10/20/18)     Saturday, 0 hours
+(10/19/18)     Friday, 0 hours
+(10/18/18)     Thursday, 0 hours.
+(10/17/18)     Wednesday, 0 hours
+(10/16/18)     Tuesday, 0 hours. Depart for LA
+(10/15/18)     Monday, 0 hours
+(10/14/18)     Sunday, 0 hours
+(10/13/18)     Saturday, 0 hours
+(10/12/18)     Friday, 0 hours
+
+(10/11/18) (S) Thursday, up at 6:34, in office by 9:49, 0 hours.
+
+(10/10/18) (S) Wednesday, up at 6:29, in office by 9:15, 0 hours. No project work. Squash with guys from NYU.
+
+(10/9/18) (S) Tuesday, up at 6:43, in office by 9:08, 2 hours. Went over LRU algorithms with Sukanya
+
+(10/8/18) (S) Monday, up at 7:10, in office by 9:32, 5 hours.
+Refactoring of LRU. I think I have finally pinned down the algorithm for LRU
+
+Conversation with Beigel:
+Q: What can I do to facilitate our communication?
+A: Try to do what I ask you to do. This project is like a tree, in that we don't know where in that we'll end up. Stop
+asking what you have to do to graduate (it only triggers me).
+
+Q: Should I be worried about my contribution to this project?
+A: No, because whatever methods or paths bring the project to completion are good methods and paths. I understand the 
+impulse of a doctoral researcher to want to provide contributions, but currently you could continue on as I had proposed 
+recently, namely spending 1/2 the time pursuing my own research ideas, and 1/2 the time pursuing yours. Alternatively, 
+you could spend 90% or more of the time doing what I schedule that we are now on. There's an anecdote I remember from 
+when I was in undergrad and had a conversation with some math graduate students. They said the way to tell who is doing 
+the research is that if everything the advisor proposes doing works, then the advisor is doing the research. If not, 
+then the student is doing the research. Don't worry about Dr. Shi's questions regarding my contribution. He shouldn't 
+be placing pressure on me in that way.
+
+Q: What has been my contribution to this project so far?
+A: Implementation decisions and decisions about how to test the modules.
+
+Q: Wouldn't you applaud innovative actions or ideas that come directly from me?
+A: Not necessarily, especially if the efforts at producing them would slow you down with producing the results that I 
+expect.
+
+Q: Are there any things I should avoid doing or saying to avoid upsetting you?
+A: I can't think of anything else.
+
+Q: What guidelines do you offer regarding which questions I should pose or how I should pose them?
+A: I don't want to say anything further about what you should ask or not ask, because you shouldn't be hesitating to ask 
+anything these days.
+
+Notes: I should track and communicate to Beigel how many hours per week spent on project, because this allows him to set
+expectations about my progress. Establish two separate threads for email discussions, one for meta-discussion points 
+and one for research results.
+
+(10/7/18) (S) Sunday, up at 6:40, late to train with Alwyn, then completed the move back from Brooklyn to Forest Hills
+
+(10/6/18) (S) Saturday, up at 6:30. No work
+
+(10/5/18) (S) Friday, up at 6:30, in office by 9:27. Drinks with Mik and team then Pinki's dinner.
+
+(10/4/18) (S) Thursday, up at 7:04, in office by 9:24. Demo of chatbot for Mik, townhall.
+
+(10/3/18) (S) Wednesday, up at 7:59, in office by 9:49. Sniffly and congested, but I think I've finally figured out how 
+to code promote_lru(pos). Some good squash from 9:00-11:00PM. Must train before tournament.
+
+(10/2/18) (S) Tuesday, up at 7:09, in office by 9:09. Met Svetleen and tried to work on writing LRU.
+
+(10/1/18) (S) Monday, up at 7:29, in office by 9:30. A little under the weather and demoralized. After class and on the 
+train I considered rewriting LRU using pointers instead of arrays, but I later realized that this would cause too much 
+extra work with little or no benefit.
+
+(9/30/18) (S) Sunday, up at 7:51, very tired. Good session with Alwyn. Came home and worked on rewriting LRU, but I'm 
+still stuck on basic things.
+
+(9/29/18) (S) Saturday, up at 8:07. Worked on rewriting lru.
+
+(9/28/18) (S) Friday, up at 7:35, in office by 9:37. Worked on refactoring LRU at work. Going to try and do some more at 
+home. I must allocate more time to this project. I spent considerable time this evening placing almost all global variables
+in memo.c into structs
+
+(9/27/18) (S) Thursday, up at 7:40, in office by 9:40. Cancelled mentoring meeting, went home, worked on redesigning LRU
+on the express bus, working on renaming variables and refactoring methods that handle LRU queue
+
+(9/26/18) (S) Wednesday, up at 6:46, in office by 9:26. Quiz 2 in 265. Home afterward
+
+(9/25/18) (S) Tuesday, up at 7:45, in office by 9:34. Met with Sukanyna and Svetleen. Conversation with Svetleen went a 
+bit too long. Must start to scale back mentoring time.
+
+(9/24/18) (S) Monday, up at 7:39, in office by 9:22. First day having decided to eliminate dairy.
+
+(9/23/18) (S) Sunday, up at 8:20. Spent several hours with Alwyn talking about my progression and improvement points, 
+then got a new backback. In the evening worked on memo100 and fixing lru, although I didn't get much done. I am having 
+trouble focusing this evening. 
+
+(9/22/18) (S) Saturday, up at 7:39. Still kept working on LRU and rewriting write_lru. Went out with Pinki for our 
+anniversary
+
+(9/21/18) (S) Friday, up at 8:05. I've inserted five items into a lru queue size 5 then read two items and see that the 
+correct item is deleted, but the new item doesn't show up in the viewing of the lru queue. I've cleaned up temp variables
+in many places in memo, plus I added view_lru_queue_logical in order to view what's going on in the lru queue more easily.
+Quite a bit of time spent on this today, but not much progress...
+
+(9/20/18) (S) Thursday, up at 7:55, met with Sukanya and Svetleen, then finally got memo100 to work, and now I have to 
+make sure lru works.
+
+(9/19/18) (S) Wednesday, up at 5:37. Went to Philly for the NLP/ML colloquium. Did a little work on the project to debug 
+and setup memo100, also had a great conversation with Joao Sedoc, Dr. Shi, and Rob. Went to Trexlertown to watch Maya
+race. Emailed Beigel and Shi and told them I realize LCS/LRU results leave doubts and that I'd investigate.
+
+(9/18/18) (S) Tuesday, up at 6:58, in office by 8:45.
+
+(9/17/18) (S) Monday, up at 7:35, in office by 9:38.
+
+(9/16/18) (S) Sunday, up at 9:05. Late for my session with Alwyn. Tried further to get the path viewer java app to work, 
+but it seems like some dependencies aren't installed. Actually, I think I just need to configure my path properly.
+
+(9/15/18) (S) Saturday, up at 6:02. Trying to run a100 and clean it up since the refactoring of parameters. I finally
+fixed up several parts of a100 and it runs now. But now Arora_TSP_Path_Viewer seems to contain deprecated features.
+
+(9/14/18) (S) Friday, up at 8:02, in office by 9:30, I just had a great idea: rewrite my Arora_TSP_Path_Viewer in Scala!
+I cleaned up code in a100 a little trying to make the code more elegent, maybe because I'm not sure how to approach the 
+issue of testing LRU...
+
+(9/13/18) (S) Thursday, up at 8:02, in office by 9:23, took the E this morning and realized my stop in the city is one
+block away from the office. My fractal book by Mendelbrot arrived yesterday. Waiting on two more. Feeling off today. I 
+need to reel in my system and get something done.
+
+(9/12/18) (S) Wednesday, up at 7:09, in office by 9:26. Got off the M at 34th st because the trains skip 57th st these 
+days. 
+
+(9/11/18) (S) Tuesday, up at 8:00, in office by 9:43. Met Sukanya after work, tired afterward.
+
+(9/10/18) (S) Monday, up at 7:03, in office by 9:16. No teaching today, but I needed to finish the interpreter_postprocessor
+at work.
+
+(9/9/18) (S) Sunday, up at ~7:30. Good session with Alwyn then games with Catherine, Dave, and June afterward. Jackson 
+Heights, then Forest Hills, 718 for the US Open final with Djokovic beating Del Potro in three long sets, wasn't as happy 
+hanging out at 718 as I'd predicted. Bought some books on fractals, but next I want to get some about the lottery. LRU is 
+behaving in a way that leaves me with some doubts.
+
+(9/8/18) (S) Saturday, up at 8:17. Worked on getting LRU/LCS results, but something seems off
+
+(9/7/18) (S) Friday, up at 7:20, in office by 9:38. Just had an idea for a fractal producing application to be written 
+in Java and Scala. 
+
+(9/6/18) (S) Thursday, up at 7:15, in office by 9:15. Just recovered from a scary problem involving updates to the OS. 
+Note to self, never fuck around with updates again! Make sure the system closes gracefully next time and make sure enough 
+time is set aside to allow for updates to complete.
+
+(9/5/18) (S) Wednesday, up at 8:00, in office by 9:37. Need to start tracking athletic activity, diet, and finances. First
+quiz tonight.
+
+(9/4/18) (S) Tuesday, up at 7:30, in office by 9:21. Met with Sukanya, got a slice with Chayse, showed Samy some 
+"perseverantia" samples, walked down to Canal St Q stop. Got to bed a little late. 
+
+(9/3/18) (S) Monday, up at 6:16 (Labor Day). Deep fatigue today, slept on and off. I sent Beigel results for all ten LCS 
+types, sizes 10 through 120, all size versions of OLCS. Plus I began working on LCS results, but I'm confused by how LRU 
+is behaving. Each instance type behaves very differently.
+OLCS
+version 1 & 3: c = 2 * n + 2
+version 2 & 4: c = n + 1
+version 5 & 6: c < 4 * n
+
+(9/2/18) (S) Sunday, up at 7:10. Pushed changes to github. Long beach with Pinki and the boys. Found the problem: I was just 
+setting my estimate too low. Now I've obtained results for olcs1 and olcs2!
 
 (9/1/18) (S) Saturday, up at ~7:00?. Worked on fixing a bug with olcs1/lru. Still haven't found out what's wrong...
 
