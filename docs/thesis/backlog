@@ -798,7 +798,35 @@ crispe
                                                     D O N E
 =========================================================================================================================
 
-(11/28/18) (S) Wednesday, up at 6:25, in office by 8:21, ___ hours. 
+(11/30/18) (S) Friday, up at 7:50, in office by 9:34, 2 hours.
+I got data again for sizes 20, 40, 80, 160, 320, 640, 1280 and the rate of increase was varying too much, so Beigel
+asked me to acquire more data and from larger samples. He explained that with a boolean variable the standard deviation 
+is always less than 0.5, but with real values we often need more samples in order to increase the sample size by a 
+factor of 100 in order to reduce standard deviation by a factor of 10. Plus he asked me for a "confidence intervael" on 
+the ratios of increase. He also asked me to profile the code and see whether there are any obvious bottlenecks, one of 
+which I already realize, and that's the queue size that I allocate too high.
+
+rand 0-1, 100 samples each size
+20: 12.42
+40: 38.92
+80: 129.27
+160: 378.56
+320: 1163.07
+640: 3230.3
+1280: 10606
+
+
+(11/29/18) (S) Thursday, up at 7:42, in office by 9:50, 6 hours. 
+
+Fixed binary search feature in memo_batch_tester
+
+Beigel: "zero cache misses caused by eviction"
+Try looking at last increase as being most indicative
+Leave larger instances for verification of conjecture
+
+n = 640 ~~~ 14446
+
+(11/28/18) (S) Wednesday, up at 6:25, in office by 8:21, 4 hours. 
 
 (11/27/18) (S) Tuesday, up at 6:58, in office by 9:24, 3 hours. 
 Finally got all data for n = 80, 160
@@ -816,6 +844,7 @@ n = 40 --> 129.27 +/- 3.96
 n = 80 --> 378.56 +/- 9.34
 n = 160 --> 1163.13 +/- 26.47
 n = 320 ~~~ 3621 +/- 75
+
 
 (11/26/18) (S) Monday, up at 7:32, in office by 9:27, 2 hours. Had a nice evening with Pinki. Went to bed very early.
 Dreamt about folding uzi at convenience store, then fled to residential street, waiting, hiding out, then tension just 
