@@ -1,38 +1,74 @@
----------Begin software backlog----------
+-------------------------------------------------------------------------------------------------------------------------
+%s/search/replace/gc
+
+resolve large values at beginning of experimental trials
+present data in an easy to understand manner
+move instance size up
+
+confirm olcs traceback conjecture: when cache size = N + M, cache misses <= (N+1)(M+1) + max(N,M) - 1
+need to revise this
+automatically confirm conjecture using conjecture_checker100.py
+
+-------------------------------------------------------------------------------------------------------------------------
+
+plotting cache misses as a function of cache size
+focus on lcs.sh --> get more traceback OLCS LRU data for Beigel
+where should lcs_instance_reader be used?
+a100 in solve_tsp.h need to add interface functions needed for memo_batch_file
+Consolidate scripts into: lcs.sh, edit_dist.sh, fib.sh, kmp.sh, arora.sh
+Add NRU parts to scripts
+Quant relationship for PS
+Good way to deactivate output file writing
+email Parisa about slides
+
+-------------------------------------------------------------------------------------------------------------------------
+
+add ability to create random permutations
+
+Try calling failure-function and prefix-suffix for various permutations of n
+
+Get c(n) & num_evictions for suffix_prefix_cormen
+
+Try instances of fand_0_1 where the pattern doubles in size and for a given pattern the text doubles too
+ - add ability to load lcs pattern for pattern and different string for texta
+
+
+What are the other special instances referred to in the article?
+
+Since c(n) is lower for (a^n)b than for random, which instances require higher c(n)? Look at 
+ - greater alphabet size
+ - repeated patterns
+ - (ab)^n
+ - (aab)^n
+ - (aaab)^n
+
+test the suffix-prefix function
+
+check out random instances with varying max streak length of a single character (maybe not?)
+
+check out the 2-character alphabet version
+
+add lcs_instance_reader to kmp.c
+
+With lcs_instance_reader reader: create github repository and push, clean up lcss.c, add to kmp.c and edit_distance.c
+
+KMP tests
+-------------------------------------------------------------------------------------------------------------------------
 
 for the random instances need at least ten samples for each range and for each size
 
-
 Check status
-
-
-
 memo_batch_tester: obtains experimental results
 
 memo: must fix vulnerability because event_log is written to by default
 
-
-Should I refactor cache_eviction_analyzer to not need to read in all operations? Done! Now get it to work!
-
-
-just looked at lru_accesses and have no idea what it is
-
-lru_accesses has four columns
-
-
-event_log has seven columns
-
 operation, eviction, new_key, evicted_key, result, new_timestamp, old_timestamp
-
 
 cache_eviction_analyzer was my way of testing LRU and NRU and it's outdated
 
 in memo_batch_tester: calloc isn't working for some small values
 
-
 make a test for lru that has operations without feedback
-
-
 
 check that lcs and batch testing code doesn't try to destruct_memo
 check that resizing works and make sure not to delete and reallocate the cache (unneeded)
@@ -48,9 +84,8 @@ Must keep track of num_empty in LRU
 I must redesign and reimplement LRU! Perhaps I should look at it in terms of operations
 First pin down which data to keep. The previous setup seemed like it worked.
 
-
 on the priority queue
-
+-------------------------------------------------------------------------------------------------------------------------
 lru is definitely broken!!
 
 make sure viewing functions in memo behave as exprected
@@ -81,85 +116,7 @@ Perhaps I shouldn't destroy the cache but instead just reset it
 
 Finish consolidating arora parameters
 
-
-memo_batch_tester
-
-mbt_problem_type
-mbt_cache_size
-mbt_output_fname
-
-memo
-
-memo_hashing_algorithm
-memo_caching_strategy
-memo_cuckoo_k
-memo_key_length
-memo_value_length
-memo_cache_size
-memo_k_timestamps
-memo_d_recent_timestamps
-memo_a_items_per_timestamp_factor
-memo_event_log_fname
-memo_timestamp_log_fname
-memo_max_items_per_timestamp
-memo_lru_queue_size
-
-lcs
-
-lcs_instance_fname
-lcs_original
-lcs_oblivious
-lcs_results_fname
-lcs_append_results
-
-kmp
-
-kmp_pattern
-kmp_text
-
-edit
-
-edit_dist_first_pattern
-edit_dist_second_pattern
-edit_dist_pattern_pair
-edit_dist_pattern_reference_threshold
-
-fibonacci
-
-fibonacci_n
-fibonacci_version
-
-arora
-
-arora_instance_fname
-arora_concorde_tour_fname
-arora_do_not_cache_distances
-arora_results_directory
-arora_logs_directory
-arora_top_portals_to_skip_i
-arora_top_portals_to_skip_j
-arora_portals_to_skip_j
-arora_portals_to_skip_k
-arora_scaling_factor
-arora_points_per_border
-arora_schema_filter
-arora_omit_graphing_data
-arora_omit_tspr
-arora_do_not_portalize
-arora_do_not_solve
-arora_do_not_find_tour
-arora_root_best_i
-arora_root_best_j
-arora_num_segments
-arora_use_new_schema_tables
-arora_key_length
-
-
-
-
-
-
-
+-------------------------------------------------------------------------------------------------------------------------
 
 Connecting olcs, fib, lcs, kmp, edit, arora
 add ability to choose which version of kmp to use in kmp.c
@@ -188,22 +145,19 @@ All problems have to have
 
 --------------CACHE MUST SUPPORT THIS INTERFACE-------------------------
 
-
 void initialize_memo(argc,argv)
 void destruct_memo()
-
-------------------------------------------------------------------------
+-------------------------------------------------------------------------------------------------------------------------
 
 initialize_cache allocates memory and sets state of cache
 reset_cache empties memory and resets the cache                  <--- NB: to test this solve the problem repeatedly with 
                                                                           same problem paramters
 
-
 --------------ALL PROBLEMS MUST SUPPORT THIS INTERFACE------------------
 
-void initialize_problem(argc,argv)                   initialize_problem should only deal with
-void solve_problem()                                 solve_problem should only determine while keeping track of misses and hits
-void reset_problem()                                 resets hits and misses, plus problem specific structures
+void initialize_problem(argc,argv)          initialize_problem should only deal with
+void solve_problem()                        solve_problem should only determine while keeping track of misses and hits
+void reset_problem()                        resets hits and misses, plus problem specific structures
 int32_t get_cache_misses()
 int32_t get_cache_hits()
 
@@ -227,13 +181,11 @@ while(previous_misses==cache_misses){
 }
 
 
-
+-------------------------------------------------------------------------------------------------------------------------
 
 Implement the command pattern. 
 Input parameters specify cache size, caching strategy, instance
 Return value is cache hits and cache misses
-
-
 
 To run memo_batch_tester:
 
@@ -269,7 +221,7 @@ for 000-111, 012-210, 0101-1010, 111-111, rand-0-1, rand-0-9, rand-0-19, 000111-
 
 olcs2/lru
 
-
+-------------------------------------------------------------------------------------------------------------------------
 code up fibonacci numbers
 
 get olcs1 data for more sizes than those already obtained
@@ -291,7 +243,7 @@ T_m = time to make a memory access when there is a miss
 T_h = the latency, the time to reference the cache when there is a hit
 E = secondary effects, such as queueing effects in multiprocessor systems
 
-
+-------------------------------------------------------------------------------------------------------------------------
 lru approximation github repository
 
 github.com/erikas/lru-memoize (written in javascript)
@@ -333,7 +285,7 @@ locality of reference
 
 distributed cache
 
-
+-------------------------------------------------------------------------------------------------------------------------
 Paul V. Bolotoff, Functional Principles of Cache Memory
 
 2Q: A Low Overhead High Performance Buffer Management Replacement Algorithm, Theodore Johnson and Dennis Sasha (1994)
@@ -362,7 +314,7 @@ pseudo-LRU
 
 adaptive replacement cache
 
-
+-------------------------------------------------------------------------------------------------------------------------
 NRU
 
 performance of caches
@@ -400,7 +352,7 @@ Go back to sending the results to Dr. Beigel the way I was doing before, namely 
 the cache doesn't need to evict anything in order to solve the given instance.
 
 identify a lower priority backlog to possibly assign
-
+-------------------------------------------------------------------------------------------------------------------------
 parameters
 pattern_pair: this is the instance type, eg. 0011-1100
 caching_strategy
@@ -433,7 +385,7 @@ Remove uninformative columns for the combined view if possible
 Speed up the search process if possible so that you can collect data on longer instances.
 
 There could be 2 versions of LCS depending on which order you make the pair of recursive calls in.  See if order matters.
-
+-------------------------------------------------------------------------------------------------------------------------
 -----------LCSS & Oblivious LCSS-------------
 
 Instance types:
@@ -457,7 +409,7 @@ Make sure oblivious LCSS is implemented
 
 -----------then other caching strategies-----------------
 
-
+-------------------------------------------------------------------------------------------------------------------------
 
 -----------then are we finally done????-----------------
 
@@ -476,8 +428,6 @@ Create a layer in between problem and cache which records accesses
 
 Beigel told me to work on measuring the number of references for each problem
 
-
-
 LCSS
 LCSS (oblivious)
 Edit distance
@@ -491,12 +441,10 @@ Survey caching strategies
 
 fix a100 scripts to use cache parameters
 
-
 a100 path length uses rescaled points, but it shouldn't
 
 ----
 below is from the last time I spoke with Dr. Beigel
-
 
 What does returning something correspond to? It corresponds to setting a table value.
 match the other direction, ie. recursive to iterative
@@ -510,7 +458,7 @@ the f table won't really need to be stored. In other words the cache won't have
 to be as big as two tables
 
 investigate
-
+-------------------------------------------------------------------------------------------------------------------------
 knuth iter 11 weird   <--- I realize why. The loop iterates one time too many
 knuth recu 10 too low <--- I realize why. This doesn't include the references to the Cormen function
 
@@ -551,7 +499,7 @@ Arora (not confident): a100
 KMP algorithm (linear table size): kmp100
 
 ----------End software backlog----------
-
+-------------------------------------------------------------------------------------------------------------------------
 ----------Begin thesis items----------
 
 Full caching lit survey
@@ -599,7 +547,7 @@ Discussion of LRU:
 II) Arora's algorithm
 for analysis of runtime performance look at max number of portals as a function of the number of input
     points
-
+-------------------------------------------------------------------------------------------------------------------------
 ================
 
 Discuss sparse dynamic programming
@@ -619,10 +567,6 @@ Edit distance: (quadratic table size) similar to oblivious LCSS
 KMP algorithm: (linear table size)
 LCSS: (marginally good) NRU should be within constant factor of LRU
 Arora (not confident)
-
-
-
-
 
 load factor and recency
 
@@ -646,7 +590,7 @@ LRU is slower and uses more memory
 **See Stanford article on cuckoo hashing by Charles Chen
 
 **See Knuth Volume 4A about bin packing and other approximation algorithms
-
+-------------------------------------------------------------------------------------------------------------------------
 **Three papers
 1) Arora Implementation
 2) Data caching
@@ -677,12 +621,14 @@ Background about caching, aka cache replacement algorithms, aka cache replacemen
 
 Belady's Algorithm: the clairvoyant algorithm "farthest in the future", "the optimal algorithm"
 
+Leonidas J. Guibas, "The Analysis of Hashing Algorithms", July 1976, Xerox Palo Alto Research Center
+
 tardos book about lru
 
 Least Recently Used LRU
 Time aware LRU (TLRU)
 Segmented (SLRU)
-
+-------------------------------------------------------------------------------------------------------------------------
 FIFO
 LIFO
 Most Recently Used (MRU)
@@ -695,7 +641,7 @@ The Harvard architecture is a computer architecture with physically separate sto
 instructions and data.
 
 ----------End thesis items----------
-
+-------------------------------------------------------------------------------------------------------------------------
 ----------Begin future development----------
 
 CRU
@@ -715,7 +661,7 @@ The Harvard architecture is a computer architecture with physically separate sto
 instructions and data.
 
 ----------End thesis items----------
-
+-------------------------------------------------------------------------------------------------------------------------
 ----------Begin future development----------
 
 Compare performance with STL
@@ -763,49 +709,632 @@ SHORT_CIRCUIT <-- extend this allow a threshold to be met, for example the nth i
 SCHEMA_FILTERING
 
 ----------End future development----------
-----------Begin general backlog-----------
-
-335_common repo then add several matrices and testing script
-Freivalds' algorithm verifies in O(n^2) if AB=C
-Strothers-Williams
-Harwell-Boeing file format (HB format)
-MatrixMarket format
-the Matrix Market is NIST repository for test data for use in caparative studies of algorithms for numerical linear
-algebra
-
-----------End general backlog-----------
-----------Begin background list----------
-
-Big Data, Storm, Clojure, AWS, Spark, Hadoop, NoSQL, JSON, ElasticSearch, RabbitMQ
-
-C++: vector, map, and all other container classes
-Java
-Scala
-Clojure
-Python
-
-priority queue insert and delete min
-Cholesky Decomposition
-GNU Scientific Library
-Algorithms for mathematical operations
-Strassen's algorithm for matrix multiplication
-
-crispe
-----------End background list----------
-
 
 =========================================================================================================================
                                                     D O N E
 =========================================================================================================================
-
+(6/2/19) Sunday
+(6/1/19) Saturday
+(5/31/19) Friday
+(5/30/19) Thursday
+(5/29/19) Wednesday
+(5/28/19) Tuesday
+(5/27/19) Monday
+-------------------------------------------------------------------------------------------------------------------------
+(5/26/19) Sunday, (6:14) Finished finding a conjecture about OLCS/LRU and sent it to Beigel for feedback
+(5/25/19) Saturday, (6:11)
+(5/24/19) Friday, (8:00/9:30)
+(5/23/19) Thursday, (6:04/9:28)
+(5/22/19) Wednesday, (6:24/9:06)
+(5/21/19) Tuesday, (6:14/9:20) implemented conjecture_checker100.py to find minimum coefficient and set off a larger
+batch of experiments
+(5/20/19) Monday, (7:17) started writing conjecture_checker100.py and started looking at lcss_instance_generator to make
+symmetrical instances
+-------------------------------------------------------------------------------------------------------------------------
+(5/19/19) Sunday, (7:09) got instance size, sorted columns by instance size, and sent revised sheet to Beigel about 
+cache misses for cache size for OLCS traceback using LRU
+(5/18/19) Saturday, (7:26) Filled in missed entries in table_maker100.py
+(5/17/19) Friday, (6:11/9:20)
+(5/16/19) Thursday, (6:14/9:10)
+(5/15/19) Wednesday, (7:40/9:20) Fixed small bug in table_maker100.py and ran some experiments for OLCS, but cache 
+misses don't look right
+(5/14/19) Tuesday, (6:32/7:27)
+(5/13/19) Monday, (6:25/9:25)
+-------------------------------------------------------------------------------------------------------------------------
+(5/12/19) Sunday, (6:04)
+(5/11/19) Saturday
+(5/10/19) Friday
+(5/9/19) Thursday, Return from France
+(5/8/19) Wednesday
+(5/7/19) Tuesday
+(5/6/19) Monday
+-------------------------------------------------------------------------------------------------------------------------
+(5/5/19) Sunday
+(5/4/19) Saturday
+(5/3/19) Friday, Depart for France
+(5/2/19) Thursday, (6:25/9:14)
+(5/1/19) Wednesday, (6:50/9:28)
+(4/30/19) Tuesday, (6:57/9:31)
+(4/29/19) Monday
+-------------------------------------------------------------------------------------------------------------------------
+(4/28/19) Sunday, (6:53) Backlog so far:
+  (1) Verify OLCS traceback conjecture: when cache size = 2N, cache misses <= (N+1)(M+1) + max(N,M) - 1
+  (2) Obtain cache misses for cache size for ff & ps of KMP for a^n b
+  (3) Determine the quantitative relationship between cache size and cache misses for ps on a^n b
+  (4) What is the case input for ff from the standpoint of cache misses as a function of cache size?
+  (5) Is a^n b the worst case for ps?
+  (6) NRU experiments
+  (7) a100 scripts
+(4/27/19) Saturday, (7:53)
+(4/26/19) Friday, (8:11/9:23) Sukanya
+(4/25/19) Thursday, (6:55/9:10) Staff meeting
+(4/24/19) Wednesday, (6:34/9:39) I corrected the implementations of versions 2 & 3 of Fibonacci to resolve the issue of 
+the outlier observed when N=2
+(4/23/19) Tuesday, (7:29/9:28) I verified that optimal cache size for version 3 of Fibonacci is 4, one down from version
+two. Regarding versions 2 and 3 of Fibonacci, Beigel said it's an interesting phenomenon and should be mentioned in my
+dissertation. So the revised conjecture is that with LRU when solving Fibonacci using version 3, when cache size equals
+4, cache misses <= 2 * floor(lg N) + 1
+(4/22/19) Monday, (6:49/9:14)
+-------------------------------------------------------------------------------------------------------------------------
+(4/21/19) Sunday, sick
+(4/20/19) Saturday, Thissa's Birthday Celebration
+(4/19/19) Friday, (6:35/9:23) Emailed Beigel new conjecture about Fibonacci, he replied about new version of Fibonacci,
+the final conjecture for Fibonacci is when cache size equals 5, cache misses <= 2 * floor(lg N) + 1
+(4/18/19) Thursday, (7:15/9:19) Sent revised conjecture about Fibonacci v2a and correct plot
+(4/17/19) Wednesday, (8:31/9:51) Created "Thesis Objectives" and shared with Beigel, emailed Beigel plot of conjecture 
+and data for version 2a of Fibonacci
+(4/16/19) Tuesday, (6:28/9:34) Reading about numpy and matplotlib, practiced with plot making
+(4/15/19) Monday, (7:28/9:36) Finished utility to merge multiple csv's on 1st column
+-------------------------------------------------------------------------------------------------------------------------
+(4/14/19) Sunday, ()
+(4/13/19) Saturday, (9:25)
+(4/12/19) Friday, (7:36/9:17)
+(4/11/19) Thursday, (8:43/9:44) Installed matplotlib and made progress on table_maker100
+(4/10/19) Wednesday, (6:03) Trip to Philadelphia, six meetings (1) graduate school: must follow protocol, 
+grad chair-->ombudsman-->grad school; (2) Vucetic: thoughts on advisement, research, currently has six or so NLP 
+students, when to publish depends, level direction; (3) Dragut (4) Sedoc (5) Shi (6) Obradovic (7) Beigel
+(4/9/19) Tuesday, (6:23/9:26)
+(4/8/19) Monday, (7:01/9:41) Started looking at other research possibilities
+-------------------------------------------------------------------------------------------------------------------------
+(4/7/19) Sunday, (7:00)
+(4/6/19) Saturday, (6:00), fixing makefile and integrating memo_batch_tester with a100, looks like mbt works with a100
+(4/5/19) Friday, (7:12/8:51), still fixing makefile for memo_batch_tester to refer to all modules in a100
+(4/4/19) Thursday, (7:37/9:37), still trying to get Dr. Shi to work with me. Started to adapt memo_batch_tester to 
+work with arora, including filling out the interface functions, plus get the build scripts to work
+(4/3/19) Wednesday, (7:22/9:40), emailed Dr. Obradovic and Dr. Vucetic
+(4/2/19) Tuesday, (7:10/9:35), emailed Dr. Shi and asked him to work with me
+(4/1/19) Monday, (7:20/9:50), Beigel said I evidently now understand correctness and not to forget that moving 
+forward in order to save time. Then he asked me to improve my conjecture
+-------------------------------------------------------------------------------------------------------------------------
+(3/31/19) (S) Sunday, (6:10), Beigel said my conjecture didn't explain the data, so I replied with 
+m(n)=2*(floor(2 lg N) + 1) and said I don't know what s(n) is
+(3/30/19) ( ) Saturday, (7:11), currently Beigel is waiting for a conjecture about version 2a of fibonacci (NB: it was 
+previously shown that all 16 versions of version 2 exhibit identical cache miss for cache size performance using LRU) the
+conjecture he's waiting for must be of the type "when cache size is s(n), cache misses are <= m(n)". Currently my 
+conjecture seems to be s(n)=5, m(n)=floor( 2 lg n ) + 1 and I just looked at my data again and have confidence in this.
+I next to convince Beigel that this conjecture is confirmed. I updated the shared sheet v2a_fib_lru_misses_for_size 
+with more data and corrected the columns that were incorrect. My conjecture on upper bound for optimal cache misses 
+remains the same.
+(3/29/19) ( ) Friday, (7:11/9:02)
+(3/28/19) (S) Thursday, (6:43/8:53)
+(3/27/19) (S) Wednesday, (6:37/9:04), ran different trials and I see that optimal cache misses jumps up every power of 2
+(3/26/19) (S) Tuesday, (7:04/9:35), sent Beigel results that are difficult to formulate a conjecture about, even though 
+he told me to send him data before forming conjectures anyway, versions 2a-p behave identically with LRU, when N doubles 
+cache misses increase by 38%, min cache size where misses still optimal is 5, min cache size where misses still less 
+than or equal to 2*optimal is 4 also found a good article on finding bounding functions McGeogh, Precup, Cohen, "How to 
+find big-oh in your data set (and how not to)"
+(3/25/19) (S) Monday, (6:48/9:53), Boing boing & linux journal, kennethreitz.org, skill share Ascent protein, Garden of 
+life greens, recommended by Peter Bino, article, "the coddling of the american mind"
+-------------------------------------------------------------------------------------------------------------------------
+(3/24/19) ( ) Sunday, Big Apple Open
+(3/23/19) (S) Saturday, Big Apple Open
+(3/22/19) (S) Friday, (7:10/9:45) 
+The next step is formulate a conjecture. A conjecture should not include the word "around". A conjecture should not 
+include the words "sweet spot". You formulated a conjecture about OLCS so I think you already know what is expected.
+Your conjecture should have the form: when the cache size is s(N), the number of cache misses is less than or equal to 
+m(N).  Work with algorithm 2 for now, because I told you it would be easier to analyze. Choose the version that seems to 
+have the smallest sweet spot. Formulate a conjecture for that version. The next step after that is to verify the 
+conjecture. The next step after that is to graph your cache-miss data and graph the function m(N) on the same axes.  
+Use excel if you haven't finished working on your python code for graphing.  
+See https://smallbusiness.chron.com/plot-two-things-same-y-axis-excel-72299.html
+Each step should take one day or less to complete. If you feel like dialing in, polishing, refactoring, or anything else 
+that isn't concrete progress toward graduation, you can do it at the end of the day after you have completed one step.
+I replied to this and told Beigel that I'm exhausted and am not wasting time and that I simply spend little time on the 
+project.
+(3/21/19) (S) Thursday
+(3/20/19) (S) Wednesday, (7:13/9:42), spent a little time getting scripts "dialed in"
+(3/19/19) (S) Tuesday, (7:43/9:35)
+(3/18/19) (S) Monday, (7:12/9:31), reorganized versions, sent pseudo code
+-------------------------------------------------------------------------------------------------------------------------
+(3/17/19) (S) Sunday, I just noticed about version 2 of fibonaccci
+(3/16/19) (S) Saturday, sick
+(3/15/19) (S) Friday, (7:50/9:21), Beigel: "pls send data before making conjecture'
+(3/14/19) (S) Thursday, (7:58/9:54), setup fibonacci script
+(3/13/19) (S) Wednesday, (8:00/9:24)
+(3/12/19) (S) Tuesday, (7:54/9:36)
+(3/11/19) (S) Monday, (7:53/9:24), notification of raise from Talan!!
+-------------------------------------------------------------------------------------------------------------------------
+(3/10/19) (S) Sunday, (8:30), 3 hours. Conjectured upper bound on the number of cache misses for the cache size 
+where sweet spot occurs for an instance of OLCS having sequence lengths n, m = ( n+1 ) * ( m+1 ) + max(n,m) - 1
+I'm still working on confirming this conjecture. 
+Plus, I created 
+10-5-15-random-0-3-0.lcs
+20-10-30-random-0-3-0.lcs
+40-20-60-random-0-3-0.lcs
+80-40-120-random-0-3-0.lcs
+in order to look at the effect of sequences having different lengths. 
+These aren't in the script yet.
+(3/9/19) (S) Saturday 
+(3/8/19) (S) Friday, (6:46/8:39), 0 hours
+(3/7/19) (S) Thursday, (6:00/10:03), Beigel wants upper bound for misses at sweet spot size
+(3/6/19) (S) Wednesday, (6:50/9:20), 0 hours. 
+(3/5/19) (S) Tuesday, (7:01/9:45), 1 hour. Forgot ID at office this morning, gotta be more careful. Obtained more 
+olcs/lru traceback data
+(3/4/19) (S) Monday, (7:07/9:15), 2 hours. Got sweet spot for OLCS traceback and decision versions, both seem to be 
+around cache size 2*n
+-------------------------------------------------------------------------------------------------------------------------
+(3/3/19) ( ) Sunday, (7:20), 0 hours. Finshed Stella Ma's recommendation letter and ordered the Bulova automatic watch.
+(3/2/19) (S) Saturday, (8:13), 4 hours. Added ratio_based_cutoff to memo_batch_tester
+(3/1/19) (S) Friday, (7:18/9:26), 0 hours. Met with Sukanya, then Haandi. Still lacking motivation.
+(2/28/19) (S) Thursday, (7:23/9:28), 0 hours. Went to gym brief racquet skills + ghosting 2x9' then home. Nose bleed.
+(2/27/19) (S) Wednesday, (7:25/9:37), 0 hours. Lost 1-3 to Alex Murphy at Princeton club, came back to
+the office but didn't feel like working on the project.
+(2/26/19) (S) Tuesday, (7:03/9:29), 1 hour. Sent Beigel traceback misses, OLCS/LRU, n = 10, 20, 40. I realized CAREFUL 
+was turned on in memo and this sped up the results, Beigel said, "just send the data you have". After I sent him file
+saved_olcs_v1_lru_rand_0_3_n_10_20_40_num_cache_misses_for_cache_size.csv, he said:
+    The data is very encouraging
+    Are you using a 32-bit integer to store the number of cache misses?
+        That could explain why your processes crash
+        You don't need to change it while analyzing these easy problems, but you should change it before analyzing Arora
+        Your scripts should cut off anyway when the number of cache misses starts growing quickly
+    There is a pretty obvious sweet spot
+        Compare to the sweet spot for the decision version of OLCS
+        Make a conjecture
+        Confirm for larger problem sizes
+        Confirm with some non-random patterns as well
+        Consider what a worst-case input might look like
+    Once your script for this version of OLCS is good and polished, modify it so that it analyzes all the versions.
+    You really need to do something about the spreadsheet format.  2x6000 is not conducive to research discoveries.
+(2/25/19) (S) Monday, (7:11/9:22), 2 hours. Developed script for cache misses for size for OLCS/LRU
+-------------------------------------------------------------------------------------------------------------------------
+(2/24/19) (S) Sunday, up at 10:16, 5 hours. Refactored almost all modules to import built-in libraries inside module 
+instead of inside of header file, for faster build times and for best practices. Plus I merged OLCS and LCS to use the 
+same memoization procedure. Then I setup memo_batch_tester/scripts/lru.sh to obtain cache misses for cache size for OLCS 
+traceback and sent Beigel results for one instance.
+(2/23/19) (S) Saturday, up at 7:25, 5 hours. Finished coding and debugging the traceback algorithm for LCS. Fixed the 
+usage of lcs_instance_reader. Up until 3:30AM for project work.
+(2/22/19) ( ) Friday, up at 8:07, in office by 9:28, 0 hours. Late to AI presentation, focused on bot at work, met with 
+Sukanya after work and had a good session. Low on motivation for project.
+(2/21/19) (S) Thursday, up at 7:05, in office by 9:29, 0 hours. Good strength training session over lunch. Staff meeting 
+with Talan after work. 
+(2/20/19) (S) Wednesday, up at 7:12, in office by 9:25, 0 hours. Found out this morning that I wasn't supposed to code
+up Needleman-Wunsch, but instead implement the traceback for OLCS. Working on the bot all evening.
+(2/19/19) (S) Tuesday, up at 7:04, in office by 9:18, 5 hours. Got traceback algorithm for Needleman-Wunsch alignment 
+debugged, tested, and ready to obtain results.
+(2/18/19) (S) Monday, President's Day, 0 hours.
+-------------------------------------------------------------------------------------------------------------------------
+(2/17/19) (S) Sunday, up at 6:17, in office at 7:17PM briefly, 0 hours. 
+(2/16/19) (S) Saturday, up at 11:45?, 0 hours. Hungover, tired, kids, etc.
+(2/15/19) (S) Friday, up at 6:54, in office by 9:25, 0 hours. Went to 230 Fifth with Chayse and Chris, fell asleep on 
+7 train, and got home at 5:15AM
+(2/14/19) ( ) Thursday, up at 8:17, in office by 9:34, 0 hours. Valentine's Day
+(2/13/19) (S) Wednesday, up at 7:10, in office by 9:30, 0.5 hours. Just read a little from Tardos. Long league match 
+at YC
+(2/12/19) (S) Tuesday, up at 6:55, in office by 8:52, 5 hours. Sent Beigel results including bigger cache sizes and 
+non_memo solutions for n = 10000 -> 80000 versions 4-7, plus started to adapt a100 to memo_batch_tester. I spent a 
+little too long moving preprocessor directives over.
+These were the parameters but I think several need to be changed. They are in initialize.c 
+  arora_instance_fname
+  arora_concorde_tour_fname
+  arora_do_not_cache_distances
+  arora_results_directory
+  arora_logs_directory
+  arora_top_portals_to_skip_i
+  arora_top_portals_to_skip_j
+  arora_portals_to_skip_j
+  arora_portals_to_skip_k
+  arora_scaling_factor
+  arora_points_per_border
+  arora_schema_filter
+  arora_omit_graphing_data
+  arora_omit_tspr
+  arora_do_not_portalize
+  arora_do_not_solve
+  arora_do_not_find_tour
+  arora_root_best_i
+  arora_root_best_j
+  arora_num_segments
+  arora_use_new_schema_tables
+  arora_key_length
+(post facto: sent saved_num_cache_misses_for_cache_size_10000-80000 for v1-4, which are the old versions)
+(2/11/19) (S) Monday, up at 6:31, in office by 9:04, 2 hours. Sent results for versions 4-7 of log n fibonacci
+Results sent for 1000 <= N <= 85000, puzzling data for certain trials, some of the bigger ones don't even show 
+monotonically increasing cache misses for decreasing cache size.
+Versions 5 & 6 are clearly the best of the four, but which of those two is better I can't yet say. For various ways that 
+I try to measure overall performance, sometimes v5 wins, sometimes v6 wins.
+Some examples of ways in which I attempt to compare them are:
+**sum up total cache misses for all cache sizes and all instance sizes for a given version: v6 slightly better than 5
+**look at how often the maximum cache misses is lowest of all versions: version 5 slightly better than 6
+**look at how often cache misses are lower for a given instance size and for a given cache size: v6 wins by thin margin 
+over version 5
+What do versions 5 & 6 have in common?
+In version 5 for the even case it makes the n/2-1 call then the n/2+1 call and for the odd case the n/2+1 call then the 
+n/2-1 call
+In version 6 it's the same pattern but in reverse, ie even case: n/2+1 then n/2-1; odd case n/2-1 then n/2+1
+(post facto: these version numbers are now the old ones and refer to what is now called version 1)
+-------------------------------------------------------------------------------------------------------------------------
+(2/10/19) (S) Sunday, up at 6:36, 2 hours. Sent Beigel cache misses for cache size for versions 4-7 of Fibonacci, i.e.
+the log n version with the calls made in different orders. As of now, since I got back from LA and kept track of time 
+spent on the project, over the past 16 weeks I've averaged 4.44 days per week, 13.31 hours per week, 1.9 hours per day
+working on the project. In the coming weeks I want to try to do at least 5 days per week, 14 hours, and average 2 hours
+per day.
+(2/9/19) (S) Saturday, up at 6:14, 1 hour. Updated board, worked on consolidating kmp scripts
+(2/8/19) (S) Friday, up at 8:23, in office by 10:06, 2 hours. Added Beigel's log n version of Fibonacci.
+(2/7/19) (S) Thursday, up at 7:01, in office by 9:43, 6 hours. Setup Fibonacci, refactored the parameter 
+--mbt_no_preemptive_halt into --mbt_metric_type with values: 
+csize_linear_search
+csize_binary_search
+no_preemptive_halt
+solve_one
+(2/6/19) (S) Wednesday, up at 7:01, in office by 9:34, 1 hour. Read about Hirschberg's algorithm and Needleman-Wunsch.
+Wrote Beigel to say I'm working on Hirschberg, but he replied and said not to do, but instead to 
+"implement a simple recursive sequence-alignment algorithm", which I'm interpreting to mean Needleman-Wunch.
+(2/5/19) (S) Tuesday, up at 7:01, in office by 9:11, 2 hours. I looked at Hirschberg's algorithm and began setting up
+the module that implements it, hirschberg100
+Here are my takeaways from yesterday's conversation with Beigel and updated backlog of tasks to focus on. 
+1. I'll implement Hirschberg's version of pairwise sequence alignment, chosen for it's good space utilization, in the 
+effort to find a test case problem having worse cache performance than OLCS & edit distance.
+2. OLCS has interestingness for our project because it's the version of LCS whose cache performance particularly 
+benefits from a cache replacement policy.
+3. We can commence with NRU experiments with those problems for which we have by now clarified their cache performance 
+on LRU, namely OLCS, LCS, and edit distance.
+4. I'll begin investigating LRU cache performance for Arora and Fibonacci, investigating in the latter the effect of 
+the two possible orders of recursive calls.
+5. My scripts are best to be consolidated into one per problem type, or even fewer if several types have enough 
+aspects in common that it makes sense to do so. And as instance types, sizes, metric types, etc are explored they can 
+continue to be rerun each time to account for possible modifications to the underlying modules.
+6. My errors with regard to the latest series of data submissions are:
+a. I sent too much raw data and should have instead employed effective summarization strategies like charts and graphs.
+b. I took it upon myself to present data about multiple iterations of PS and FF and search simulations, whereas instead 
+I should have focused on the simplest case, namely one function call, mostly because we're still trying to figure out 
+the behavior of KMP but also simply because that's what you asked for.
+c. When trying to figure out which results you wanted I should not have looked back at emails beyond a certain amount 
+of time in the past, because those concerned the investigation of different things.
+7. For KMP I'll continue to explore the performance of FF and PS and various patterns with the objective of seeking the 
+worst case behavior for each one.
+8. Experiments involving smaller input sizes should inform conjectures which are then confirmed by larger values.
+9. Cache size "sweet spots" need not only occur at "zero misses due to eviction", but may occur at several points for 
+a given instance type. One just has to see what the data suggests.
+10. Either cache size sweet spots or cache misses as a function of cache size may be "interesting" depending on which 
+problem is being studied.
+11. Referring to other research is mostly useful when others mention cases that have direct relevance to our threads of 
+inquiry, and one should never contrive the inclusion of other research results in the discussion of our own results.
+(2/4/19) (S) Monday, up at 5:43, 2 hours. Went to Philly for the NLU colloquium organized by Dr. Obradovic. Had a 
+brief conversation with Dr. Beigel: 
+1. Consolidate scripts and organize by problem type.
+2. Implement pairwise sequence alignment algorithm by Hirschberg, because it's space efficient.
+3. No need to wait until all LRU experiments are done before doing NRU experiments, especially since LCS is pretty 
+much clarified.
+4. Work on data summarization when sending data to him.
+5. Beigel expects/hopes that I'll finish this year.
+6. OLCS has interesting properties because it is space efficient
+Saw Dr. Shi afterward and he offered to mediate conversations between me and Dr. Beigel.
+Attended talk by Parisa Kordjamshidi pkordjam@tulane.edu
+Saw Chris Bryant and established with him that I'd be writing to him periodically to register.
+-------------------------------------------------------------------------------------------------------------------------
+(2/3/19) (S) Sunday, up at 6:57, 0 hours. Focused on my family today, made a good chicken dish that Pinki liked. 
+Tomorrow I go to Philly.
+(2/2/19) (S) Saturday, up at 7:00, 0 hours. Strung up several racquets and made stencils for them. 
+(2/1/19) (S) Friday, up at 6:37, in office by 9:21, 1 hour. Beigel asked whether I sent him ps or ff, I said I'd send
+cache misses for cache size for ff(n-1). I later sent cache misses for cache size for ff/lru/rand{0,1}  
+Received from Beigel:
+1. We may be short one test case because edit distance behaves exactly the same as OLCS. Sequence alignment (two 
+sequences) might be a good replacement but we can see what happens with Fibonacci and Arora first.
+2. Please think about the quantitative relation between cache misses and cache size when running PS on input a^n b
+3. In terms of cache misses, a^n b seems to be our best case for FF. Please think about possible worst case inputs and 
+test any conjectures you come up with.
+4. I can't tell whether a^n b is our worst case for PS. Please run the same test cases for PS as for FF. A script that 
+tests both functions together might save some time.
+(1/31/19) (S) Thursday, up at 6:49, in office by 9:21, 3 hours. Set Beigel and Shi results for rand 0,1 and anb for KMP 
+single value, ie ps(n-1) and obtain cache misses for decreasing cache size.
+(1/30/19) (S) Wednesday, up at 6:34, in office by 8:53, 0 hours. League night at CityView, defeated Robert Osborn: 9,6,8
+very cold, I felt good on court, like something clicked, nuanced squash. Still feeling anxious about how this is going 
+with Beigel. Michael is really helping me though.
+(1/29/19) (S) Tuesday, up at 6:34, in office by 9:34, 5 hours. Sent Beigel and Shi results for rand 0,1 and anb for KMP
+sequential and permutations, n = 10, 20, 40. Stressful text and email exchange today with Beigel today. 
+(1/28/19) (S) Monday, up at 6:37, in office by 9:38, 4 hours. Ensured that I was registered for the Spring semester. 
+Wrote clarifying document measuring_cache_misses_for_KMP.pdf and sent it to Michael for review. Picked up racquet 
+stringing machine from Jamal. Played seven games over lunch with Hugh Van Deventer
+-------------------------------------------------------------------------------------------------------------------------
+(1/27/19) (S) Sunday, up at 7:32, 3.5 hours. I obtained cache misses for decreasing cache sizes down to zero (non-memo), 
+testing different permutations of {0,1,...,n-1}. I need to fill out the below, but Aarav needed some attention, so I
+closed up shop before I finished.
+failure function
+(a^n)b
+n     permutation type    cache misses 
+10    sequential
+10    random
+20    sequential
+20    random
+40    sequential
+40    random
+rand {0,1}
+n     permutation type    cache misses
+10
+10
+20
+20
+40
+40
+prefix-suffix function
+(a^n)b
+n     permutation type    cache misses 
+10    sequential
+10    random
+20    sequential
+20    random
+40    sequential
+40    random
+rand {0,1}
+n     permutation type    cache misses
+10
+10
+20
+20
+40
+40
+(1/26/19) (S) Saturday, up at 6:18, 2 hours. Obtained remaining results for prefix-suffix and texted Beigel:
+For failure function, cache_misses(n) = 2n-1
+For prefix-suffix function, cache_misses(n) = n
+Beigel replied: as a function of cache size
+(1/25/19) (S) Friday, up at 6:45, in office by 9:32, 3 hours. Conversation with Michael: be more declarative when 
+presenting results to Dr. Beigel. Obtained more results for ff(k) getting cache_misses(n)
+(1/24/19) (S) Thursday, up at 7:00, in office by 9:43, 2 hours. Found William Hurwood and Bin Fu and emailed them. I 
+downloaded their thesis work and did web searches to find out about them. I also texted Beigel what Michael told me. He 
+replied:
+"You will save a huge amount of time if you stop reading things into what I say. I made a simple request for data. My 
+request did not involve characteristic cache size."
+I have an appointment to talk with Michael tomorrow morning.
+(1/23/19) (S) Wednesday, up at 7:25, in office by 9:37, 0 hours. Got invited by Alwyn to the Champions Club and to 
+watch the semi's (El Welily def King, El Sherbini def El Tayeb, Elshorbagy def  , Farag def Momen) and talked with 
+Jamal afterward.
+(1/22/19) (S) Tuesday, up at 5:49, in office by 9:37, 0 hours. Watched quarters of TOC (El Sherbini def Hany, Farag def 
+Coll), then quick Equinox
+(1/21/19) (S) Monday, up at 6:50, 1 hour. Home for MLK day. Read through past log entries and emails. 
+-------------------------------------------------------------------------------------------------------------------------
+(1/20/19) (S) Sunday, up at 8:31, 2 hours. Updated poster boards, read through past log entries. Note to self: describe 
+what the bug was and how I fixed it. Give updates about my current performance conjectures and the degree to which I'm 
+obtaining results which confirm or deny these conjectures. Need one place where results are placed.
+(1/19/19) (S) Saturday, up at 7:48, 2 hours. Setup poster boards on walls and drew calendar.
+(1/18/19) (S) Friday, up at 8:17, in office by 9:45, 0 hours. Tennis tournament, quarterfinalists.
+(1/17/19) (S) Thursday, up at 4:59, in office by 9:16, 5.5 hours. I tried testing the hypothesis that running failure 
+function recursive search on P=aaaab T=babaabaaabaaaab results in the same exact calls to ff() & ps() as calling ff(k) 
+where k = 0 1 2 3 4 but it does NOT produce the same pattern of function call values, which confuses me.
+csize
+6 search using ff
+6 ff for values 0, 1, 2, 3, 4
+2 ps for values 0, 1, 2, 3, 4
+num_evictions
+7 search using ff
+9 ff for values 0, 1, 2, 3, 4
+5 ps for values 0, 1, 2, 3, 4
+I need to figure out the significance of ff for values 0, 1, ..., n-1 and ps for values 0, 1, ..., n-1  if it looks 
+like it does not simulate all amounts of overlap. 
+But wait!! I just found a major bug--> I wasn't reading in the patterns correctly!!! This is when I input the pattern 
+and the text in separate files. I just fixed that bug and now I see that when 
+P=aaaab
+T=babaabaaabaaaab
+Then performing recursive text search using failure function results in the exact same function value calls as when 
+you call ff(k) for k = 0 1 2 3 4
+So now I did random permutations of rand 0 1 with ff(k) and k = <random permutation> and 20 iterations and it looks 
+like c(n) ~= 1.5n and evict(n) ~= 1.9n  (same as before)
+rand 0 1 failure function permutations of k for ff(k)
+     csize   num_evictions
+10   14.9    19
+20   31.36   39
+40   61.15   79
+80   130.36  159
+(1/16/19) (S) Wednesday, up at 6:38, in office by 9:36, 3 hours. Transcribed text conversations to Michael. Obtained 
+data a little puzzling ff(k) permutations (a^n)b c(n)=15.7 (weird!) evict(n)=1.9n
+(1/15/19) (S) Tuesday, up at 6:55, in office by 9:31, 6 hours. Added permutations100 project to get the jth permutation.
+And I got c(n) for failure_function(j) where j is all values in a given permutation, then I try several permutations and
+obtain the average
+rand 0 1 failure function using permutations
+     csize   num_evictions
+10   17      19
+20   34      39
+40   74.3    79
+80   119.3   159
+c(n) ~= 1.7n
+evictions(n) ~= 1.9n
+(1/14/19) (S) Monday, up at 7:39, in office by 9:31, 1.5 hours. Fixed a bug about obtaining c(n) and # evictions for 
+suffix-prefix
+-------------------------------------------------------------------------------------------------------------------------
+(1/13/19) (S) Sunday, up really early, 4 hours. I logged the actual function call values and confirmed my hunch about 
+why c(n) and num_evictions are higher for the failure function called on value N as compared to running the search 
+algorithm. It's because several values are needed when doing a regular search.
+(1/12/19) () Saturday, up really early, 5 hours. I explained to Dr. Beigel that I doubled text length and tried 
+different alphabet sizes, and he said he didn't realize I was solving the problem that way. He wants me to calculate 
+just the failure function or suffix-prefix for the last position only, without regard for a second pattern.
+rand 0 1 for ff()   <--- I think. Which are these results??
+     csize   num_evictions
+10   5.986   10.696
+20   13.546  20.688
+40   27.75   40.706
+80   56.28   80.716
+(1/11/19) (S) Friday, up at 7:25, in office by 9:41, 5 hours. Doubling text length and keeping pattern length has the 
+same effect on num_evictions and on characteristic cache as doubling pattern length does. I created single instances 
+of kmp patterns named as follows ${n}-random-0-${b}-${i}-single.kmp where n is length of pattern, b is max alphabet
+symbol, and i is instance number
+n = {10, 11, 12, ..., 20, 30, ..., 100, 110, ..., 500, 640, 1280}
+b = {1, 3, 7, 15}
+i = {1, 2, 3, ...,9999}
+different sized alphabets has no observable effect
+(a^n)b for various sizes has c(n)=2 and num_evictions=3
+(1/10/19) (S) Thursday, up at ~6:10, in office by 9:20, 2 hours. Got num evictions for knuth. Looks like num_evictions 
+is O( log of instance size ) but I need to check what happens when text size is huge
+(1/9/19) (S) Wednesday, up at 7:19, in office by 9:43, 0 hours. Lost my league match against someone who played at a 
+level that I should be higher than. I came home and felt frustrated with myself. Pinki and Aarav are sick. My PhD 
+stresses me too much, therefore I have withdrawn from the Grand Open. Plus I've decided to train and play club squash, 
+but subtract myself from the tournament and league scene. I have also decided to reduce my level of Equinox membership 
+in order to free up more money for my family. (post facto: I'll continue with my membership as is and make sure I 
+use the gym more often.)
+(1/8/19) (S) Tuesday, up at 7:05, in office by 9:31, 5 hours. Obtained data for (a^n)b and worked on getting instances 
+with streaks of zeros, but Beigel is more interested in counting evictions.
+(a^n)b
+c(10)    =  2
+c(20)    =  3
+c(40)    =  5
+c(80)    =  6
+c(160)   =  6
+c(320)   =  7
+c(640)   =  9
+c(1280)  = 10
+(1/7/19) (S) Monday, up at 6:31, in office by 9:03, 5 hours. Found the bug! It was with how I generate keys.
+Tonight I described results to Dr. Beigel which he was enthusiastic about. Characteristic cache size for KMP/LRU
+random in {0,1} 
+c(10)    =  2.958
+c(20)    =  4.129
+c(40)    =  5.296
+c(80)    =  6.433
+c(160)   =  7.412
+c(320)   =  8.417
+c(640)   =  9.556
+c(1280)  = 10.42
+random in {0,3}
+c(10)    =  2.899
+c(20)    =  3.421
+c(40)    =  3.983
+c(80)    =  4.501
+c(160)   =  5.007
+c(320)   =  5.470
+c(640)   =  6.140
+c(1280)  =  6.530
+He says it's interesting that KMP requires linear table space but with an eviction policy can get away with log space.
+(post facto: using LRU the log space was revealed not to be correct! At least this is still under dispute as of mid 
+January 2019)
+He wonders whether it's because KMP uses a small amount of space or because the eviction policy is good, so he asked 
+me (1) to count the number of evictions; (2) check out (a^n)b; (3) check out random instances with varying max streak 
+length of a single character; (4) test the suffix-prefix function; (5) check out the 2-character alphabet version
+-------------------------------------------------------------------------------------------------------------------------
+(1/6/19) (S) Sunday, up at 6:11, 0 hours. Fell asleep after my hot chocolate at 7:30PM!!
+(1/5/19) (S) Saturday, up at 6:31, 5 hours. Found a small bug and fixed it but something else is wrong with KMP.
+(1/4/19) ( ) Friday, up at 6:15, 9:23, 3.5 hours. Tried to iron out problems with getting kmp results. Found a bug when 
+running instance 10-random-0-3-23.lcs  (post facto: Should have written down what the bug was and how I fixed it.)
+(1/3/19) ( ) Thursday, fever
+(1/2/19) ( ) Wednesday, fever
+(1/1/19) (Polar Bear Plunge) Tuesday
+(12/31/18) (S) Monday, up at 7:19, in office by 9:25. 0 hours. I don't remember. I need to write down what day of from 
+now on...
+-------------------------------------------------------------------------------------------------------------------------
+(12/30/18) (S) Sunday, up at 7:39, 1 hour. I worked on running kmp experiments to determine whether the experiments are 
+setup properly.
+(12/29/18) (S) Saturday, up at 8:48, 5 hours. I now think it's possible to obtain characteristic cache size for KMP, but
+tomorrow I must check. 
+(12/28/18) (S) Friday, up at 6:24, in office by 9:02, 3 hours. Fixed KMP basic string searching.
+(12/27/18) (S) Thursday, up at 6:54, in office by 9:37, 0.5 hours. Looked at why KMP is not perfectly working and ready 
+for characteristic cache size experiments yet. Lunch with Clara, afterwork with Sukanya.
+(12/26/18) (S) Wednesday, up at 6:44, in office by 9:54, 4 hours. Checked all command line parameters and verified that
+the names have been unified
+memo_batch_tester
+  mbt_problem_type
+  mbt_cache_size
+  mbt_output_fname
+memo
+  memo_hashing_algorithm
+  memo_caching_strategy
+  memo_cuckoo_k
+  memo_key_length
+  memo_value_length
+  memo_cache_size
+  memo_k_timestamps
+  memo_d_recent_timestamps
+  memo_a_items_per_timestamp_factor
+  memo_event_log_fname
+  memo_timestamp_log_fname
+  memo_max_items_per_timestamp
+  memo_lru_queue_size
+lcs
+  lcs_instance_fname
+  lcs_original
+  lcs_oblivious
+  lcs_results_fname
+  lcs_append_results
+kmp
+  kmp_pattern
+  kmp_text
+edit
+  edit_dist_first_pattern
+  edit_dist_second_pattern
+  edit_dist_pattern_pair
+  edit_dist_pattern_reference_threshold
+fibonacci
+  fibonacci_n
+  fibonacci_version
+arora
+  arora_instance_fname
+  arora_concorde_tour_fname
+  arora_do_not_cache_distances
+  arora_results_directory
+  arora_logs_directory
+  arora_top_portals_to_skip_i
+  arora_top_portals_to_skip_j
+  arora_portals_to_skip_j
+  arora_portals_to_skip_k
+  arora_scaling_factor
+  arora_points_per_border
+  arora_schema_filter
+  arora_omit_graphing_data
+  arora_omit_tspr
+  arora_do_not_portalize
+  arora_do_not_solve
+  arora_do_not_find_tour
+  arora_root_best_i
+  arora_root_best_j
+  arora_num_segments
+  arora_use_new_schema_tables
+  arora_key_length
+(12/25/18) (S) Tuesday, up at 6:45. 0.5 hours. Christmas Day! Showed my mom briefly what I work on and started to adapt 
+kmp.c to account for integer sequences and to use lcs_instance_reader
+(12/24/18) (S) Monday, up at 7:41, in office by 9:50, 1 hour. Resolved issues with new module lcs_instance_reader
+-------------------------------------------------------------------------------------------------------------------------
+(12/23/18) (S) Sunday, up at 6:51, 0.5 hours. Worked on integrating lcs_instance_reader. Good full body workout.
+(12/22/18) (S) Saturday, up at 6:45, 0 hours. Hellish day, stay clean, stay disciplined, stay focused on your PhD and 
+family!
+(12/21/18) (S) Friday, up at 6:36, in office by 9:24, 2 hours. Worked towards setting up kmp.c to follow the updated 
+interface with memo_batch_tester and decided to adapt it to use instances for lcs and just use the first sequence in the 
+file. That way I can save time and try several alphabets. Out with Sheikh, Rico, Amir, et al until very late.
+(12/20/18) (S) Thursday, up at 7:00, in office by 9:41, 0 hours. Submitted grades. No more teaching!
+(12/19/18) (S) Wednesday, up at 7:05, in office by 10.02, 0 hours. League match 4,6,13 def Jeff Riehl
+(12/18/18) (S) Tuesday, up at 7:01, in office by 9:20, 0 hours.
+(12/17/18) (S) Monday, up at 6:37, in office by 9:17, 0 hours. Final exam.
+-------------------------------------------------------------------------------------------------------------------------
+(12/16/18) (S) Sunday, 7:04, 0 hours
+(12/15/18) (S) Saturday, up at 7:24, 1 hour
+(12/14/18) (S) Friday, up at 6:47, 0 hours
+(12/13/18) (S) Thursday, up at 6:17, in office by 9:03, 0 hours
+(12/12/18) (S) Wednesday, 0 hours
+(12/11/18) (S) Tuesday, up at 6:15, in office by 9:09, 3 hours. Adapted edit_distance, encountering steep growth. Want 
+to confirm conjecture that for lcs/lru c(n) = n ^ (log_2 (3))
+(12/10/18) (S) Monday, up at 6:18, in office by 9:18.
+-------------------------------------------------------------------------------------------------------------------------
+(12/9/18) (S) Sunday, up at 6:37
+(12/8/18) (S) Saturday, up at 7:30
+(12/7/18) (S) Friday, up at 6:04, in office by 9:17, 2 hours. Setup laptop & download project from github.
+(12/6/18) (S) Thursday, up at 8:15, in office by 9:46
+(12/5/18) (S) Wednesday, up at 6:15, in office by 8:23
+(12/4/18) (S) Tuesday, up at 6:15, in office by 8:55
+(12/3/18) (S) Monday
+-------------------------------------------------------------------------------------------------------------------------
+(12/2/18) (S) Sunday
+(12/1/18) (S) Saturday
 (11/30/18) (S) Friday, up at 7:50, in office by 9:34, 2 hours.
 I got data again for sizes 20, 40, 80, 160, 320, 640, 1280 and the rate of increase was varying too much, so Beigel
 asked me to acquire more data and from larger samples. He explained that with a boolean variable the standard deviation 
 is always less than 0.5, but with real values we often need more samples in order to increase the sample size by a 
-factor of 100 in order to reduce standard deviation by a factor of 10. Plus he asked me for a "confidence intervael" on 
+factor of 100 in order to reduce standard deviation by a factor of 10. Plus he asked me for a "confidence interval" on 
 the ratios of increase. He also asked me to profile the code and see whether there are any obvious bottlenecks, one of 
 which I already realize, and that's the queue size that I allocate too high.
-
 rand 0-1, 100 samples each size
 20: 12.42
 40: 38.92
@@ -814,29 +1343,18 @@ rand 0-1, 100 samples each size
 320: 1163.07
 640: 3230.3
 1280: 10606
-
-
 (11/29/18) (S) Thursday, up at 7:42, in office by 9:50, 6 hours. 
-
 Fixed binary search feature in memo_batch_tester
-
 Beigel: "zero cache misses caused by eviction"
 Try looking at last increase as being most indicative
 Leave larger instances for verification of conjecture
-
 n = 640 ~~~ 14446
-
 (11/28/18) (S) Wednesday, up at 6:25, in office by 8:21, 4 hours. 
-
 (11/27/18) (S) Tuesday, up at 6:58, in office by 9:24, 3 hours. 
 Finally got all data for n = 80, 160
-
 c(n) = ar^n + f(n)     and find f, a, and r
-
 r_(n) = 2r_(n-1) + 3r_(n-2)
-
 f_(n) = f_(n-1) + f_(n-2)
-
 rand 0-1
 n = 10 --> 12.42  +/- 0.61
 n = 20 --> 38.92  +/- 1.48
@@ -844,8 +1362,6 @@ n = 40 --> 129.27 +/- 3.96
 n = 80 --> 378.56 +/- 9.34
 n = 160 --> 1163.13 +/- 26.47
 n = 320 ~~~ 3621 +/- 75
-
-
 (11/26/18) (S) Monday, up at 7:32, in office by 9:27, 2 hours. Had a nice evening with Pinki. Went to bed very early.
 Dreamt about folding uzi at convenience store, then fled to residential street, waiting, hiding out, then tension just 
 dissipated when I folded it up, stashed it in my backpack then walked away. I woke up very thirsty at 1:00AM. Went back 
@@ -854,51 +1370,39 @@ some kind of invited tour/retreat with UPenn students, and I felt as though I di
 noticed or cared. I felt lucky to have been able to get that close contact to him and learn from how he thinks, although 
 I don't remember any specific insights from his intellect that I came away with. After that meeting dispersed I made my 
 way back to the campus, found Pinki, was trying to recount to her what had happened, but she wasn't listening.
-
 Spoke to Beigel this evening, we agreed to discuss input size as being the sum of the lengths. I will send him results 
 about lcs/lru for random instances over four alphabet sizes. He applauded my having noticed that 0-1 seems to be the 
 odd one among the four sizes. 
-
 First, come up with a formula that predicts the behavior
 Second, confirm the conjecture using empirical data
-
 We agreed to speak again Thursday morning, since I'm getting results faster.
-
 conjecture c(n) = 
-
 rand 0-1
 n = 80 ~~> 420
 n = 160 ~~> 1213
-
+-------------------------------------------------------------------------------------------------------------------------
 (11/25/18) (S) Sunday, up at 7:07, 1 hour. Obtained rand 0-7 and rand 0-15 lcs/lru results for n=10, 20, 40
 characteristic cache size for lcs/lru
 rand 0-1
 n = 10 --> 12.42  +/- 0.61
 n = 20 --> 38.92  +/- 1.48
 n = 40 --> 129.27 +/- 3.96
-
 rand 0-3
 n = 10 --> 17.64  +/- 0.59
 n = 20 --> 53.69  +/- 1.67
 n = 40 --> 158.20 +/- 3.72
-
 rand 0-7
 n = 10 --> 17.82  +/- 0.44
 n = 20 --> 53.10  +/- 1.44
 n = 40 --> 158.11 +/- 4.36
-
 rand 0-15
 n = 10 -->
 n = 20 -->
 n = 40 -->
-
-
 (11/24/18) (S) Saturday, up at 7:08, 10 hours. Created 100 instances of rand 0-1, 0-3, 0-7, 0-15 lcs instances, then 
 ran memo_batch_tester experiments to obtain characteristic cache size for lcs original over lru for 0-1 and 0-3.
-
 (11/23/18) (S) Friday, up at 7:28, in office by 9:31, 5 hours. cache eviction analyzer now works correctly with 
 scalable cache. Plus got some lcs/lru results. I need to get more data about the rand 0-1 case.
-
 lcs/lru characteristic cache size
 111-111 = 2 constant
 0101-1010 = 2 constant
@@ -909,42 +1413,32 @@ rand 0-1 = {10:10, 20:22, 40:102, 80: 319, 160:596}
 rand 0-19 = 16
 rand 0-9 = 23
 000111-111000 = 35
-
 (11/22/18) (S) Thursday, up at 6:07, Thanksgiving, 2 hours. Found a vulnerability in cache: event_log is written to by 
 default
-
 (11/21/18) (S) Wednesday, up at 8:10, in office by 9:29, 2 hours. I have eliminated tracking of insertion times, 
 because I can just ignore usage if needed.
-
 (11/20/18) (S) Tuesday, up at 6:47, in office by 9:29, 7 hours. I think cache_eviction_analyzer works now, but I want to
 test it with an instance of LCS/LRU. Now cache_eviction_analyzer reads one line of event_log at a time and processes it, 
 instead of storing all of them first
-
 (11/19/18) (S) Monday, up at 6:46, in office by 9:40, 4 hours. Julie Skrocki is not longer the program coordinator at 
 CIS. My deadline to complete the PhD is December 2020. I got confused about what the cache_eviction_analyzer is supposed
 to be doing. I looked it up in my notes and found: 
-
 Cache Eviction Analyzer
 The cache eviction analyzer is supposed to:
 generate an eviction sequence: perform reads and writes and record what was evicted
 INPUT: sequence of (op, key)
 OUTPUT: sequence of (op, key, res, evicted)
-
 analyze an eviction sequence: simulate the cache, read eviction sequence, determine youngest item evicted
 INPUT: sequence of (op, key, res, evicted)
 OUTPUT: (youngest_1, youngest_2, youngest_3, youngest_4)
-
 first skiplist keeps track of insertion time
 age_1 = current_time - insertion_time     <-- absolute age
 age_2 = position in first skiplist        <-- relative age
-
 second skiplist keeps track of last access time
 age_3 = current_time - last access time   <-- absolute age
 age_4 = position in second skiplist       <-- relative age
-
 analyze_evictions: simulates the cache by performing operations on an ordered list and manually evicting items when the
 caching mechanism would've evicted them and keeps an updated record of the youngest item evicted so far
-
 for g=1 to N
   switch(op){
     case read:
@@ -959,71 +1453,44 @@ for g=1 to N
       delete the evicted key from both skiplist and hashtable
       update the youngest key
       insert new eviction into both skiplist and hashtable
-
-
-
-
+-------------------------------------------------------------------------------------------------------------------------
 (11/18/18) (S) Sunday, up at 6:50, 0 hours. Graded quizzes. Long session with Alwyn and Ben Goldstein.
-
 (11/17/18) (S) Saturday, up at 7:02, 10 hours. LRU seems to be tested now, because cache_eviction_analyzer has been 
 rewritten and produces expected results. I think it's time to run OLCS/LRU. I've also begun placing experiments scripts 
 in a new folder and wrote memo_batch_tester/experiments/olcs_lru.sh
-
 (11/16/18) (S) Friday, up at 7:00, in office by 9:30, 0 hours. Very tired.
-
 (11/15/18) (S) Thursday, up at 6:42, in office by 8:23, 0 hours. Squash after work, stayed on BNP project until 7:00.
-
 (11/14/18) (S) Wednesday, up at 6:41, in office by 9:23, 1 hours. Still working on cache_eviction_analyzer refactor.
-
 (11/13/18) (S) Tuesday, up at 7:38, in office by 9:37, 0 hours. 
-
 (11/12/18) (S) Monday, up at 6:05, in office by 9:15, 0 hours. Squash with Taru Goel
-
+-------------------------------------------------------------------------------------------------------------------------
 (11/11/18) (S) Sunday, up at 6:14, 2 hours. Still refactored cache_eviction_analyzer.
-
 (11/10/18) (S) Saturday, up at 6:00, 2 hours. Understood again how cache_eviction_analyzer works. Wrote summary document. 
-
 (11/9/18)  (S) Friday, up at 6:02, in office by 9:43, 2 hours. Cuckoo hashing tested after refactoring hash position.
-
 (11/8/18)  (S) Thursday, up at 6:00, 0 hours. Day off from work. Hindu temple and Dosa hutt.
-
 (11/7/18)  (S) Wednesday, up at 6:08, in office by 9:11, 1 hour. Refactored calls by cuckoo hash to hash position
-
 (11/6/18)  (S) Tuesday, up at 6:07, in office by 9:30. 2 hours. Tested linear probe with deletions.
-
 (11/5/18)  (S) Monday, up at 6:07, in office by 9:27. 0 hours. Very tired after teaching.
-
+-------------------------------------------------------------------------------------------------------------------------
 (11/4/18)  (S) Sunday, up at 7:10, 0 hours. 
-
 (11/3/18)  (S) Saturday, up at 7:06, 3 hours. one million operations without errors for linear probe without deletions
-
 (11/2/18)  (S) Friday, 8 hours. linear_probe_hashing seems to work finally.
-
 (11/1/18)  (S) Thursday, up at 7:22, in office by 9:39, 3 hours. Nothing works. Every type of cache strategy seems broken
 I need to bring back the ability to run tests using memo_batch_tester
-
 (10/31/18) (S) Wednesday, up at 7:33, in office by 9:28, 3 hours. I think LRU works now.
-
 (10/30/18) (S) Tuesday, up at 6:53, in office by 8:38, 0 hours. 
-
 (10/29/18) (S) Monday, up at 7:50, in office by 9:20, 1 hour. Minor testing of LRU enqueue
-
+-------------------------------------------------------------------------------------------------------------------------
 (10/28/18) (S) Sunday, up at 7:28, 3 hours. Queens zoo with Pinki and the boys. Finished promote, memo compiles but 
 gives segmentation fault. Must make tests. Discovered a bug with my enqueue algorithm: queue_key must have a position in 
 the lru queue.
-
 (10/27/18)     Saturday, up at 7:35, 2 hours. Finished enqueue and integrated with writelru.
-
 (10/26/18) (S) Friday, up at 7:15, in office by 9:20, 0.5 hours. Took care of 2D byte array.
-
 (10/25/18) (S) Thursday, up at 6:48, in office by 9:35, 0 hours. Some good ghosting + games at Equinox.
-
 (10/24/18) (S) Wednesday, up at 7:22, in office by 9:33, 1 hour. Filled out enqueue. Need a 2D array.
-
 (10/23/18) (S) Tuesday, up at 6:00, in office by 9:22, 0 hours. Very tired.
-
 (10/22/18) (S) Monday, 0 hours. Back from LA.
-
+-------------------------------------------------------------------------------------------------------------------------
 (10/21/18)     Sunday, 0 hours
 (10/20/18)     Saturday, 0 hours
 (10/19/18)     Friday, 0 hours
@@ -1031,24 +1498,19 @@ the lru queue.
 (10/17/18)     Wednesday, 0 hours
 (10/16/18)     Tuesday, 0 hours. Depart for LA
 (10/15/18)     Monday, 0 hours
+-------------------------------------------------------------------------------------------------------------------------
 (10/14/18)     Sunday, 0 hours
 (10/13/18)     Saturday, 0 hours
-(10/12/18)     Friday, 0 hours
-
+(10/12/18)     Friday, up at 5:35, in office by 9:29, 0 hours
 (10/11/18) (S) Thursday, up at 6:34, in office by 9:49, 0 hours.
-
 (10/10/18) (S) Wednesday, up at 6:29, in office by 9:15, 0 hours. No project work. Squash with guys from NYU.
-
 (10/9/18) (S) Tuesday, up at 6:43, in office by 9:08, 2 hours. Went over LRU algorithms with Sukanya
-
 (10/8/18) (S) Monday, up at 7:10, in office by 9:32, 5 hours.
 Refactoring of LRU. I think I have finally pinned down the algorithm for LRU
-
 Conversation with Beigel:
 Q: What can I do to facilitate our communication?
 A: Try to do what I ask you to do. This project is like a tree, in that we don't know where in that we'll end up. Stop
 asking what you have to do to graduate (it only triggers me).
-
 Q: Should I be worried about my contribution to this project?
 A: No, because whatever methods or paths bring the project to completion are good methods and paths. I understand the 
 impulse of a doctoral researcher to want to provide contributions, but currently you could continue on as I had proposed 
@@ -1058,282 +1520,204 @@ when I was in undergrad and had a conversation with some math graduate students.
 the research is that if everything the advisor proposes doing works, then the advisor is doing the research. If not, 
 then the student is doing the research. Don't worry about Dr. Shi's questions regarding my contribution. He shouldn't 
 be placing pressure on me in that way.
-
 Q: What has been my contribution to this project so far?
 A: Implementation decisions and decisions about how to test the modules.
-
 Q: Wouldn't you applaud innovative actions or ideas that come directly from me?
 A: Not necessarily, especially if the efforts at producing them would slow you down with producing the results that I 
 expect.
-
 Q: Are there any things I should avoid doing or saying to avoid upsetting you?
 A: I can't think of anything else.
-
 Q: What guidelines do you offer regarding which questions I should pose or how I should pose them?
 A: I don't want to say anything further about what you should ask or not ask, because you shouldn't be hesitating to ask 
 anything these days.
-
 Notes: I should track and communicate to Beigel how many hours per week spent on project, because this allows him to set
 expectations about my progress. Establish two separate threads for email discussions, one for meta-discussion points 
 and one for research results.
-
+-------------------------------------------------------------------------------------------------------------------------
+-------------------start logging hours per day spent on project--------------------------
 (10/7/18) (S) Sunday, up at 6:40, late to train with Alwyn, then completed the move back from Brooklyn to Forest Hills
-
 (10/6/18) (S) Saturday, up at 6:30. No work
-
 (10/5/18) (S) Friday, up at 6:30, in office by 9:27. Drinks with Mik and team then Pinki's dinner.
-
 (10/4/18) (S) Thursday, up at 7:04, in office by 9:24. Demo of chatbot for Mik, townhall.
-
 (10/3/18) (S) Wednesday, up at 7:59, in office by 9:49. Sniffly and congested, but I think I've finally figured out how 
 to code promote_lru(pos). Some good squash from 9:00-11:00PM. Must train before tournament.
-
 (10/2/18) (S) Tuesday, up at 7:09, in office by 9:09. Met Svetleen and tried to work on writing LRU.
-
 (10/1/18) (S) Monday, up at 7:29, in office by 9:30. A little under the weather and demoralized. After class and on the 
 train I considered rewriting LRU using pointers instead of arrays, but I later realized that this would cause too much 
 extra work with little or no benefit.
-
+-------------------------------------------------------------------------------------------------------------------------
 (9/30/18) (S) Sunday, up at 7:51, very tired. Good session with Alwyn. Came home and worked on rewriting LRU, but I'm 
 still stuck on basic things.
-
 (9/29/18) (S) Saturday, up at 8:07. Worked on rewriting lru.
-
 (9/28/18) (S) Friday, up at 7:35, in office by 9:37. Worked on refactoring LRU at work. Going to try and do some more at 
 home. I must allocate more time to this project. I spent considerable time this evening placing almost all global variables
 in memo.c into structs
-
 (9/27/18) (S) Thursday, up at 7:40, in office by 9:40. Cancelled mentoring meeting, went home, worked on redesigning LRU
 on the express bus, working on renaming variables and refactoring methods that handle LRU queue
-
 (9/26/18) (S) Wednesday, up at 6:46, in office by 9:26. Quiz 2 in 265. Home afterward
-
 (9/25/18) (S) Tuesday, up at 7:45, in office by 9:34. Met with Sukanyna and Svetleen. Conversation with Svetleen went a 
 bit too long. Must start to scale back mentoring time.
-
 (9/24/18) (S) Monday, up at 7:39, in office by 9:22. First day having decided to eliminate dairy.
-
+-------------------------------------------------------------------------------------------------------------------------
 (9/23/18) (S) Sunday, up at 8:20. Spent several hours with Alwyn talking about my progression and improvement points, 
 then got a new backback. In the evening worked on memo100 and fixing lru, although I didn't get much done. I am having 
 trouble focusing this evening. 
-
 (9/22/18) (S) Saturday, up at 7:39. Still kept working on LRU and rewriting write_lru. Went out with Pinki for our 
 anniversary
-
 (9/21/18) (S) Friday, up at 8:05. I've inserted five items into a lru queue size 5 then read two items and see that the 
 correct item is deleted, but the new item doesn't show up in the viewing of the lru queue. I've cleaned up temp variables
 in many places in memo, plus I added view_lru_queue_logical in order to view what's going on in the lru queue more easily.
 Quite a bit of time spent on this today, but not much progress...
-
 (9/20/18) (S) Thursday, up at 7:55, met with Sukanya and Svetleen, then finally got memo100 to work, and now I have to 
 make sure lru works.
-
 (9/19/18) (S) Wednesday, up at 5:37. Went to Philly for the NLP/ML colloquium. Did a little work on the project to debug 
 and setup memo100, also had a great conversation with Joao Sedoc, Dr. Shi, and Rob. Went to Trexlertown to watch Maya
 race. Emailed Beigel and Shi and told them I realize LCS/LRU results leave doubts and that I'd investigate.
-
 (9/18/18) (S) Tuesday, up at 6:58, in office by 8:45.
-
 (9/17/18) (S) Monday, up at 7:35, in office by 9:38.
-
+-------------------------------------------------------------------------------------------------------------------------
 (9/16/18) (S) Sunday, up at 9:05. Late for my session with Alwyn. Tried further to get the path viewer java app to work, 
 but it seems like some dependencies aren't installed. Actually, I think I just need to configure my path properly.
-
 (9/15/18) (S) Saturday, up at 6:02. Trying to run a100 and clean it up since the refactoring of parameters. I finally
 fixed up several parts of a100 and it runs now. But now Arora_TSP_Path_Viewer seems to contain deprecated features.
-
 (9/14/18) (S) Friday, up at 8:02, in office by 9:30, I just had a great idea: rewrite my Arora_TSP_Path_Viewer in Scala!
 I cleaned up code in a100 a little trying to make the code more elegent, maybe because I'm not sure how to approach the 
 issue of testing LRU...
-
 (9/13/18) (S) Thursday, up at 8:02, in office by 9:23, took the E this morning and realized my stop in the city is one
 block away from the office. My fractal book by Mendelbrot arrived yesterday. Waiting on two more. Feeling off today. I 
 need to reel in my system and get something done.
-
 (9/12/18) (S) Wednesday, up at 7:09, in office by 9:26. Got off the M at 34th st because the trains skip 57th st these 
 days. 
-
 (9/11/18) (S) Tuesday, up at 8:00, in office by 9:43. Met Sukanya after work, tired afterward.
-
-(9/10/18) (S) Monday, up at 7:03, in office by 9:16. No teaching today, but I needed to finish the interpreter_postprocessor
-at work.
-
+(9/10/18) (S) Monday, up at 7:03, in office by 9:16. No teaching today, but I needed to finish the 
+interpreter_postprocessor at work.
+-------------------------------------------------------------------------------------------------------------------------
 (9/9/18) (S) Sunday, up at ~7:30. Good session with Alwyn then games with Catherine, Dave, and June afterward. Jackson 
 Heights, then Forest Hills, 718 for the US Open final with Djokovic beating Del Potro in three long sets, wasn't as happy 
 hanging out at 718 as I'd predicted. Bought some books on fractals, but next I want to get some about the lottery. LRU is 
 behaving in a way that leaves me with some doubts.
-
 (9/8/18) (S) Saturday, up at 8:17. Worked on getting LRU/LCS results, but something seems off
-
 (9/7/18) (S) Friday, up at 7:20, in office by 9:38. Just had an idea for a fractal producing application to be written 
 in Java and Scala. 
-
 (9/6/18) (S) Thursday, up at 7:15, in office by 9:15. Just recovered from a scary problem involving updates to the OS. 
-Note to self, never fuck around with updates again! Make sure the system closes gracefully next time and make sure enough 
+Note to self: never fuck around with updates again! Make sure the system closes gracefully next time and make sure enough 
 time is set aside to allow for updates to complete.
-
-(9/5/18) (S) Wednesday, up at 8:00, in office by 9:37. Need to start tracking athletic activity, diet, and finances. First
-quiz tonight.
-
+(9/5/18) (S) Wednesday, up at 8:00, in office by 9:37. Need to start tracking athletic activity, diet, and finances. 
+First quiz tonight.
 (9/4/18) (S) Tuesday, up at 7:30, in office by 9:21. Met with Sukanya, got a slice with Chayse, showed Samy some 
 "perseverantia" samples, walked down to Canal St Q stop. Got to bed a little late. 
-
-(9/3/18) (S) Monday, up at 6:16 (Labor Day). Deep fatigue today, slept on and off. I sent Beigel results for all ten LCS 
-types, sizes 10 through 120, all size versions of OLCS. Plus I began working on LCS results, but I'm confused by how LRU 
-is behaving. Each instance type behaves very differently.
+(9/3/18) (S) Monday, up at 6:16 (Labor Day). Deep fatigue today, slept on and off. I sent Beigel results for all ten 
+LCS types, sizes 10 through 120, all size versions of OLCS. Plus I began working on LCS results, but I'm confused by 
+how LRU is behaving. Each instance type behaves very differently.
 OLCS
 version 1 & 3: c = 2 * n + 2
 version 2 & 4: c = n + 1
 version 5 & 6: c < 4 * n
-
-(9/2/18) (S) Sunday, up at 7:10. Pushed changes to github. Long beach with Pinki and the boys. Found the problem: I was just 
-setting my estimate too low. Now I've obtained results for olcs1 and olcs2!
-
+-------------------------------------------------------------------------------------------------------------------------
+(9/2/18) (S) Sunday, up at 7:10. Pushed changes to github. Long beach with Pinki and the boys. Found the problem: I was 
+just setting my estimate too low. Now I've obtained results for olcs1 and olcs2!
 (9/1/18) (S) Saturday, up at ~7:00?. Worked on fixing a bug with olcs1/lru. Still haven't found out what's wrong...
-
 (8/31/18) (S) Friday, up at 7:15, in office by 9:15. Finished making LCS instances sizes 10 thru 120 for types:
 000-111, 012-210, 0101-1010, 111-111, r-0-1, r-0-9, r-0-19, 000111-111000, 001122-221100, 001122-112200
-
 (8/30/18) (S) Thursday, up at 7:37, in office by 9:19. Finished several instances 0101-1010, 000111-111000, r-0-1
-
 (8/29/18) (S) Wednesday, up at 8:00, in office by 9:21. Partially worked on 0101-1010 creation. 
-
 (8/28/18) (S) Tuesday, up at 7:44, in office by 9:14. Met Sukanya, then finished 012-210 for sizes 10 thru 120
-
 (8/27/18) (S) Monday, up at 7:27, in office by 9:16. First day of class
-
+-------------------------------------------------------------------------------------------------------------------------
 (8/26/18) (S) Sunday, up at ~6:30?, worked on creating more instances and mostly on course prep for 265
-
-(8/25/18) () Saturday, up at 6:00. Refactored code in memo_batch_tester in order to automatically handle several cases at once.
-Plus I realized that lcss_instance_generator needs to be completed in order to create all instances needed.
-
-(8/24/18) (S) Friday, up at 6:38, in office by 9:05. Out early for Pinki's trip to Rockaway. Send olcs1, lru, characteristic cache size
-for sizes 10:10:120
-
+(8/25/18) () Saturday, up at 6:00. Refactored code in memo_batch_tester in order to automatically handle several cases 
+at once. Plus I realized that lcss_instance_generator needs to be completed in order to create all instances needed.
+(8/24/18) (S) Friday, up at 6:38, in office by 9:05. Out early for Pinki's trip to Rockaway. Send olcs1, lru, 
+characteristic cache size for sizes from 10, incrementing by 10, up to 120
 (8/23/18) (S) Thursday, up at 8:27 , in office by 9:56. Met Sukanya to discuss
-
 (8/22/18) (S) Wednesday, up at 7:08, in office by 9:22. BBQ in BK after work
-
 (8/21/18) (S) Tuesday, up at 6:53, in office by 9:21. Met with Sukanya after work
-
 (8/20/18) (S) Monday, up at ~7:40, in office by 9:19. Finished memo_batch_tester and emailed Beigel & Shi about it.
-
-(8/19/18) (S) Sunday, up at ~6:30. Good session with Alwyn and brunch afterward. Worked on memo_batch_tester and tried to debug 
-it. Still having problems getting the cache to be reset to the new value. I also resolved the issue about calling free() on the 
-table in memo.c and I resolved the issue of --memo_lru_queue_size not being recognized in memo_batch_tester by using the 
-extern keyword in the header file.
-
+-------------------------------------------------------------------------------------------------------------------------
+(8/19/18) (S) Sunday, up at ~6:30. Good session with Alwyn and brunch afterward. Worked on memo_batch_tester and tried 
+to debug it. Still having problems getting the cache to be reset to the new value. I also resolved the issue about 
+calling free() on the table in memo.c and I resolved the issue of --memo_lru_queue_size not being recognized in 
+memo_batch_tester by using the extern keyword in the header file.
 (8/18/18) (S) Saturday, up at 6:00. Finished consolidating all input parameters, almost done debugging and testing 
 memo_batch_tester. Seeing Russell Peters tonight!
-
-(8/17/18) (S) Friday, up at 8:15, in office by 9:32. Finally memo_batch_tester compiles and runs, but now I have to sort out
-the input parameters. I almost finished consolidating the input command line parameters for memo_batch_tester, memo, lcss100, 
-edit_distance100, fibonacci100, kmp100, and a100
-
+(8/17/18) (S) Friday, up at 8:15, in office by 9:32. Finally memo_batch_tester compiles and runs, but now I have to 
+sort out the input parameters. I almost finished consolidating the input command line parameters for memo_batch_tester, 
+memo, lcss100, edit_distance100, fibonacci100, kmp100, and a100
 (8/16/18) (S) Thursday, up at 7:21, in office by 8:37. Resolved further configuration issues.
-
-(8/15/18) (S) Wednesday, up at 8:13, in office by 9:23. Brasserie Match.
-
-(8/14/18) (S) Tuesday, up at ~6:10, in office by 9:05. Resolved makefile issue, but need to finish implementing the solution.
-The additional projects referred to by the project weren't accounted for in the makefile and project configuration.
-
+(8/15/18) (S) Wednesday, up at 8:13, in office by 9:23. Brasserie Match in UES
+(8/14/18) (S) Tuesday, up at ~6:10, in office by 9:05. Resolved makefile issue, but need to finish implementing the 
+solution. The additional projects referred to by the project weren't accounted for in the makefile and project 
+configuration.
 (8/13/18) (S) Monday, up at 6:30, in office by 9:20. Focus on detox and weight loss. Went back to FoHi this evening.
-
+-------------------------------------------------------------------------------------------------------------------------
 (8/12/18) (S) Sunday, up at 7:00ish, good session with Alwyn and brunch afterward.
-
-(8/11/18) Saturday, up at 6:30, physically a little off, skipped cold shower today, lots of rest.
-
+(8/11/18) () Saturday, up at 6:30, physically a little off, skipped cold shower today, lots of rest.
 (8/10/18) (S) Friday, up at 8:28, in office by 9:38. Mild headache and chills.
-
 (8/9/18) (S) Thursday, up at 8:15, in office by 9:35. Staff meeting at Talan this evening. Suddenly very tired...
-
-(8/8/18) (S) Wednesday, up at 6:40, in office by 8:01. Almost done with memo_batch_tester. Long conversation with mom about 
-moving to NYC
-
-(8/7/18) (S) Tuesday, up at 6:30, in office by 8:11. Feeling less symptoms of depression today :-D Filled out problem interfaces
-further
-
+(8/8/18) (S) Wednesday, up at 6:40, in office by 8:01. Almost done with memo_batch_tester. Long conversation with 
+mom about moving to NYC
+(8/7/18) (S) Tuesday, up at 6:30, in office by 8:11. Feeling less symptoms of depression today :-D Filled out problem 
+interfaces further
 (8/6/18) (S) Monday, up at ~6:30, in office by 9:00. Finished coding all destructors in memo.
-
-(8/5/18) (S) Sunday, 5 months at BNP, 3-1 against Jeffrey Fleischer for 3RD place overall. Work on reaction time to opponent's 
-shot. 
-
+-------------------------------------------------------------------------------------------------------------------------
+(8/5/18) (S) Sunday, 5 months at BNP, 3-1 against Jeffrey Fleischer for 3RD place overall. Work on reaction time to 
+opponent's shot. 
 (8/4/18) (S) Saturday, RI Steamer, 3-1 against Benjamin Hinckley (sp?), 1-3 against Juck McNulty
-
 (8/3/18) (S) Friday, up at 7:59, in office by 9:37. Barely made it in time to pick up rental car.
-
 (8/2/18) (S) Thursday, up at 8:03, in office by 9:30. Played squash with Jay and James at Equinox.
-
 (8/1/18) (S) Wednesday, up at 7:25, in office by 9:09. Played squash to get ready for tournament.
-
-(7/31/18) (S) Tuesday, up at 7:12, in office by 8:40. Started setting up destructors in memo, filled out fibonacci100 a little 
-further
-
+(7/31/18) (S) Tuesday, up at 7:12, in office by 8:40. Started setting up destructors in memo, filled out fibonacci100 
+a little further
 (7/30/18) (S) Monday, up at 6:00, in office by 8:17. Good amount of progress on connecting memo_batch_tester to the 
-optimization problems. Finally got my bedframe from Ikea. The taxi driver was nice enough to help me bring the boxes to my 
-elevator, Palestinian guy, very talkative.
-
-(7/29/18) (S) Sunday, up at 6:00. Connected up olcs, lcs, kmp, edit_distance, and arora to memo_batch_tester. Now I have to 
-setup some trial runs to get this module working
-
-(7/28/18) (S) Saturday, up at 6:00. Setup memo_batch_tester as a single application capable of testing the cache performance
-of all relevant problems: lcs, olcs, edit_distance, fib, kmp, arora
-
+optimization problems. Finally got my bedframe from Ikea. The taxi driver was nice enough to help me bring the boxes 
+to my elevator, Palestinian guy, very talkative.
+-------------------------------------------------------------------------------------------------------------------------
+(7/29/18) (S) Sunday, up at 6:00. Connected up olcs, lcs, kmp, edit_distance, and arora to memo_batch_tester. Now i
+I have to setup some trial runs to get this module working
+(7/28/18) (S) Saturday, up at 6:00. Setup memo_batch_tester as a single application capable of testing the cache 
+performance of all relevant problems: lcs, olcs, edit_distance, fib, kmp, arora
 (7/27/18) (S) Friday, up at 8:12, in office by 9:30. Straight to Pinki's house after work.
-
 (7/26/18) (S) Thursday, up at 7:40, in office by 9:00. Hunter & Lex Club after work. Got to bed too late.
-
 (7/25/18) (S) Wednesday, up at 7:20, in office by 9:40. Team drinks after work. Floor is still tacky. Need bed frame.
-
-(7/24/18) (S) Tuesday, up at 5:30, in office by 7:40. Left from Pinki's house. I want to get work done. I want to earn a PhD.
-I want discipline. Finally, finished painting my room in Brooklyn.
-
-(7/23/18) (S) Monday, up at 6:00, no work today because of Aarav's visit to the OR. Bought some clothes, had lunch with Pinki
-after her interview, enjoyed spending time with my boys.
-
-(7/22/18) (S) Sunday, just stayed at Pinki's place. At 6:00PM we had to go to intensive care for Aarav, because he choked on 
-a piece of apple.
-
+(7/24/18) (S) Tuesday, up at 5:30, in office by 7:40. Left from Pinki's house. I want to get work done. I want to 
+earn a PhD. I want discipline. Finally, finished painting my room in Brooklyn.
+(7/23/18) (S) Monday, up at 6:00, no work today because of Aarav's visit to the OR. Bought some clothes, had lunch 
+with Pinki after her interview, enjoyed spending time with my boys.
+-------------------------------------------------------------------------------------------------------------------------
+(7/22/18) (S) Sunday, just stayed at Pinki's place. At 6:00PM we had to go to intensive care for Aarav, because he 
+choked on a piece of apple.
 (7/21/18) (S) Saturday, just stayed at Pinki's place.
-
-(7/20/18) (S) Friday, up at 8:00, in office by 9:27. Thorny morning, snapped at the people at the health food market. Argued 
-with Pinki at night, but I tried to make her realize that I care about her.
-
-(7/19/18) (S) Thursday, up at 7:45, in office by 8:59. I need to get better at getting out of bed sooner after having woke up.
-Tense conversation with Padmini, then long and difficult conversation with mom. Very little work done on lcss_instance_generator.
-
-(7/18/18) (S) Wednesday, up at 6:52, in office by 9:10. Major milestone at work with the risk bot. I feel like my momentum 
-is back, but just not yet much with the PhD. I worked a little further on lcss_instance_generator but didn't get much progress.
-
-(7/17/18) (S) Tuesday, up at 5:20, laundry, then in office by 8:55. Made some new LCS instances over laundry, plus a little 
-coding at work about automating the creation of LCS instances. Evening met Sukanya and Nina. Got to bed later than expected.
-I need to work on getting to bed on time: 9:30!
-
-(7/16/18) (S) Monday, up at 7:30 (woke up at 6:00 but fell back to sleep), in office by 8:55. Feeling more motivated, but this 
-morning it was just a bit difficult to get out of bed. I can't wait to finish my floors. 
-
-(7/15/18) (S) Sunday, up at roughly 6:30. Lesson with Alwyn then long conversations with Chayse (GROM, Sammy, Washington Sq.,
-Union Sq., Coffee Shop)
-
+(7/20/18) (S) Friday, up at 8:00, in office by 9:27. Thorny morning, snapped at the people at the health food market. 
+Argued with Pinki at night, but I tried to make her realize that I care about her.
+(7/19/18) (S) Thursday, up at 7:45, in office by 8:59. I need to get better at getting out of bed sooner after 
+having woke up. Tense conversation with Padmini, then long and difficult conversation with mom. Very little work done 
+on lcss_instance_generator.
+(7/18/18) (S) Wednesday, up at 6:52, in office by 9:10. Major milestone at work with the risk bot. I feel like my 
+momentum is back, but just not yet much with the PhD. I worked a little further on lcss_instance_generator but didn't 
+get much progress.
+(7/17/18) (S) Tuesday, up at 5:20, laundry, then in office by 8:55. Made some new LCS instances over laundry, plus a 
+little coding at work about automating the creation of LCS instances. Evening met Sukanya and Nina. Got to bed later 
+than expected. I need to work on getting to bed on time: 9:30!
+(7/16/18) (S) Monday, up at 7:30 (woke up at 6:00 but fell back to sleep), in office by 8:55. Feeling more motivated, 
+but this morning it was just a bit difficult to get out of bed. I can't wait to finish my floors. 
+-------------------------------------------------------------------------------------------------------------------------
+(7/15/18) (S) Sunday, up at roughly 6:30. Lesson with Alwyn then long conversations with Chayse (GROM, Sammy, Washington 
+Sq., Union Sq., Coffee Shop)
 (7/14/18) (S) Saturday, up at roughly 6:30. Play with the boys, several long walks, arugula salad. Need to lose weight.
-
-(7/13/18) (S) Friday, up at , in office at 8:25. Went straight to Pinki's place because she was bugging out.
-
-(7/12/18) (S) Thursday, up at 7:30, in office at 9:08. Desire to work on PhD still low. I need to shift my thoughts away 
-from Dr. Beigel's comments. Met with Sukanya and discussed Rocky films and motivation, and fighting spirit. 
-
-(7/11/18) (S) Wednesday, up at 7:40, in office at 9:01. Ready to get back to PhD work. After work I finished painting the 
-walls. Now only the floor is left. I received a call from Dr. Shi at around 4:00PM. He wanted to hear my side of everything.
-Beigel had reached out to him. He offered to intermediate a phone call with Dr. Beigel the next time I send him results.
-
-(7/10/18) (S) Tuesday, up at 7:10, in office by 8:30, sore from painting last (finished accent wall). France beat Belgium 
-in the semifinal of the World Cup today. My team and I went across the street to Rosie's to watch together. 
+(7/13/18) (S) Friday, up at 7:00, in office at 8:25. Went straight to Pinki's place because she was bugging out.
+(7/12/18) (S) Thursday, up at 7:30, in office at 9:08. Desire to work on PhD still low. I need to shift my thoughts 
+away from Dr. Beigel's comments. Met with Sukanya and discussed Rocky films and motivation, and fighting spirit. 
+(7/11/18) (S) Wednesday, up at 7:40, in office at 9:01. Ready to get back to PhD work. After work I finished painting 
+the walls. Now only the floor is left. I received a call from Dr. Shi at around 4:00PM. He wanted to hear my side of 
+everything. Beigel had reached out to him. He offered to intermediate a phone call with Dr. Beigel the next time I 
+send him results.
+(7/10/18) (S) Tuesday, up at 7:10, in office by 8:30, sore from painting last (finished accent wall). France beat 
+Belgium in the semifinal of the World Cup today. My team and I went across the street to Rosie's to watch together. 
 No work done on PhD. In bed at approx. 8:30PM.
-
-(7/9/18) (S) Monday, up at 6:45, in office by 8:00, dragging. I need to get better at getting up in the morning at the time
-that I decide to get up when I lay down to sleep. It occurs to me now that the explanation Dr. Beigel was looking for from 
-me to the question of why I "got the same numbers as before", is because I was testing OLCS1/LRU using the same input sizes 
-as before! No work done on PhD, painted accent wall from 9pm to 12am.
+(7/9/18) (S) Monday, up at 6:47, in office by 8:00, dragging. I need to get better at getting up in the morning at the 
+time that I decide to get up when I lay down to sleep. It occurs to me now that the explanation Dr. Beigel was looking 
+for from me to the question of why I "got the same numbers as before", is because I was testing OLCS1/LRU using the 
+same input sizes as before! No work done on PhD, painted accent wall from 9pm to 12am.
 Wrote this email to Beigel, but did not send it. I felt a little better a couple of hours after having written it:
 Dr. Beigel,
 My motivation for doctoral studies following Friday's conversation and recent emails is at an all time low right now.
@@ -1354,138 +1738,120 @@ but who finished about a decade ago -- to provide me with advice about how to fi
 I guarantee that my collaboration with you is effectively over.
 Firmly,
 Benjamin Garrett
-
-(7/8/18) (S) Sunday, I left Pinki's place at 8:00 and got lucky with the trains. I laid down for 30 minutes at my place, then
-went to start my squash training with Alwyn. Rolled my ankle when playing with Chayse. Chayse, Alwyn, and I went to have a 
-bite to eat, then Chayse and I walked around, got one beer, then a slice at Farinella. I was talking to him about being a 
-personal trainer. In bed by 10:15PM. No work done on PhD.
-
-(7/7/18) Saturday, no work done on the PhD, just stayed with Pinki and the boys. In the evening I went over several options
-about asking Dr. Shi to work with me or simply telling Dr. Beigel I'm not working on the project anymore.
-
-(7/6/18) (S) Friday, up at 6:20 (stop laying around in the morning), in office by 7:30. Beigel asked me this morning whether my 
-new data makes me more confident in my conjecture than I was before, to which I replied not really. At the office I sent him two 
-more data sets: olcs_0101_1010 and olcs_111_111. 
+-------------------------------------------------------------------------------------------------------------------------
+(7/8/18) (S) Sunday, I left Pinki's place at 8:00 and got lucky with the trains. I laid down for 30 minutes at my 
+place, then went to start my squash training with Alwyn. Rolled my ankle when playing with Chayse. Chayse, Alwyn, 
+and I went to have a bite to eat, then Chayse and I walked around, got one beer, then a slice at Farinella. I was 
+talking to him about being a personal trainer. In bed by 10:15PM. No work done on PhD.
+(7/7/18) Saturday, no work done on the PhD, just stayed with Pinki and the boys. In the evening I went over several 
+options about asking Dr. Shi to work with me or simply telling Dr. Beigel I'm not working on the project anymore.
+(7/6/18) (S) Friday, up at 6:20 (stop laying around in the morning), in office by 7:30. Beigel asked me this morning 
+whether my new data makes me more confident in my conjecture than I was before, to which I replied not really. At the 
+office I sent him two more data sets: olcs_0101_1010 and olcs_111_111. 
 OLCS1 == OLCS3
 OLCS2 == OLCS4
 OLCS5 == OLCS6
-1hr 10min phone conversation with Beigel: I told him I'm having serious doubts about working with him, that I'm not enjoying
-this process anymore, that I'm considering working with Dr. Shi, that I have to take some time to think about whether or not 
-I want to continue working on this project at all. I counted all lines of code in *.c, *.h, *.java, *.cpp, and *.h files 
-and the total number of lines is now 67,811 lines of code written. Dr. Beigel explained that he wanted me to figure out what 
-he wants from me, and that the recent data sent to him was not what he was looking for, because he wanted more different 
-sizes tested. I told him I think both of us are wasting our time. He told me to contact my friends, my wife, Nagesh Adluru of 
-all people!, and even complete strangers in order to ask them to interpret his emails. He ended up convincing me to continue 
-working on this stuff, and even wants empirical data about the fibonacci function too. I seriously must now struggle to find 
-the desire to continue working on this project.
-
+1hr 10min phone conversation with Beigel: I told him I'm having serious doubts about working with him, that I'm not 
+enjoying this process anymore, that I'm considering working with Dr. Shi, that I have to take some time to think about 
+whether or not I want to continue working on this project at all. I counted all lines of code in *.c, *.h, *.java, 
+*.cpp, and *.h files and the total number of lines is now 67,811 lines of code written. Dr. Beigel explained that he 
+wanted me to figure out what he wants from me, and that the recent data sent to him was not what he was looking for, 
+because he wanted more different sizes tested. I told him I think both of us are wasting our time. He told me to 
+contact my friends, my wife, Nagesh Adluru of all people!, and even complete strangers in order to ask them to 
+interpret his emails. He ended up convincing me to continue working on this stuff, and even wants empirical data 
+about the fibonacci function too. I seriously must now struggle to find the desire to continue working on this project.
 (7/5/18) (S) Thursday, up at 8:30, in office by 9:17. Met with Sukanya. So far I've sent
 olcs_rand_0_1, olcs_rand_0_9, olcs_rand_0_19, test_000_111, and tonight sent olcs_012_210.
-
 (7/4/18) (S) Wednesday, up at 6:36, sanded and painted all day, then to FoHi to sleep. 
-
-(7/3/18) (S) Tuesday, up at 4:50, in office at 6:10. I changed the way keys are generated by reducing the size of the indices.
-The change in the way keys are generated seems to have no effect over the results.
+(7/3/18) (S) Tuesday, up at 4:50, in office at 6:10. I changed the way keys are generated by reducing the size of the 
+indices. The change in the way keys are generated seems to have no effect over the results.
 Are the problem keys correctly generated? yes
 Do functions olcs and memo_olcs do what they're expected to do? yes
 Does OLCS get the length of the longest common subsequence? yes
 Are the results of solving a given problem the same regardless of the caching strategy used? yes
-Several emails exchanged with Beigel to the effect that he was talking about the recent spreadsheet that all have the critical 
-LRU queue size being the same
-
-(7/2/18) (S) Monday, up at 6:15, did laundry, at office at 9:00. Looking at why the critical cache size doesn't depend on 
-the problem instance. I listed several tests to verify what's happening
+Several emails exchanged with Beigel to the effect that he was talking about the recent spreadsheet that all have the 
+critical LRU queue size being the same
+(7/2/18) (S) Monday, up at 6:15, did laundry, at office at 9:00. Looking at why the characteristic cache size doesn't 
+depend on the problem instance. I listed several tests to verify what's happening
 Is the input instance being loaded correctly? yes
 Are the proper functions being called? yes
-Made more instances to test. Logged which subproblems are cache misses and hits, and thus far I've seen that when the cache 
-is plenty big enough the memoization is working correctly.
-
-(7/1/18) (S) Sunday, up decently early but stayed at Padmini's house until 11:00. Went to Equinox, played well. 
+Made more instances to test. Logged which subproblems are cache misses and hits, and thus far I've seen that when 
+the cache is plenty big enough the memoization is working correctly.
+-------------------------------------------------------------------------------------------------------------------------
+(7/1/18) (S) Sunday, up at 6:00, stayed at Padmini's house until 11:00. Went to Equinox, played well. 
 Sent olcs_rand_0_19.csv and olcs_test_000_111.csv, formula c = n + 2. Alwyn agreed to coach me. 
 Got on court at Equinox after sending Beigel some results. Beigel replied:
-The formula looks good. But without looking at your spreadsheet I can tell that you got exactly the same numbers as before.
+The formula looks good. But without looking at your spreadsheet I can tell that you got exactly the same numbers as 
+before.
 So the data isn't new. You can do 1-3 in any order or even in parallel.
 1. Explain why you got exactly the same numbers.
 2. Get some new data to confirm your conjecture for OLCS1.
 3. Formulate conjectures for the other versions of OLCS.
 4. Get new data to confirm your conjectures for the other versions of OLCS.
-
-(6/30/18) (S) Saturday, up at 5:30, went to David's party at 10:30, slept after getting back, then mostly just helped with the boys
-
-(6/29/18) (S,F) Friday, up at 5:05, in office by 6:40. Focused on delivering a demo of the NLP project at BNP, then went to 
-the gym: pull-downs, vert presses, hozontal rows, dumbell press, squash with Nina, then out to FoHi
-
-(6/28/18) (S) Thursday, up at 5:10, in office by 6:30. Send olcs_rand_0_1.csv and reformulated conjecture. I realized that my 
-definition of problem size was wrong. My progress on the bot at work is more stable now. Need to get to bed as early as possible.
-Made instances of rand_0_1 for lcs for sizes 10, 20, 160, 320, 640, 1280.
-
-(6/27/18) (S) Wednesday, got up at 5:20, in office by 6:30. Sent olcs_rand_0_9.csv Beigel said to reformulate my conjecture and 
-send more experimental data, but I told him I need to work on BNP stuff for the next couple of days. I also moved results that are 
-sent into the phd/docs/thesis folders, because they're backed up in github
-
-(6/26/18) (S) Tuesday, got up at 6:30, in office by 7:45. Moving forward, I need to be in bed by 10:00PM in order to wake up by 4:50AM
-I sent Beigel lcs_rand_0_9.csv sizes 10, 20, 40, 80, find lowest LRU queue size that doesn't affect cache misses, then send ten rows
-
-(6/25/18) (S,F) Monday, got up at 5:00. Now have random {0,9} LCS instances for sizes: 10, 20, 40, 80, 160, 320, 640, 1280, 2560, 5120
+(6/30/18) (S) Saturday, up at 5:30, went to David's party at 10:30, slept after getting back, then mostly just helped 
+with the boys
+(6/29/18) (S,F) Friday, up at 5:05, in office by 6:40. Focused on delivering a demo of the NLP project at BNP, then 
+went to the gym: pull-downs, vert presses, hozontal rows, dumbell press, squash with Nina, then out to FoHi
+(6/28/18) (S) Thursday, up at 5:10, in office by 6:30. Send olcs_rand_0_1.csv and reformulated conjecture. I realized 
+that my definition of problem size was wrong. My progress on the bot at work is more stable now. Need to get to bed 
+as early as possible. Made instances of rand_0_1 for lcs for sizes 10, 20, 160, 320, 640, 1280.
+(6/27/18) (S) Wednesday, up at 5:20, in office by 6:30. Sent olcs_rand_0_9.csv Beigel said to reformulate my 
+conjecture and send more experimental data, but I told him I need to work on BNP stuff for the next couple of days. 
+I also moved results that are sent into the phd/docs/thesis folders, because they're backed up in github
+(6/26/18) (S) Tuesday, up at 6:30, in office by 7:45. Moving forward, I need to be in bed by 10:00PM in order 
+to wake up by 4:50AM. I sent Beigel lcs_rand_0_9.csv sizes 10, 20, 40, 80, find lowest LRU queue size that doesn't 
+affect cache misses, then send ten rows
+(6/25/18) (S,F) Monday, up at 5:00. Now have random {0,9} LCS instances for sizes: 
+10, 20, 40, 80, 160, 320, 640, 1280, 2560, 5120
 I asked Beigel how cache performance should be measured, and he replied that he has no idea. Equinox: squash & weights
-
-(6/24/18) (S) Sunday, started to tweak lcss_instance_generator, but once I got home I sanded the floors and walls of my apartment. Onyx helped so I got him lunch afterward.
-
+-------------------------------------------------------------------------------------------------------------------------
+----------------start logging wake up times------------------
+(6/24/18) (S) Sunday, started to tweak lcss_instance_generator, but once I got home I sanded the floors and walls of 
+my apartment. Onyx helped so I got him lunch afterward.
 (6/23/18) (S) Saturday, helped with the boys
-
-(6/22/18) (S) Friday, text conversation with Beigel that resulted in deciding that 2hrs to be spent on research and 2hrs spent on my lit survey. Went straight to see my family right after meeting with Sukanya.
-
+(6/22/18) (S) Friday, text conversation with Beigel that resulted in deciding that 2hrs to be spent on research and 
+2hrs spent on my lit survey. Went straight to see my family right after meeting with Sukanya.
 (6/21/18) (S) Thursday, downloaded some articles
-
 (6/20/18) (S) Wednesday, went to see my boys.
-
-(6/19/18) (S,M) I asked Beigel what needs to be done now because I've finished verifying LCS and OLCS. He said, "right". I don't know what he means by that, and I asked him to clarify.
-
-(6/18/18) (S,M) Sent Beigel results of experimental trials for all ten instance types, n=40, LRU, decreasing LRU queue size by one and reporting number of calls to compute LCS and OLCS and the number of calls to the memoization function
-
-(6/17/18) (S,F) Fixed script see_if_order_matters.sh and ran more trials. Went to Benjamin's and Equinox. Went to bed early.
-
+(6/19/18) (S,M) I asked Beigel what needs to be done now because I've finished verifying LCS and OLCS. He said, 
+"right". I don't know what he means by that, and I asked him to clarify.
+(6/18/18) (S,M) Sent Beigel results of experimental trials for all ten instance types, n=40, LRU, decreasing LRU 
+queue size by one and reporting number of calls to compute LCS and OLCS and the number of calls to the memoization 
+function
+(6/17/18) (S,F) Fixed script see_if_order_matters.sh and ran more trials. Went to Benjamin's and Equinox. Went to 
+bed early.
 (6/16/18) (S) Moved resetting results file into see_if_order_matters.sh. 
----->>>>The policy of table creation in memo.c: it takes the requested table size and calculates the lowest power of two that is greater than or equal to the requested table size.
+---->>>>The policy of table creation in memo.c: it takes the requested table size and calculates the lowest power 
+of two that is greater than or equal to the requested table size.
 Obtained results about lcs both versions, first two instance types
-
-(6/15/18) (S) I've decided not to turn generating keys into a module. Also delete extra print out of useless data in lcss.c. I've merged both scripts into see_if_order_mattes.sh, plus I simplified the loop. see_if_order_matters.sh now works
-
-(6/14/18) (S) Met Sukanya, then left campus, came home and basically feel asleep quickly. On the train I looked at lcss, and added the ability to decide whether or not to append results without recompiling. Plus I added original_lcs_parameter and made the parameters behave differently.
-
-(6/13/18) (S) Wednesday. Went to see my boys and brought my laptop thinking I would get work done, but that's a total fallacy now I realize
-
-(6/12/18) (S) Sukanya cancelled. Resolve Temple email and send HW1 to Sukanya. parameterize the output file name in lcss.c so that it's always clear where the results go. Located results files in .../phd/docs/thesis/lcs_results and olcs_results, namely both_lcs_versions_all_input_types and different_olcs_versions_all_input_types
-
+(6/15/18) (S) I've decided not to turn generating keys into a module. Also delete extra print out of useless data 
+in lcss.c. I've merged both scripts into see_if_order_mattes.sh, plus I simplified the loop. 
+see_if_order_matters.sh now works
+(6/14/18) (S) Met Sukanya, then left campus, came home and basically feel asleep quickly. On the train I looked 
+at lcss, and added the ability to decide whether or not to append results without recompiling. Plus I added 
+original_lcs_parameter and made the parameters behave differently.
+(6/13/18) (S) Wednesday. Went to see my boys and brought my laptop thinking I would get work done, but that's a 
+total fallacy now I realize
+(6/12/18) (S) Sukanya cancelled. Resolve Temple email and send HW1 to Sukanya. parameterize the output file name 
+in lcss.c so that it's always clear where the results go. Located results files in .../phd/docs/thesis/lcs_results 
+and olcs_results, namely both_lcs_versions_all_input_types and different_olcs_versions_all_input_types
 (6/11/18) (S) Met Jerri at Haven (0 mins)
-
 (6/10/18) (S)(M) Got home at 3:00PM, did laundry and cleaned my room
-
 (6/9/18) (S) Went to see my boys. First day taking cold showers. (0 mins)
-
 (6/8/18) This was my mom's birthday. Met Chayse at Haven. Maybe got a little better understanding at work. (15 mins)
 Sanded floor and cleaned my place later that night.
-
 (6/7/18) Explained in broad terms how see_if_order_matters.sh works to Sukanya (15 mins). Goal was 3 hrs! :-/
-
 (6/6/18) Found the O(1) approximation of LFU that Beigel asked me for (45 mins)
-
 (6/5/18) Found see if order matters script in lcss100/scripts (30 mins)
-
 (6/4/18) Installed all code, found which scripts need to be run (see if order matters scripts). (2hrs)
-
 (5/27/18) In person conversation, agreed to attempt patent of NRU and release Arora to open source community
-
 (3/12/18) I found the bugs with OLCS. The main problem seems to be the way I generate keys.
-
 (2/11/18) Beigel wrote:
 Previously you said "Only two files are attached for OLCS, because for a given input size all types of input exhibit
 identical cache behavior."  The latest data seems to contradict that.
 This was about file: different_olcs_versions_summary_all_input_types.xlsx
-
 (2/9/18) It turns out that of the ten types of input that I tested using six versions of OLCS, only input pair 000 & 111
 exhibits cache behavior that depends on the version
-
 (2/8/18)
 Created new versions of OLCS
 There could be 6 versions of OLCS depending on which order you make the 3 recursive calls in.  See if order matters.
@@ -1495,48 +1861,35 @@ v3: c2, c1, c3
 v4: c2, c3, c1
 v5: c3, c1, c2
 v6: c3, c2, c1
-
 Created some new instances for LCS following Beigel's feedback:
 It seems that 0^k 1^k and 1^k 0^k would be interesting inputs for longest common subsequence.
 40-000111-111000
 80-000111-111000
-
 So would 0^k 1^k ... 9^k and 9^k 8^k ... 0^k
 40-001122-221100
 80-001122-221100
-
 So would 0^k 1^k ... 9^k and 1^k 2^k ... 9^k 0^k
 40-001122-112200
 80-001122-112200
-
 Script see_if_order_matters.sh
 Inputs used:
   sizes in {40, 80}
   types in { 000-111, 012-210, 0101-1010, 111-111, rand {0,1}, rand {0,...,9}, rand {0,...,19}, 000111-111000, 001122-221100, 001122-112200 }
-
-
-
 (2/3/18) I just sent Beigel 16 files which give results for LCS and OLCS tested using LRU and decreasing the cache size
 by one until trials take too long. LCS exhibits different behavior depending on what type of input is used, but OLCS
 exhibits the same behavior regardless of input type.
 Inputs used: sizes in {40, 80} types in { 000-111, 012-210, 0101-1010, 111-111, rand {0,1}, rand {0,...,9}, rand {0,...,19} }
-
 (2/2/18) I fixed OLCS. It must make three recursive calls or zero, while LCS makes zero, one, or two recursive calls.
-
 (2/1/18) I sent him last night evidence that 0,1,2 to 2,1,0 comparisons, and 0,1,0,1 to 1,0,1,0 comparisons behave like
 the other instances I've tried so far. This evening he said he is satisfied with my progress and wants me to move on to
 other problems. Now I'm going to do experiments on LCSS and the oblivious version. Today I corrected my implementation
 of oblivious LCS and cleaned up my implementation of LCS to make sure it behaves like edit distance.
-
 (1/29/18) I sent him recursive function call counts for 40x40, 80x80, 160x160, 320x320, for alphabets {0,1}, {0,...,9},
 and {0,...,19}. Alphabet size has no effect on the counts. As string lengths are doubled the cache threshold appears to
 double.
-
 (1/26/18) I sent the same results as last time except for this time I use LRU. The cache size was able to get smaller.
-
 (1/25/18) I sent Beigel number of pattern references, cache reads and writes for one 80x80 random edit distance problem,
 where I halve the cache size using NRI_CLOCK. He asked for results about LRU.
-
 (1/8/18) In a100 results_directory needed adjusting, but after that the graphing ability works and the path viewer
 works too. I added the ability to search for an optimal tour having the same name as the instance filename. I modified
 a couple of the bash scripts to use the cache parameters. I added code to log the keys that are written and read.
@@ -1544,31 +1897,24 @@ A bug in a100 that I found today after much investigation was that indexes weren
 millions of cache misses, many of which came after a100 had found the best distance. After I zero out the unused index
 values, I don't get any cache misses during get_path. As of now a100 is stable and finds solutions that are within
 5% of optimal for n=100 in 5-10 seconds.
-
 (1/6/18) Committed all code after I broke my screen in anger following a conversation with Beigel.
 Beigel does not want to make the cache encapsulated in order to be able to be instantiated multiple times.
 I added the ability to calculate next iteratively using the precomputed f table.
 I've been sending Beigel spreadsheets containing the number of references to the pattern, as well as the number of
 references to the tables being built.
 I've gotten kmp100 to work correctly, although Beigel says the table is the only thing that matters.
-
 (12/31/17) The other day I finally wrote a recursive version of the Knuth-Morris-Pratt algorithm. Beigel wanted me to
 count the number of times the pattern was referenced, and he was surprised and impressed by the efficiency of the Knuth
 recursive algorithm I wrote
-
 (11/25/17) Reformatted all source and committed.
-
 (11/2/17) All scripts in a100/scripts point to input and output in the correct pathnames. In memo it is now possible to
 turn off eviction logging using a preprocessor directive. When doing a read in nru, we need to check how many non-recent
 items there are before looking through the whole table. Scripts interleave running memo_batch_tester &
 cache_eviction_analyzer
-
 (10/17/17) nru appears to be tested in all of its flavors
-
 (10/14/17) a100 now works with the new caching interface, plus I cleaned up the way builds are done and put scripts where
 they should be. Now edit_distance100 now is updated to initialize the cache the new way and works. Same for lcss100.
 Added oblivious option to lcss --oblivious_lcss 1
-
 (10/10/17) In memo added function pointers for most_recently_accessed_ because nru didn't seem to be running properly.
 Made four input operation sequences.
 First two sequences:
@@ -1583,35 +1929,24 @@ write n sequential items
 ----
 I made the sequence writer module create longer streaks of reads, plus more writes until it
 gave enough evictions.
-
 (10/4/17) Added the ability to operation_sequence_writer to perform repeat reads with a given percentage probability and
 having length falling between a given min and max.
-
 (9/29/17) Seems like timestamp_update_on_read_nru works now. I rewrote it with new variables, and I changed the way
 timestamp updates are logged. The cache_eviction_analyzer didn't need to be changed. I also added the ability to control
 the percentage of reads in an operation sequence (operation_sequence_writer). Now the event_log files that the
 memo_batch_test module makes can be read directly by the cache_eviction_analyzer without that slow preprocessing I
 needed to do before.
-
 (9/24/17) Just fixed a very hard to find bug: timestamp_update_on_read_nru was not incrementing correctly after a change
 in timestamps
-
 (9/22/17) NRI is fully tested and meets performance expectations
-
 (9/20/17) Tested alpha and phi guarantees for n={16, 32, 64}, k={3,...,9}, for all valid values of aN for nri_clock
-
 (9/19/17) Add the ability to check that MAX_ITEMS_PER_TIMESTAMP is within bounds
-
 (9/16/17) Maintain max_alpha
-
 (9/15/17) Tested cuckoo hashing by adding auxiliary table and if a rebuild happened double check before and after.
 If any item that was in the cache prior to a rebuild is in the cache a number of times not equal to one, then it is
 checked among a list of evicted items
-
 test_temp_cache_copy, test_temp_evicted_list, test_temp_cache_copy_count
-
 (9/14/17) nri_clock seems to meet performance expectations for alpha and phi
-
 (9/13/17) I fixed cuckoo hashing and ran nri_clock and nri_d_drunken, both of which seem to work.
 Added code which can be activated or deactivated to perform correctness checks using macro CAREFUL.
 Question for Beigel: what should happen if the table is not full and every timestamp has reached
@@ -1623,23 +1958,16 @@ Three cases to account for and describe what happens
 Added parameter --max_items_per_timestamp
 Beigel agrees that part A versions 2 & 3 are not different enough to implement them separately.
 Removed get_current_time() and just use nru_time, plus the timestamp queue is implemented in the proper way
-
 (9/10/17) I finally realized that eviction of a random item must be done in both part A and B. This is the ONLY way in
 which the parameters can work out.
-
 (8/24/17) cache_eviction_analyzer now read handle evictions arising from reads and writes. It is refined and simplified.
 Plus, now memo logs events arising from reads and writes. Beigel agrees that there is likely little to be saved from a
 separate implementation of drunken versus d_drunken
-
 (8/23/17) calculate_table_size now is based off of caching_strategy_type and correctly ensures that cuckoo tables have
 size that is evenly divisible by cuckoo_k
-
 (8/22/17) cuckoo runs faster now because I calculate pointers to the k tables one time, plus calculate one time the mask
-
 (8/19/17) memo is now initialized the right way, namely using (argc,argv)
-
 (8/9/17) nri_clock has been thoroughly tested and seems to work
-
 (8/7/17) When I log the percentage of table entries that are available the number seem to be right. All six versions of
 non-recent caching seem to be implemented. The following are all of the pointers to function in use:
 uint64_t (*MurmurHash)( const void * key, int len, uint64_t seed );
@@ -1657,23 +1985,17 @@ void (*timestamp_update_on_write_)();
 void (*timestamp_update_on_read_)(uint8_t current, uint64_t position);
 char (*recently_accessed_)(uint8_t current, uint64_t position);
 void (*evict_)(uint8_t current, uint64_t position);
-
 (8/2/17) cache_eviction_analyzer now has a function analyze_sequence_nri_clock() which analyzes result_sequences
 (event_log). It uses two arrays, timestamp[k] and key[t] which tell the timestamp of key k and the key having
 timestamp t respectively. The result sequence event_log is produced by memo_batch_tester. To the top of this file I
 manually add a line containing the tag NUM_OPERATIONS. This allows me to place an arbitrary number of comment lines
 above that tag. The cache_eviction_analyzer outputs the minimum and maximum absolute and relative ages of all evicted
 items.
-
 (7/2/17) Ensured timestamps are being set properly. I think nri_clock works now!
-
 (7/1/17) Added manual retally of timestamp counts in write_nru if a rebuild happened.
-
 (6/30/17) Created operation sequences, which means deciding which ones to create for now: 100, 1000, 10000, 100000,
 1000000 with feedback without deletions.
-
 (6/30/17) nri_clock decrements timestamp_count on insertion to a slot where an expired item resides.
-
 (6/30/17) Cleaned up the cuckoo hashing stuff.
 my original version(Beigel took issue with its design)
 put_cuckoo calls rebuild_cuckoo which calls itself
@@ -1681,37 +2003,28 @@ Beigel's first version(currently in use)
 put_cuckoo_BEIGEL calls insert_cuckoo_BEIGEL which calls rebuild_cuckoo_BEIGEL which calls insert_cuckoo_BEIGEL
 Beigel's second version(seems not to work)
 put_cuckoo_BEIGEL_2 calls rebuild_cuckoo_BEIGEL_2 which calls put_cuckoo_BEIGEL_2
-
 (6/30/17) Finished operation_sequence_reader and integrate this into memo_batch_tester
-
 Sunday, June 16, 2017
 **Operation sequence writer
 parse parameters
 resolve directory name for operation sequences
-
 Make sure memo works with more timestamps, only need two sentinel values
-
 Cache Eviction Analyzer
 The cache eviction analyzer is supposed to:
 generate an eviction sequence: perform reads and writes and record what was evicted
 INPUT: sequence of (op, key)
 OUTPUT: sequence of (op, key, res, evicted)
-
 analyze an eviction sequence: simulate the cache, read eviction sequence, determine youngest item evicted
 INPUT: sequence of (op, key, res, evicted)
 OUTPUT: (youngest_1, youngest_2, youngest_3, youngest_4)
-
 first skiplist keeps track of insertion time
 age_1 = current_time - insertion_time     <-- absolute age
 age_2 = position in first skiplist        <-- relative age
-
 second skiplist keeps track of last access time
 age_3 = current_time - last access time   <-- absolute age
 age_4 = position in second skiplist       <-- relative age
-
 analyze_evictions: simulates the cache by performing operations on an ordered list and manually evicting items when the
 caching mechanism would've evicted them and keeps an updated record of the youngest item evicted so far
-
 for g=1 to N
   switch(op){
     case read:
@@ -1726,34 +2039,25 @@ for g=1 to N
       delete the evicted key from both skiplist and hashtable
       update the youngest key
       insert new eviction into both skiplist and hashtable
-
-
 Took event_logging out of memo_batch_test
-
 Beigel was saying to allocate only certain number of bits to the timestamp. Right now there are two bits allocated to
 DELETED & EMPTY flags.
 Two bits for vacancy, six bits for timestamp
-
 Macros all changed in order to handle vacancy properly
-
+=========================================================================================================================
 mar 9, 2017 cache eviction analyzer works!!
-
 cache analyzer integrates skiplists with hashtables, so make sure they both work together
 hashtable: (key, time)
 skiplist: (time, key)
-
 LRU has delete_enabled permanently set so that internal deletions always work, but external deletions are disabled
-
 Logging evictions was challenging because the result is determined in a different module than where the eviction is
 determined. So just log (op<-{EVICTION,NO-EVICTION},key, evicted_key) on one line, then (op <-{READ,WRITE}, key, result)
 on second line. This is just for LRU and NRU because no other caching strategy does evictions
-
 Have eviction sequence that logs each operation on two lines
 event_log
 num_lines
 {EVICTION/NON-EVICTION},new_key,old_key
 {READ/WRITE/DELETE},key,result
-
 This was my original plan
 generate_eviction_analyzer: does reads and writes using a given caching mechanism and logs evictions
 for g=1 to N
@@ -1766,28 +2070,19 @@ for g=1 to N
       evicted = get_last_eviction()
       write_line(op,key[g],result,evicted)
   }
-
 NRU cuckoo hashing shouldn't automatically fail when the table is full
-
 skiplist_long_int wrapper is done
-
 skiplist_batch_tester now tests the skiplist the same way the memo_batch_tester tests the cache
-
 ---New wrapper for cache---
 void initialize_long_int_cache(uint64_t table_size, uint64_t queue_size, const char * caching_strategy);
 int64_t * cache_read_long_int(int64_t * key);
 int64_t * cache_write_long_int(int64_t * key, int64_t * value);
 int64_t * cache_delete_long_int(int64_t * key);
-
 rerun and double check lru
-
 lru_access_generator simply performs operations with the cache initialized to use LRU & memo must have WRITE_LRU_ACCESSES turned on
 lru_test_evicts_least_recently_used reads lru_accesses
-
 fix broken file path for skiplist
-
 Currently need -s nru  AND  -c cuckoo in order to run NRU. Fix it so that -s nru forces cuckoo
-
 Resolve caching strategy & collision resolution mechanism restrictions
 caching strategy        collision resolution
 hashing                 linear probe
@@ -1795,27 +2090,21 @@ hashing                 linear probe with deletions
 hashing                 cuckoo
 lru                     linear probe with deletions
 nru                     cuckoo
-
 Would it ever happen, eg. during a rebuild, that more than one item is evicted? If so, find a scenario.
 If so, then it is unclear how to determine what was the evicted item.
 The answer to this is that I will log all evictions
-
 Beigel's desired changes to my cuckoo implementation
 1. rebuild calls put
 2. put calls rebuild when needed
 3. hanging item is inserted after rebuild
 4. nothing extra is done to insert the hanging item
-
 Beigel thinks I should rehash everything then insert the hanging item when I do a cuckoo rebuild
-
 Ensure cache doesn't allow inserting item already present <-- do this for all types of insertions
-
 What are all caching options?
 linear probe hash table with and without deletions
 cuckoo hashing with 2, 3, or 4 tables
 LRU using linear probe hashing with deletions (makes use of a priority queue to evict the least recently used item)
 NRU using cuckoo hashing with 2, 3, or 4 hash tables
-
 Efficiency and Productivity
 Willpower not enough
 Start the project
@@ -1830,76 +2119,58 @@ Time activities
 Keep to a regular schedule
 Commit to downtime
 Impatience is the enemy of efficiency
-
 Rework the way availability is implemented in cuckoo hashing, then retest
 Per conversation with Beigel, cuckoo and NRU/NRI are now understandably tied to one another
 Made sure cuckoo hashing all makes use of pointers to function available_
-
 the ratio of capacity to max_key determines how many repeat keys will be encountered. Try high, medium, and low ratios.
 keep max_key around 256 and vary capacity
 the size of max_key determines how many bytes will be allocated to the key --> not as important for now
 basically vary up capacity
-
 Which collision resolution policies must be tested? <-- linear_probe, linear_probe_with_deletions, cuckoo
-
 Make two categories of operation sequences with feedback: with deletions and without deletions
-
 memoization tests are in memo100
-
 ----------------------------
 How many tests use operation sequences with feedback? Because I want to add a parameter which says whether deletions are
 used.
-
 in project: lcss100
 input_sequence_generator (remove?) <-- update
 lru_access_generator (old operation sequences?) <-- update
-
 in project: memo100
 generate_artificial_operation_sequence_feedback <-- update
 generate_operation_sequence_without_feedback <-- update
 hashing_test_read_write_delete <-- update
-
 in project: memo_batch_tester
 memo_tests.sh
 test_calculate_table_size.sh
 ----------------------------
-
 Capacity must be even too
 Cache does not support sizes lower than 8 apparently. I need to add warning messages and change the tests.
-
 ---------------------
 Check calculate_table_size. These are the table sizes
-
 linear_probe
       table_size <= 8   --> 8
 9  <= table_size <= 16  --> 16
 17 <= table_size <= 32  --> 32
 33 <= table_size <= 64  --> 64
-
 cuckoo (k=2)
       table_size <= 8   --> 8
 9  <= table_size <= 16  --> 16
 17 <= table_size <= 32  --> 32
 33 <= table_size <= 64  --> 64
-
 cuckoo (k=3)
       table_size <= 12  --> 12
 13 <= table_size <= 24  --> 24
 25 <= table_size <= 48  --> 48
 49 <= table_size <= 96  --> 96
-
 cuckoo (k=4)
       table_size <= 16  --> 16
 17 <= table_size <= 32  --> 32
 33 <= table_size <= 64  --> 64
 65 <= table_size <= 128 --> 128
 ---------------------
-
 How is CUCKOO_LOAD_FACTOR supposed to be set? <-- right now this is table_size = cuckoo_k * 2^k and choose k such that
 table_size >= original_size
-
 Make one test that checks what the table size should be then make all tests correspond
-
 Resolutions and goals for 2017
 1. Improve time management
 2. Take my shots early (on the squash court and in life)
@@ -1913,28 +2184,21 @@ Resolutions and goals for 2017
 10. Be the change I wish to see in the world
 One major bottleneck that I've discovered is that my tests take too long to grade
 Make simpler tests!
-
 How to estimate run time?
 <-- Currently, the only indication I have is that the number of portals visited is the main parameter affecting runtime.
 <-- Now it also seems to directly correlate with the number of schemas that are in the table
-
 Resolve speed up techniques
 <-- skip portals as a function of either the level in the tree and/or how many portals there are
 <-- Save this for future items
-
 Now that the solver works with options.POINTS_PER_BORDER = 2; I should probably try setting it to 1, 3, or 4
 <-- Save this until the next time that the structure of the solver is revisited
-
 Also, need to add the four, six, and eight crossing option at the root
 <-- this has consequences for get path as well
-
 Plus, need to add root level search to include four and maybe even six and eight crossings
 <-- Maybe once I integrate five segments
-
 How much bigger would the table be if the number of crossings allowed were increased?
 Can the number of the crossings be decreased?
 How would this affect the code?
-
 Must work on generating all tables: TWO_SEGMENT, THREE_SEGMENT, and FIVE_SEGMENT
 <-- all schemas for FIVE_SEGMENT, 42 extra schemas
 <-- currently generate.c is broken and in the course of expanding to support four types of tables
@@ -1946,19 +2210,16 @@ Must work on generating all tables: TWO_SEGMENT, THREE_SEGMENT, and FIVE_SEGMENT
 <-- MAX_FIVE_SEGMENTS needs NUM_LEAF_PORTALS_MAX_THREE_CROSSINGS
 <--
 <-- Note that implicitly max crossings per side has been limited too, but that's ok.
-
 Plan for supporting TWO_SEGMENT_TABLE & THREE_SEGMENT_TABLE
 1) add modules in project arora_tsp_schema_table_generator to generate
 schema_table_landscape_TWO_SEGMENT_MAXIMUM.c
 schema_table_portrait_TWO_SEGMENT_MAXIMUM.c
 schema_table_landscape_THREE_SEGMENT_MAXIMUM.c
 schema_table_portrait_THREE_SEGMENT_MAXIMUM.c
-
 2) add modules to project a100
 initialize_schema_tables_TWO_SEGMENT_MAXIMUM.c
 initialize_schema_tables_THREE_SEGMENT_MAXIMUM.c
 initialize_schema_tables_FIVE_SEGMENT_MAXIMUM.c
-
 3) generalize modules in a100
 estimate.c: count_subproblems needs to check some option based on which tables are used
 initialize_options.c: add option variable that stores which table is in use
@@ -1968,12 +2229,9 @@ schema_table_portrait.c becomes schema_table_portrait_FOUR_SEGMENT_MAXIMUM.c
 initialize_schema_tables.c becomes initialize_schema_tables_FOUR_SEGMENT_MAXIMUM.c
 initialize.c: based on which table is chosen, the proper initialize_schema_tables method is called
 solve_arora.c: CAREFUL_SOLVE additions to check that no additional problems occur from using smaller schema tables
-
-
 Examine effect of different sized tables
 <-- To go bigger, i.e. up to five segments, would require adding more hard-coded canonical schemas
 <-- in generate.c: add_all_schemas is hard-coded for four segments
-
 What are the effects on the solver code of changing the size of the table used?
 Affected modules:
 estimate.c: small changes, just for larger tables
@@ -1984,76 +2242,53 @@ schema_table_landscape.c & schema_table_portrait.c: add other tables to allow sc
 solve_arora.c: leaf and best position would need to be expanded for larger tables, also path generation portions
 portalize.c: needs a minimum of 12 twelve portals per partition
 constants.h: MAX_INDICES is now 8 but this changes
-
-
-
 Also, next must draw diagram for MAX_THREE_CROSSINGS partition in order to resolve
 int64_t convert_index_MAX_THREE_CROSSINGS( int64_t index, int64_t orientation, int64_t side )
 AND
 int64_t are_compatible_MAX_THREE_CROSSINGS(int64_t ls[9], int64_t nl, int64_t rs[9], int64_t nr, int64_t orientation)
 AND
 int64_t isSibling_MAX_THREE_CROSSINGS( int64_t i )
-
 Then get_canonical_ordering can be simply extended
-
 Make sure all schema tables aren't needlessly sparse
-
 Maybe break out solve_arora into difference modules at this point!
 <-- Only once five segments is implemented.
 How much work is needed to integrate five segment tables into the solver?
 <-- for MAX_FIVE_SEGMENTS data point rescaling, portalization, and partitioning all have to be redone!!
-
 Unsure of whether these new tables make much of a difference. <-- seem to save time with negligible difference in quality
 Unsure of whether they are correct. <-- found a couple of errors which I fixed
-
 Seems to work with two, three, and four segments using the new tables.
 <-- Need some test scripts!
-
 add schema_sort for additional schemas
-
 int64_t get_schema_MAX_TWO_CROSSINGS( int64_t index[NUM_LEAF_PORTALS_MAX_TWO_CROSSINGS], int64_t n )
 <-- should this become generalized? Yes, using a function parameter!
 <-- No, it seems easier for the moment to just produce versions for each type of table, because the implementation
 <-- refers to the different specific types of schema_tables
-
 cst_landscape and cst_portrait need to be refactored into four tables each, ie 2, 3, 4, and 5 segments
-
 memo get best has to be updated to deal with new tables
-
 num_segments option
-
 schema_sort: DONE
-
 Email Eric Schweitzer about evaluation and syllabus
-
 Choose courses for Spring 2017: System Design, 127, Discrete, 335, Architecture
-
 Beigel's feedback about generating the large table
 <-- generate half of the combinations then use a nested loop
 <-- no more memory than the size of the table should be necessary to create the table
-
 Beigel's testing feedback
 <-- multiple curves, easier and clearer questions
 <-- homeworks about things students did badly in
-
 Allocation of schemas was fixed. The case for five segments wasn't too big after all, nor was it necessary to batch
 process choose(8,2) + 2 * choose(8,4) + 5 * choose(8,6) + 14 * choose(8,8)
-
 # of one segment sets for max two crossings = 28
 # of two segment sets for max two crossings = 140
 # of three segment sets for max two crossings = 140
 # of four segment sets for max two crossings = 14
 Total = 322
-
 choose(12,2) + 2 * choose(12,4) + 5 * choose(12,6) + 14 * choose(12,8) + 42 * choose(12,10)
-
 # of one segment sets for max three crossings = 66
 # of two segment sets for max three crossings = 990
 # of three segment sets for max three crossings = 4620
 # of four segment sets for max three crossings = 6930
 # of five segment sets for max three crossings = 2772
 Total = 15378
-
 Catalan numbers indicates number of schemas
 c[# of segments] = # of segments
 c[1] = 1    total: 1
@@ -2062,28 +2297,21 @@ c[3] = 5    total: 8
 c[4] = 14   total: 22
 c[5] = 42   total: 64
 c[6] = 132  total: 196
-
 For one segment, the table would have 1 schema (probably would not solve large instances)
 For two segments, the table would have 3 schemas (need to make)
 For three segments, the table would have 8 schemas (need to make)
 For four segments, the table would have 22 schemas (have)
 For five segments, the table would have 64 schemas (need to make)
 For six segments, the table would have 196 schemas (just describe)
-
 temp_interface receives too large a memory allocation: DONE
-
 Previously perceived error may not be an error: DONE
-
 Sept 14, 2016, 00:27
 no short, two pass one, two pass two, ps < 7 filtered: 0.0236, 1.0948
 no short, normal one, two pass two, ps < 3 filtered: 0.0189, 1.0788
 This totally argues for generating smaller schema tables and considering more portals, instead of the current scenario
 which uses 22 schemas and skips portals
-
 book: "Philosophical explanation"
-
 Want key length as parameter
-
 Which applications use operation sequences?
 <-- hashing_test_read_write_delete.c
 #define READ 0
@@ -2091,24 +2319,16 @@ Which applications use operation sequences?
 #define DELETE 2
 #define FAILURE 0
 #define SUCCESS 1
-
 How to model which program to run in cache eviction analyzer?
-
 Add parameters to cache_eviction_analyzer: -p [generate, analyze, both], -i <input file name>
-
 As of Sept 5, a100 can obtain a solution to instances as big as n=85900
-
 Does key generation check if the key length is acceptable for what's being stored? <-- done
 <--Might want best distance stored with 4 bytes instead of 8: No, 8 bytes for now is fine
-
 Now solver works for 9, 18, and 27 byte keys
-
 18-byte key needs to support higher index values: this appears to work now
-
 Use pointers to functions generate long or short key according to initialization
 9-byte:  0.03486224,   1.1188713246
 18-byte: 0.0418468455, 1.1188713246
-
 Investigate quick_solve variants
 As of Tue, Aug 16 on the tsplib
                                                    average sec/point, average ratio to optimal
@@ -2121,24 +2341,17 @@ no short, two_pass_one, multi-pass_two             0.0465469755, 1.1188713246 <-
 no short circuit, normal one, multi-pass_two       0.0904835755, 1.1093664346
 quick_solve_one_crossing                           0.2821564037, 1.1266248400
 short_circuit                                      0.3525482397, 1.0670735311
-
 When will I be ready to obtain results with this solver?? <-- after the
 cache eviction analyzer is finished
-
 Need to be able to pass caching options through to a100 at command line for
 batch testing
 <-- --priority_queue_size --table_size
-
 Change -d to --do_not_cache_distances
-
 identical points: what to do with them? Current solution is fine.
-
 Need ability to write results in batch mode in order to save to csv file
 <-- IMPORTANT: is there a batch solver for a100?
-
 Check and describe the format of the tspr file format: optionally have points
 for graphing <-- check if this is done
-
 Tue, Aug 16, 2016: a100, linear probe hashing, LRU, NRU, cuckoo hashing,
 skiplists all seem to work finally
 <-- Beigel conversation: he's unsure of whether QUICK_SOLVE is interesting,
@@ -2157,11 +2370,9 @@ oblivious lcss
 <-- He wants performance data with QUICK_SOLVE and SHORT_CIRCUIT shut off
 <-- With respect to expectation of committee, tell them what has been done,
 then what my system can do
-
 Test a100 for size of largest instances solvable, and special/edge cases
 <-- IMPORTANT
 <-- As of Aug 11, the solver can find a tour for instances as large as 3500 points
-
 The are unsolvable instances and maybe having different partition policies
 might help
 <-- Want ability to alternate partition direction
@@ -2181,7 +2392,6 @@ that doesn't work right.
 <-- Currently, the smallest instance that has a problem is tsp225
 <-- Need debugging tool for looking at the details of a partition:
 bounding box, num top, num right, num bottom, num left, orientation
-
 gr96 takes a long time to solve, so I'm adding a module that estimates the
 number of subproblems
 <-- also want to report probes / access in order to know when the cache is
@@ -2192,51 +2402,32 @@ both of these in memo.c
 probes_per_operation surpasses a threshold
 <-- also append estimated subproblems to report
 <-- for now subproblem count = operation count
-
 Add num points to batch results
-
 tsplib
 <-- remove unsolvable cases
-
 perturb must ensure minimum distance at least eight and all data points
 aren't multiples of three
 <-- done
-
 Partitioning still has problems
 <-- Minimum integer distance must be at least eight, but for ali535 is as low as 1
 <-- Found bugs with getting min distance
 <-- Done
-
 Added QUICK_SOLVE and SHORT_CIRCUIT, which speeds up solving large instances
-
 gr96 partitioning problem: chooses cut line that is left of all points
-
 Test batch
-
 Random batch
-
 Check out the book about 100 years of wisdom listed on ted.com
-
 add checks which ensure that no node contains zero data points
-
 Need to create a new github repo to the tsp generator and synch up all repositories
-
 Problem portalizing ulysses22
 Path anomaly on straight_line_10
 Program hangs up on test_case30, test_case40
-
 Empty square:
 full, upwards U, downwards U, left C, right C, left L, backwards L
-
 Decide on sets of test instances
-
 bug: certain partitions don't get portalized
-
 bug: doesn't determine outer bounding box properly, because of finding suitable extrema
-
-African proverb:
-"If you want to go fast, go alone. If you want to go far, go together."
-
+African proverb: "If you want to go fast, go alone. If you want to go far, go together."
 Do I have a process that creates TSP instances?? NO!
 <-- New project! tsp_instance_generator
 <-- To create random instances in any bounding box
@@ -2244,9 +2435,7 @@ Do I have a process that creates TSP instances?? NO!
 <-- Generated 20 random instances for n = { 3 - 50 } increments of one
 <-- This isn't done. Need to create square, straight, L-shaped, and empty square still
 <-- Try creating different instances using different original bounding box sizes
-
 Make sure all test instances are made as intended
-
 Create batch scripts for each type
 batch_empty_square
 batch_grid
@@ -2254,10 +2443,8 @@ batch_random
 batch_straight
 batch_test
 batch_tsplib
-
 Just fixed difficult to find bug, when constructing arora path we now omit
 the last index if it is equal to the first one
-
 Still getting anomalies involving the path overlapping on a partition border,
 despite whether or not each leaf node has zero
 data points, and despite whether all path points are rescaled
@@ -2265,7 +2452,6 @@ data points, and despite whether all path points are rescaled
 path, if such a segment is encountered that length
 <-- should offset the length, but this won't work, because it isn't clear how
 to determine which ones should count towards that offset.
-
 Major conceptual flaw in program design has just been discovered! Get path
 does not do what it is supposed to.
 Get_path does not get the best path!
@@ -2274,11 +2460,8 @@ at every subproblem and compare it to that obtained during
 <-- get best path
 <-- Check that path length is the same as the calculated length
 <-- Did this both for the leaf level and for every subproblem
-
 Is it necessary to sort the points during portalize? Yes, because of the
 way in which indices are used with schemas
-
-
 There seems to be some sort of round off error, and it doesn't seem to
 depend on the scaling factor
 <-- I think I've located the bug. The cost obtained by get_best_distance is
@@ -2299,22 +2482,17 @@ verification easier, but I'm worried
 <-- about slowing down the runtime performance, so maybe at some point I
 should add a define statement to
 <-- disable that code.
-
 Portalization is wrong now. It incorrectly sets portals along outside borders
-
 Add the ability to rescale everything even after portalizing to ensure a
 minimum distance between all path points
 <-- Did this but it doesn't seem to affect the anomalies
-
 Need to allow batch solving to detect problems across several cases
 <-- columns to write:
 Name, time, best dist, path len, tour len, a100 len, concorde len, opt len,
 cache misses, cache reads, reread misses, rereads, path anomalies,
-
 Create test for generate key
 <-- seems to work but not quite that fast
 <-- done
-
 Path points must all be integers!
 Tour length and path length should be integers
 Concorde tour, optimal tour, and arora tour of original points can be floating point
@@ -2323,12 +2501,9 @@ Concorde tour, optimal tour, and arora tour of original points can be floating p
         double                                      optimal_tour_length;
         int64_t                                     arora_path_length;
         int64_t                                     arora_tour_length;
-
 Want ability to set root_best_i & root_best_j to avoid finding best cost
 when desired
-
 Beigel wants further testing about points in a line
-
 Problem: when solving ulysses22 a100 takes longer via non-memo than via
 linear probe hashing
 <-- hashing_test_read_write_delete is broken, first off due to the input
@@ -2341,11 +2516,8 @@ ie. 2 bytes for partition number and 8 bytes for schema
 <-- how to create a ten byte key: discussed with Beigel about generating
 the key twice, passing a parameter to the key generation etc.
 <-- done
-
 Write to file: OPTIMAL_TOUR if an optimal tour is available <-- check if this is done
-
 Write to file: CONCORDE_TOUR if a Concorde tour is available <-- check if this is done
-
 Doesn't solve ulysses22 <-- IMPORTANT
 <-- seems to be a problem with get_path and it happens at several cases in
 get path
@@ -2359,23 +2531,18 @@ loop completely get skipped
 the instance: like a flag for get_distance & get_path
 <-- It seems to solve ulysses22 now: I added checks to see whether a valid
 distance has been found after get_best_distance finishes
-
 Add flag to decide whether or not to get best distance and/or get best path,
 so that graphing data can be produced for debugging
 <--   --do_not_solve  --do_not_find_tour
-
 Graphing doesn't work, in particular optimal tour & probably concorde tour too
 <-- but now it solves ulysses22
 <-- graphing seems to work now
-
 LRU has problems, should check table size & queue size, also which collision resolution policies are best?
 <-- write_lru called delete instead of delete_
-
 Need to run all tests on lru now. List them:
 lru_test
 lru_test_evicts_least_recently_used
 lru_test_retrieves_written_items
-
 lru_test_retrieves_written_items doesn't run
 <-- doesn't find lcss_input_sequence
 <-- now it finds it but test runs with zero successes
@@ -2386,28 +2553,20 @@ lru_test_retrieves_written_items doesn't run
 <-- key ff ff 0 0 does not get written to the cache, but this is a known limitation of the cache
 <-- The test should be modified to reflect this: I modified it to skip keys with highest order byte
 <-- equal to ff or fe and now it works
-
-
 lru_test_evicts_least_recently_used doesn't run
 <-- doesn't find lru_accesses because I've evidently moved it. But where?!
 <-- I think I changed the naming scheme, so I need to sort that first
 <-- moved lru_accesses to misc_phd/input/operation_sequences and now this test runs
-
 What does lru_accesses contain?
 table size
 queue size
 operation, position, key, access time
-
 lru_test2 doesn't run
 <-- copying generated key is failing
-
 lru_test doesn't run
 <-- copying generated key is failing: k[j] = k+j
-
 LRU tests fail!! <-- rebuild threshold wasn't calculated properly
-
 Where are the tests for LRU? <-- They're in lcss100
-
 Make sure parse options works the same way across all projects
 (use lcss_batch_solver as guide) <-- check if this is done
 a100: YES
@@ -2418,63 +2577,41 @@ lcss100: YES
 lcss_batch_solver: No Options
 lcss_instance_generator: No Options
 memo100: YES
-
 Write to file: ARORA_TOUR
-
 Jave graphing app doesn't have choice: ARORA_TOUR in initial dialogue window
-
 Java graphing app writes weird green line
-
 4/11/16: graphs arora path now and partitions correctly {
     Currently tspr file has header ARORA_TOUR for what should be ARORA_PATH
-
     First count partitions, then load an array of struct integer_box
     Already have set_partition so use that to load array of partitions
-
     a100 doesn't write partitions correctly. Number of partitions is not equal
         to the number that are actually written.
     And maybe the partitions themselves aren't correct
-
     a100 doesn't write arora tour in correct order
     int16_t * instance.shortest_path_ARORA[instance.num_shortest_path_points]
         has the Arora "path" loaded in solve_arora.c
     Need to get tour and path: print out indices of both
-
     Finish writing points off Arora Tour: order is wrong and java app doesn't
         read them properly
-
     bring back the ability to write points for graphing to tspr file--->
         bring back array of partitions or recursively write them
     Fix Java graphing app to account for new format
 }
-
 Toggles the writing of points for graphing to tspr file via command line options
 -write_graphing_data
-
 Passes caching options through to a100 at command line
-
 Make sure tests work for input and output files being located in the misc_phd folder
-
 Where to list all tests? in run.sh for now
-
 How can I easily rerun all tests and make sure they all work properly? echo expected length and visually inspect for now
-
 Make sure a100 looks for an optimal tour
-
 scripts now refer to proper location for instances
-
 top_portals_to_skip & portals_to_skip robust and parametrized
-
 Parse options the right way, eg. -f <../filename>
-
+Parse options the right way, eg. -f <../filename>
 Need to put output directory setting in one place
-
 Need to make sure a100 output's its results into the proper location in the misc_phd location
-
 Which copyright/protections/licenses should I apply to each module? Dave says, BSD, Apache, GPL
-
 weird error in solving test-3-001.tsp: top portals to skip was set to 2 and small instance
-
 Change schema tables to landscape and portrait
 schema tables: landscape and portrait
 How many projects are affected? 2

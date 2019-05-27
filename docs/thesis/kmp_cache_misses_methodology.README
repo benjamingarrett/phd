@@ -1,0 +1,86 @@
+On Fri, Dec 29, 2017, 12:15AM Dr. Beigel wrote in an email:
+"Please do not report test results for the search algorithm.  
+I'm interested in the number of references to the pattern while calculating all of the table entries. 
+You can make a loop that calls your recursive function."
+
+The data given below reports exactly this, namely for a pattern having length n, I compute the value of ff(j) for 
+values {0,1,...,n-1} or the value ps(j) for values {0,1,...,n-1}
+
+Also, around the beginning of 2018 I derived a recursive version of both the failure function, henceforth 
+abbreviated as ff(), and the prefix-suffix function, henceforth abbreviated as ps(), which you agreed were 
+correct and which I've since programmatically tested in multiple ways. Both of these functions treat the pattern 
+as a constant, global array and take a single integer parameter, because we are studying their performance when 
+aided by memoization and so the input parameter is the cache key. The algorithms are given as:
+
+================================
+PROCEDURE ps
+INPUT integer, q
+OUTPUT integer, k
+INPUT/OUTPUT RELATIONSHIP: k is the length of the longest proper prefix of pattern[0..q] that is also a 
+proper suffix of the same
+
+if q==0 return 0
+k <-- ps(q-1)
+while 0<k and pattern[k] <> pattern[q]
+  k <-- ps(k-1)
+if pattern[k] == pattern[q]
+  k <-- k+1
+return k
+================================
+
+================================
+PROCEDURE ff
+INPUT integer, t
+OUTPUT integer, k
+INPUT/OUTPUT RELATIONSHIP: k is the largest integer less than t such that the last k characters of the input 
+matched the pattern except for the kth character, with value -1 indicating either that no such partially matched 
+substring exists or that pattern[0..t] has no proper suffix
+
+if t==0 return -1
+k <-- ps(t-1)
+if pattern[k] == pattern[t]
+  k <-- ff(k)
+return k
+================================
+
+On Tue, Jan 15, 2019, 4:35PM Dr. Beigel texted:
+"I want data for failure function and prefix-suffix. Those functions take a single input string called the pattern. 
+I would like to see how the number of cache misses depends on the cache size. Collect data for a variety of pattern 
+lengths and pattern types."
+
+So, in this text you're obviously talking about functions which have the loop that your Dec 29, 2017 email refers to.
+Let's call these functions all_ps() and all_ff() respectively. Commensurate with the above discussions those functions 
+look like this:
+
+================================
+PROCEDURE all_ps
+INPUT array of characters, pattern of length n
+      integer, q
+OUTPUT integer, m
+INPUT/OUTPUT RELATIONSHIP m is the total number of cache misses encountered when calling ps(j) for values {0,1,...,n-1} with 
+function ps using memoization on a cache of size q
+
+for j <-- 0 to n-1
+  ps(j)
+m <-- get_total_cache_misses()
+return m
+================================
+
+
+================================
+PROCEDURE all_ff
+INPUT array of characters, pattern of length n
+      integer, q
+OUTPUT integer, m
+INPUT/OUTPUT RELATIONSHIP m is the total number of cache misses encountered when calling ff(j) for values {0,1,...,n-1} with 
+function ps using memoization on a cache of size q
+
+for j <-- 0 to n-1
+  ff(j)
+m <-- get_total_cache_misses()
+return m
+================================
+
+
+
+

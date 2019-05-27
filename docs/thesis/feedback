@@ -1,0 +1,29 @@
+3/22/19
+    The next step is formulate a conjecture.  A conjecture should not include the word "around".  A conjecture should not include the words "sweet spot".  You formulated a conjecture about OLCS so I think you already know what is expected.  Your conjecture should have the form: when the cache size is s(N), the number of cache misses is less than or equal to m(N).  Work with algorithm 2 for now, because I told you it would be easier to analyze.  Choose the version that seems to have the smallest sweet spot.  Formulate a conjecture for that version.
+    The next step after that is to verify the conjecture.
+    The next step after that is to graph your cache-miss data and graph the function m(N) on the same axes.  Use excel if you haven't finished working on your python code for graphing.  See https://smallbusiness.chron.com/plot-two-things-same-y-axis-excel-72299.html
+
+Each step should take one day or less to complete.  If you feel like dialing in, polishing, refactoring, or anything else that isn't concrete progress toward graduation, you can do it at the end of the day after you have completed one step.
+3/15/19 
+send code or pseudocode for the new fibonacci
+send data before working on conjectures, send sata for fibonacci, and verify conjecture already made for traceback OLCS
+
+3/11/19
+conjectured sweet spot confirmed = sum of lengths of sequences
+
+2/13/19
+for fibonacci look at
+(1) min cache size for which cache misses still optimal
+(2) min cache size for which cache misses at most 2*optimal
+
+2/8/19
+data sent today about f(n)=f(n-1)+f(n-2) and swapped version looks good
+
+2/6/19
+don't implement Hirschberg
+
+2/1/19
+(1) might be short one test case because edit dist is like OLCS, maybe sequence alignment
+(2) think about relationship between misses and size when runnning ps on a^n b
+(3) a^n b seems to be best case for ff, think about worst case 
+(4) can't tell whether a^n b is worst case for ps, run same test cases for both ps & ff

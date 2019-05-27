@@ -1,0 +1,21 @@
+PROCEDURE traceback_lcs
+INPUT: array of characters, X having length n
+       array of characters, Y having length m
+OUTPUT: array of characters, Z
+I/O RELATION: Z is the longest common subsequence of X and Y 
+============================================================
+i <-- n
+j <-- m
+while i >= 0 and j >= 0 do
+  if X[i] == Y[j] then
+    prepend X[i] to Z
+    i <-- i - 1
+    j <-- j - 1
+  else if lcs(i-1, j) > lcs(i, j-1) then
+    i <-- i - 1
+  else
+    j <-- j - 1
+============================================================
+
+NB: function lcs is a pointer to a memoized version of 
+original LCS (2 versions) or oblivious LCS (6 versions)
