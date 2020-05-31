@@ -1,0 +1,748 @@
+Need to create instances like 0^(n/a)1^(n/a)...(a-1)^(a/n) where a=sqrt(n)
+
+Does the order of calls matter in OLCS?
+
+What conjecture concerning zero cache misses due to eviction as a function of problem size can be found?
+
+What affect do different input types have using OLCS?
+
+What is the worst case input type for OLCS?
+
+Confirm difference of behavior in LCS traceback versus OLCS traceback
+
+Confirm conjecture: when cache size = N + M, cache misses <= (N+1)(M+1) + max(N,M) - 1, where N and M are lengths of 
+input to LCS traceback
+
+
+LCS INSTANCES
+
+10-5-15-random-0-3-0
+10-anb
+N-random-0-M-J, where N >= 2, M in {1,3,7,15}, 0 <= J <= 9999
+N-test-000111-111000
+       000-111
+       001122-112200
+       001122-221100
+       0101-1010
+       012-210
+       111-111
+
+
+
+
+
+
+
+
+PREVIOUS
+
+
+%s/search/replace/gc
+
+
+for aug 2
+  check cutoff of theta(n * sqrt(n))
+  find constant factor
+  report R^2 for chosen cutoff (without pruning)
+  get sweet spots starting with this cutoff
+
+Obtain cache misses for cache size for ff & ps of KMP for a^n b
+
+must decommission --mbt_cache_size
+
+resolve large values at beginning of experimental trials
+present data in an easy to understand manner
+move instance size up
+
+confirm olcs traceback conjecture: when cache size = N + M, cache misses <= (N+1)(M+1) + max(N,M) - 1
+need to revise this
+automatically confirm conjecture using conjecture_checker100.py
+
+-------------------------------------------------------------------------------------------------------------------------
+
+plotting cache misses as a function of cache size
+focus on lcs.sh --> get more traceback OLCS LRU data for Beigel
+where should lcs_instance_reader be used?
+a100 in solve_tsp.h need to add interface functions needed for memo_batch_file
+Consolidate scripts into: lcs.sh, edit_dist.sh, fib.sh, kmp.sh, arora.sh
+Add NRU parts to scripts
+Quant relationship for PS
+Good way to deactivate output file writing
+email Parisa about slides
+
+-------------------------------------------------------------------------------------------------------------------------
+
+add ability to create random permutations
+
+Try calling failure-function and prefix-suffix for various permutations of n
+
+Get c(n) & num_evictions for suffix_prefix_cormen
+
+Try instances of fand_0_1 where the pattern doubles in size and for a given pattern the text doubles too
+ - add ability to load lcs pattern for pattern and different string for texta
+
+
+What are the other special instances referred to in the article?
+
+Since c(n) is lower for (a^n)b than for random, which instances require higher c(n)? Look at 
+ - greater alphabet size
+ - repeated patterns
+ - (ab)^n
+ - (aab)^n
+ - (aaab)^n
+
+test the suffix-prefix function
+
+check out random instances with varying max streak length of a single character (maybe not?)
+
+check out the 2-character alphabet version
+
+add lcs_instance_reader to kmp.c
+
+With lcs_instance_reader reader: create github repository and push, clean up lcss.c, add to kmp.c and edit_distance.c
+
+KMP tests
+-------------------------------------------------------------------------------------------------------------------------
+
+for the random instances need at least ten samples for each range and for each size
+
+Check status
+memo_batch_tester: obtains experimental results
+
+memo: must fix vulnerability because event_log is written to by default
+
+operation, eviction, new_key, evicted_key, result, new_timestamp, old_timestamp
+
+cache_eviction_analyzer was my way of testing LRU and NRU and it's outdated
+
+in memo_batch_tester: calloc isn't working for some small values
+
+make a test for lru that has operations without feedback
+
+check that lcs and batch testing code doesn't try to destruct_memo
+check that resizing works and make sure not to delete and reallocate the cache (unneeded)
+byproduct of lru is that putting an item that's already there causes a promote
+rebuild_lru doesn't look like it works!!
+
+must make tests for memo
+
+should add function to delete keys from lru queue
+
+Must keep track of num_empty in LRU
+
+I must redesign and reimplement LRU! Perhaps I should look at it in terms of operations
+First pin down which data to keep. The previous setup seemed like it worked.
+
+on the priority queue
+-------------------------------------------------------------------------------------------------------------------------
+lru is definitely broken!!
+
+make sure viewing functions in memo behave as exprected
+
+when using memo100 to test the cache, the values don't look right
+
+In fixing memo100, I realize that I should be using the long int version
+
+Should use memo100 to begin some testing of LRU
+
+fix Arora_TSP_Path_Viewer
+
+check a100 and generate tspr files, once I have some, I need to archive them to my phd folder
+
+fix scripts in a100
+
+Need to find my old tests of LRU
+
+Something seems to be wrong with LRU and/or LCS
+
+Check out Nico Disseldorp's site about fractals
+
+Not sure if everything is behaving properly. For 000-111 characteristic cache misses don't increase monotonically.
+
+The manner in which I decrease the cache size doesn't seem generalizable to the other caching strategies
+
+Perhaps I shouldn't destroy the cache but instead just reset it
+
+Finish consolidating arora parameters
+
+-------------------------------------------------------------------------------------------------------------------------
+
+Connecting olcs, fib, lcs, kmp, edit, arora
+add ability to choose which version of kmp to use in kmp.c
+Remember: Beigel doesn't care about actually solving string matching instances using KMP!!
+
+Looks like a big refactoring of KMP is necessary, because all of the versions are placed in the same function
+
+Remove cache initialization from initialize_problem in all modules
+
+Should I get rid of TRUE/FALSE in my code?
+
+Ensure all problems conform to interface
+Create one destruct_ method for each initialize_ method in order to instantiate the cache multiple times
+
+cache should be instantiated inside of problem module
+cache destruct and re-instantiate should happen in reset_problem()
+
+
+I realize that I need to receive cache misses & hits in memo_batch_tester in order to know whether or not 
+to decrease cache size and solve again. But I'm trying to maintain a clean interface, and currently my 
+interface only receives argc and argv. So the question currently is how to pass that information. My intuition 
+says it should be passes when the request is made so that I have it when the problem is solved. I just want a 
+generalizable interface that I can use as my needs change.
+
+All problems have to have 
+
+--------------CACHE MUST SUPPORT THIS INTERFACE-------------------------
+
+void initialize_memo(argc,argv)
+void destruct_memo()
+-------------------------------------------------------------------------------------------------------------------------
+
+initialize_cache allocates memory and sets state of cache
+reset_cache empties memory and resets the cache                  <--- NB: to test this solve the problem repeatedly with 
+                                                                          same problem paramters
+
+--------------ALL PROBLEMS MUST SUPPORT THIS INTERFACE------------------
+
+void initialize_problem(argc,argv)          initialize_problem should only deal with
+void solve_problem()                        solve_problem should only determine while keeping track of misses and hits
+void reset_problem()                        resets hits and misses, plus problem specific structures
+int32_t get_cache_misses()
+int32_t get_cache_hits()
+
+------------------------------------------------------------------------
+
+So the sequence is
+
+initialize_memo(argc,argv)
+initialize_problem(argc,argv)
+solve_problem()
+previous_misses = get_cache_misses_()
+destruct_memo()
+initialize_memo(argc,argv)                      <--- decrease cache size
+solve_problem()
+cache_misses = get_cache_misses_()
+while(previous_misses==cache_misses){
+  destruct_memo()
+  initialize_memo(argc,argv)                    <--- decrease cache size
+  solve_problem()
+  cache_misses = get_cache_misses_()
+}
+
+
+-------------------------------------------------------------------------------------------------------------------------
+
+Implement the command pattern. 
+Input parameters specify cache size, caching strategy, instance
+Return value is cache hits and cache misses
+
+To run memo_batch_tester:
+
+memo_batch_tester --problem_type olcs1 ..... <--- Need to clarify my design here!!!
+
+for a given caching strategy
+  for a given problem type
+    for a given problem instance
+      write to file lowest cache size that doesn't affect the cache hit ratio
+
+
+Seems like resetting the cache is the safest way to repeated test problems with different cache sizes
+But I need to track down where memory is dynamically allocated
+
+I need a faster way to obtain lowest LRU cache size that doesn't cause an increase in the number of cache misses.
+So, I should either adapt an existing application or create a new project
+The goal:
+specify input types and sizes, problem type (lcs, olcs, edit distance, kmp, fib, arora), cache parameters
+
+lcs1, lcs2, olcs1, olcs2, olcs3, olcs4, olcs5, olcs6
+arora_tsp
+edit_distance
+kmp
+fib
+
+Currently my results go as high as 640
+
+Flesh these out into a full list
+
+olcs1/lru
+for 30, 50, 60, 70, 90, 100, 110, 120, 130, 140, 150
+for 000-111, 012-210, 0101-1010, 111-111, rand-0-1, rand-0-9, rand-0-19, 000111-111000, 001122-221100, 001122-112200
+
+olcs2/lru
+
+-------------------------------------------------------------------------------------------------------------------------
+code up fibonacci numbers
+
+get olcs1 data for more sizes than those already obtained
+
+start with the next versions of olcs: version 2
+
+Obtain top ten cache miss/hit counts for lcs version 1, random {0,9}, instance sizes 10, 20, 40, 80, 160, 320, 640, 1280, 2560, 5120
+
+characteristic queue size = lowest lru queue size that doesn't result in an increase in cache misses
+
+parameters: problem size, LRU queue size
+
+empirical values: cache misses, cache hits, compute calls, some normalized amount?
+
+from cache replacement policies wiki:
+average memory reference time T = m * T_m + T_h + E
+m = miss_ratio = 1 - hit_ratio
+T_m = time to make a memory access when there is a miss
+T_h = the latency, the time to reference the cache when there is a hit
+E = secondary effects, such as queueing effects in multiprocessor systems
+
+-------------------------------------------------------------------------------------------------------------------------
+lru approximation github repository
+
+github.com/erikas/lru-memoize (written in javascript)
+
+Intercepting functions for memoization by Arjun Suresh PhD thesis
+
+LRU approximation
+second chance algorithm aka NRU aka LRU Clock
+
+A versatile and accurate approximation for LRU cache performance, Fricker, Robert, Roberts (2012)
+
+Asymptotically Exact TTL-Approximations of the Cache Replacement Algorithms LRU(m) and h-LRU, Nicolas Gast & Benny Van Houdt, ITC '16
+
+An approximate analysis of the LRU and FIFO buffer replacement schemes, Dan & Towsley
+
+lru cache implementations exist in python, c++, javascript, and other languages
+
+from LRU wiki page:
+--Belady's algorithm
+--FIFO
+--LIFO
+--Time-aware LRU
+--Most Recently Used
+--Pseudo-LRU
+--Random Replacement
+--Segmented LRU
+--Least Frequently Used
+--Least Frequently Recently Used
+--LFU with dynamic aging
+--Low Inter-reference Recency Set
+--Adaptive Replacement Cache
+--Clock with ARC
+--Multi-queue
+--Pannier: container based caching for compound objects
+
+cache-oblivious algorithm
+
+locality of reference
+
+distributed cache
+
+-------------------------------------------------------------------------------------------------------------------------
+Paul V. Bolotoff, Functional Principles of Cache Memory
+
+2Q: A Low Overhead High Performance Buffer Management Replacement Algorithm, Theodore Johnson and Dennis Sasha (1994)
+
+Elizabeth and Patrick O'Neil. the LRU-K page replacement algorithm for database disk buffering (1993)
+
+Muhammad Bilal, et al. A cache management scheme for efficient content eviction and replication in cache networks
+
+cache replacement policies
+
+cache algorithm
+
+caching
+
+hardware caching
+
+software caching
+
+memoization
+
+dynamic programming
+
+sparse dynamic programming
+
+pseudo-LRU
+
+adaptive replacement cache
+
+-------------------------------------------------------------------------------------------------------------------------
+NRU
+
+performance of caches
+
+cache misses (types, significance, and what corresponds to my system)
+
+external view vs internal (project) view of caching
+
+parameters I can modify
+
+Conditions for PhD as they came from Prelim II
+1) Clearly articulate bounds for all relevant algorithms
+2) Clearly distinguish among problems
+3) Port a100 and Concorde to Temple hardware for performance comparison
+
+
+Note that indexed_skiplist.c uses NON_VALUE and NON_POSITION, but I phased that out long ago!!
+ 
+Now recreate the most recent results, namely 
+different_olcs_versions_all_input_types
+  and
+both_lcs_versions_all_input_types
+
+results are concatenated to lcs_aggregate_results.csv
+
+Ask Dr. Beigel which threshold is meaningful to him regarding the queue size for LRU-->I have reread some of the last 
+emails before the hiatus and see that I had sent results located in .../phd/docs/thesis
+
+Is lcss_batch_solver still relevant? Are the other batch solvers still relevant?
+
+He last said to find a tighter bound on the growth rate for LRU, and that the bound for NRU need not be as tight
+
+in see if order matters script determine which settings/parameters to use in order to determine the growth rate of the various sizes
+
+Go back to sending the results to Dr. Beigel the way I was doing before, namely by finding the lowest queue size for which 
+the cache doesn't need to evict anything in order to solve the given instance.
+
+identify a lower priority backlog to possibly assign
+-------------------------------------------------------------------------------------------------------------------------
+parameters
+pattern_pair: this is the instance type, eg. 0011-1100
+caching_strategy
+key_length
+value_length
+cache_size
+lru_queue_size lcs_version
+
+where is the script see if order matters? lcss100/scripts
+
+try different factors of growth in LRU over LCS, the exact factor for NRU doesn't need to be as tight 
+
+
+Report new results for OLCS now that I've fixed the bug which has to do with
+the way keys are generated. --> using the see if order matters scripts
+
+establish grid of time spent --> 2hrs on mon, june 4, 2018
+
+Beigel wants me to merge the results into one table
+
+olcs_see_if_order_matters.sh
+
+It occurs to me that the real way to automate all of these tests would be
+to return to the batch_lcs application
+
+Create a combined view so that you can visualize the information using fewer spreadsheets
+
+Remove uninformative columns for the combined view if possible
+
+Speed up the search process if possible so that you can collect data on longer instances.
+
+There could be 2 versions of LCS depending on which order you make the pair of recursive calls in.  See if order matters.
+-------------------------------------------------------------------------------------------------------------------------
+-----------LCSS & Oblivious LCSS-------------
+
+Instance types:
+random from difference alphabets
+aaa to bbb
+aaa to aaa
+abab to baba
+abc to cba
+
+Sizes: 40, 80, 160, 320
+
+Decrease cache size until change in number of recursive calls is observed
+
+Make sure oblivious LCSS is implemented
+
+--------------KMP--------------------
+
+
+-------------Arora-------------------
+
+
+-----------then other caching strategies-----------------
+
+-------------------------------------------------------------------------------------------------------------------------
+
+Explore hypothesis of confirming cache misses
+
+nri_clock is very slow, need to tweak parameters to make it faster <-- this was because CAREFUL
+was turned on
+
+Create instances for edit distance. No, for now use LCSS instances.
+So, modify the edit distance to read in those types of instances as well as
+reading in one at a time.
+
+Read in two instances for the edit distance
+
+Create a layer in between problem and cache which records accesses
+
+Beigel told me to work on measuring the number of references for each problem
+
+LCSS
+LCSS (oblivious)
+Edit distance
+Arora
+Knuth-Morris-Pratt
+
+We want to measure the performance of the NRU cache for each problem as input size
+increases.
+
+Survey caching strategies
+
+fix a100 scripts to use cache parameters
+
+a100 path length uses rescaled points, but it shouldn't
+
+----
+below is from the last time I spoke with Dr. Beigel
+
+What does returning something correspond to? It corresponds to setting a table value.
+match the other direction, ie. recursive to iterative
+"next" algorithm uses more space but saves time compared to the "f" algorithm
+He's curious to find out what next_from_f does in terms of table lookups
+Nonrecursive version, build f table
+Turn next function back into an iterative one that uses the f table
+
+Big picture: if you use a cache for the recursive version, it is suspected that
+the f table won't really need to be stored. In other words the cache won't have
+to be as big as two tables
+
+investigate
+-------------------------------------------------------------------------------------------------------------------------
+knuth iter 11 weird   <--- I realize why. The loop iterates one time too many
+knuth recu 10 too low <--- I realize why. This doesn't include the references to the Cormen function
+
+Beigel is surprised and impressed by the efficiency of the Knuth algorithm
+
+Count the number of references to the cache
+Sum refs to cache
+reads and writes and total
+iterative too
+columns for sum of text refs, cache reads, and writes
+
+count the number of references to the text string
+
+email pseudocode
+
+write sequence of accesses for kmp
+
+
+edit_distance: add scripts
+
+Update all a100 scripts
+
+a100 scripts need to give key length always
+
+1) Update all lcss100 scripts
+
+2) Update lcss_batch_solver scripts
+
+3) Add ability to process command line parameters to edit_distance100
+
+5) Make sure LRU writes eviction logs that make sense?
+
+----
+LCSS: (marginally good) NRU should be within constant factor of LRU: lcss100
+Oblivious LCSS: LRU should do better than LCSS: lcss100 with parameter; this version solves all three subproblems
+Edit distance (quadratic table size) similar to oblivious LCSS: edit_distance100
+Arora (not confident): a100
+KMP algorithm (linear table size): kmp100
+
+-------------------------------------------------------------------------------------------------------------------------
+
+Full caching lit survey
+
+Discuss problems solved with NRU in order of memory requirements
+
+Curtail or limit discussion on the heuristics which limit runtime and solution quality
+
+Change order of thesis: caching then arora --> need introductory discussions about caching theory
+
+Sparse dynamic programming deserves its own treatment. Sparsity in dynamic programming has been used in LCSS, but
+I need to find out if and where it has been studied in trying to solve edit distance, tsp, and KMP
+
+Make a master list of all topics about which to carry out a literature search
+
+Need to cover:
+memoization
+dynamic programming (sparse versus dense)
+caching (software, hardware, OS, DB, web, distributed)
+approximations of LRU (find the O(1) one from the other day) plus all flavors of LRU
+cache eviction algorithms
+
+Organize thesis into two parts:
+
+I) NRI/NRU Caching
+
+Versions:
+1) NRI
+2) NRU
+3) NRU relative
+
+Performance on LCSS, Oblivious, Edit, KMP, Arora
+
+Compare with LRU
+
+Discussion of LRU:
+--Queue size in LRU is the intended cache size.
+--In analyzing LRU evicted item should always be the oldest.
+
+
+II) Arora's algorithm
+for analysis of runtime performance look at max number of portals as a function of the number of input
+    points
+-------------------------------------------------------------------------------------------------------------------------
+
+Discuss sparse dynamic programming
+
+See articles on sparse dynamic programming
+
+See Aho, Hopcroft, Ullman "Data Structures and Algorithms" --> I finally have this!!
+
+**for k=2 establish that probability of rebuild is much higher after table is 51% full
+
+**Estimates
+NRU with Optimization Problems
+
+Oblivious LCSS: LRU should do better than LCSS
+Fibonacci
+Edit distance: (quadratic table size) similar to oblivious LCSS
+KMP algorithm: (linear table size)
+LCSS: (marginally good) NRU should be within constant factor of LRU
+Arora (not confident)
+
+load factor and recency
+
+LRU is slower and uses more memory
+
+**Graph of theoretical behavior on same graph as empirical behavior ???
+
+**See double buffering and their relation to compilers, and mention this during LRU
+
+**Estimate approximation guarantee?
+
+**Estimate runtime performance of a100?
+
+**check performance compared to Christofides and Concorde
+<-- List all solvers and place them into one of three categories: exact, approximation, heuristic
+<-- Performance of each solver
+<-- Runtime and memory requirements
+
+**Held-Karp
+
+**See Stanford article on cuckoo hashing by Charles Chen
+
+**See Knuth Volume 4A about bin packing and other approximation algorithms
+-------------------------------------------------------------------------------------------------------------------------
+**Three papers
+1) Arora Implementation
+2) Data caching
+3) Automatic memoization
+4) Sparse dynamic programming for LCSS (see numerous articles on this)
+
+Cache oblivious algorithms or optimal cache-oblivious algorithm
+
+See Harald Prokop. "Cache-Oblivious Algorithms" Master's thesis, MIT. 1999.
+The idea (and name) for cache-oblivious algorithms was conceived by Charles E. Leiserson as early as 1996 and first
+published
+by Harald Prokop in his master's thesis at MIT in 1999.
+
+Paul V. Bolotoff. "Functional Principles of Cache Memory". 2007.
+
+Hong-Tai Chou and David J. Dewitt. An Evaluation of Buffer Management Strategies for Relational Database Systems. VLDB,
+1985.
+
+An Efficient Simulation Algorithm for Cache of Random Replacement Policy
+
+Ramakrishna Karedia, J. Spencer Love, and Bradley G. Wherry. Caching Strategies to Improve Disk System Performance.
+In Computer, 1994.
+
+Bilal, Muhammad, et al. "A Cache Management Scheme for Efficient Content Eviction and Replication in Cache Networks"
+IEEE Access.
+
+Background about caching, aka cache replacement algorithms, aka cache replacement policies
+
+Belady's Algorithm: the clairvoyant algorithm "farthest in the future", "the optimal algorithm"
+
+Leonidas J. Guibas, "The Analysis of Hashing Algorithms", July 1976, Xerox Palo Alto Research Center
+
+tardos book about lru
+
+Least Recently Used LRU
+Time aware LRU (TLRU)
+Segmented (SLRU)
+-------------------------------------------------------------------------------------------------------------------------
+FIFO
+LIFO
+Most Recently Used (MRU)
+Pseudo-L
+Random-access machine is an abstract machine in the general class of register machines.
+
+Random-access stored-program machine (RASP)
+
+The Harvard architecture is a computer architecture with physically separate storage and signal pathways for
+instructions and data.
+
+-------------------------------------------------------------------------------------------------------------------------
+
+CRU
+Random Replacement
+Least-Frequently Used (LFU)
+LFU with Dynamic Aging (LFUDA)
+Low Inter-reference Recency Set (LIRS)
+Adaptive Replacement Cache (ARC)
+Clock with Adaptive Replacement (CAR)
+Multi Queue (MQ) caching algorithm
+
+Random-access machine is an abstract machine in the general class of register machines.
+
+Random-access stored-program machine (RASP)
+
+The Harvard architecture is a computer architecture with physically separate storage and signal pathways for
+instructions and data.
+
+-------------------------------------------------------------------------------------------------------------------------
+
+Compare performance with STL
+
+Develop a distributed version
+
+Add the ability to use from other programming languages, eg. Java Native Interface
+
+Thesis:
+Evictions to disk for certain caching strategies
+Make a set_available operation for certain caching strategies
+
+Other problems for dynamic programming:
+Longest Increasing Subsequence
+Minimum Partition
+Ways to cover a distance (see: www.geeksforgeeks.org/top-10-algorithms-in-interview_questions)
+Longest Path in Matrix
+Subset Sum Problem
+Optimal Strategy for a Game
+0-1 Knapsack Problem
+Boolean Parenthesization Problem
+
+With respect to the future work that this research could lead to in paging, an update operation and a dirty bit which
+indicates which pages need to be written to disk
+
+Omitted:
+Ability to write results in batch mode for other optimization problems
+Code stand alone version of NRU that's less modular for the sake of efficiency
+
+Ability to instantiate more than one cache using a struct to contain everything that's global, Beigel doesn't
+think caches work like that
+
+Replace bubblesort with insertion_sort in a100, but actually shell sort seems to be better!
+Make sure the cache_size is set properly and take the value given and apply it directly but merely checking that
+hashtable size = k2^q
+Fix fast versus slow operations in cache_eviction_analyzer
+
+Do I still need to collect data about number of rebuilds / insertion compared to n^2  ??? What part was this from?
+
+Does anyone except me actually care about the following items?
+What are all options for solution?
+QUICK_SOLVE <-- extend this to two iterations per loop instead of just one
+TWO_PASS_QUICK_SOLVE ^^^ for one cross and for two cross
+SHORT_CIRCUIT <-- extend this allow a threshold to be met, for example the nth improvement
+SCHEMA_FILTERING
+
+
