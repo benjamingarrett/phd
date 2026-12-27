@@ -1,0 +1,48 @@
+
+\chapter{Not Recently Inserted (NRI)}
+
+In this section we discuss the basic framework for NRI and NRU caching and present a caching algorithm that always evicts a not-recently-inserted item. In NRI caching, an item’s timestamp is set when it is inserted and is not updated on subsequent references. Items and their timestamps are stored in a cuckoo hash table.
+
+TODO format the parameters
+
+For each t, we must keep track of how many entries have timestamp t.
+
+\section{Cuckoo Clock Caching}
+
+Time is sequential mod k. At time t, locations with timestamp (t+1) mod k are considered “available,” i.e., new items can be stored there. When the number of items with timestamp t reaches an, the time changes to (t+1) mod k. Note: (t+1) mod k is the timestamp with the fewest entries; this is the same as version 3 with d = k-1.
+
+Constraints: (k-1)a < 1 < ka. Equivalently, 1/k < a < 1/(k-1)
+
+Performance TODO format performance guarantees
+
+\section{Drunken Cuckoo Clock Caching}
+
+Time is not sequential. We must now keep track of the previous time, s, as well as the current time, t. Locations with any timestamp other than s or t are considered available. When the number of items with timestamp t reaches an, we let s = t and we let t = the timestamp with the fewest entries. Note: this is the same as version 3 with d = 2.
+
+Constraints: 2a < 1 < ka. Equivalently, 1/k < a < 1/2
+
+Performance TODO format performance guarantees
+
+\section{d-Drunken Cuckoo Caching}
+
+The parameter d becomes a parameter. Time is not sequential. We must now maintain a queue of the d most recent timestamps (including the current timestamp t). Locations with any timestamps other than the d most recent are considered available. When the number of items with timestamp t reaches an, we discard the oldest timestamp in the queue, and we let t = the timestamp with the fewest entries.
+
+Constraints: da < 1 < ka. Equivalently, 1/k < a < 1/d
+
+Performance TODO format performance guarantees
+
+\section{Fibonacci}
+
+\subsection{Version 0}
+
+\subsection{Version 1}
+
+\subsection{Version 2}
+
+\section{LCS}
+
+\section{Oblivious LCS}
+
+\section{KMP}
+
+\section{Arora}

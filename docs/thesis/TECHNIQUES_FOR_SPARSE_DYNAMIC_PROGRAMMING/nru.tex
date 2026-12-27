@@ -1,0 +1,36 @@
+
+\chapter{Not Recently Used (NRU)}
+
+
+\section{Absolute NRU}
+
+In this section we explain how to modify the algorithms from part A to evict an item that was not recently used, where recency is measured by number of operations since the item was used (call this the time-recency). An item’s timestamp must be updated whenever it is referenced.
+
+In order for NRI/NRU to work correctly it is necessary that each recent timestamp be assigned to n/k items. When an item in the table with timestamp i is referenced and its timestamp is updated, the number of items with timestamp i decreases to n/k-1. If i is one of the recent timestamps, we rectify this situation by choosing a pseudorandom item with a nonrecent timestamp and changing its timestamp to i.
+
+How to choose the pseudorandom item? Suppose that the item referenced has key x and it was hashed using hash function f_j into cuckoo hash table j, i.e., the item is in position f_j(x) in table j. Then we look in position f_j(x) in all of the tables except j for a cell that is currently available. If we find one, then we change its key to i. If we don’t find one then we look in position f_j(x)+1, and so on, as with linear probing. Note that the value of f_j(x) does not need to be recomputed.
+
+\section{Relative NRU}
+
+In part B, suppose hypothetically that a single item was referenced many times in a row. That would make all other items nonrecent and therefore fair game for eviction. In some situations we would prefer to preserve a number of most recent items regardless of how many operations occurred after they were referenced. We call this the item-recency.
+
+Suppose that we are preserving the d most recent timestamps. This is the most general case. If an item with one of the ceiling(d/2) most recent timestamps is referenced then we don’t update its timestamp. If an item with one of the other floor(d/2) of the d most recent timestamps is referenced, then we do update its timestamp. The resulting item-recency and time-recency are ½ of the recency obtained in part B.
+
+\section{Fibonacci}
+
+Discuss parameter choices for the entire set of experiments below.
+
+\subsection{Version 0}
+
+\subsection{Version 1}
+
+\subsection{Version 2}
+
+\section{LCS}
+
+\section{Oblivious LCS}
+
+\section{KMP}
+
+\section{Arora}
+

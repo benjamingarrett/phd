@@ -1,0 +1,100 @@
+
+\chapter{INTRODUCTION}
+
+\section{Dynamic Programming}
+
+Define dynamic programming and memoization.
+
+\section{Memoization}
+
+Provide some background about their importance.
+
+\section{Cache Replacement Policies}
+
+An abstract notion of a cache.
+
+\section{LRU}
+
+Survey some literature about LRU and approximations.
+
+\section{NRI/NRU}
+
+We present two new cache replacement policies, and their variants.
+
+\section{Traveling Salesman Problem (TSP)}
+
+\subsection{Variations of the TSP}
+
+The traveling salesman problem (TSP) is a famous and classic problem that has fascinated researchers for over a hundred and fifty years. It has generated enormous attention from algorithms experts seeking a testing ground for their optimization strategies. The TSP has been formulated in numerous ways, in various numbers of dimensions, and using different types of constraints. Some of the variants that have been formulated and studied include: MAX TSP, bottleneck TSP, TSP with multiple visits (TSPM), Messenger problem, Clustered TSP, Generalized TSP (GTSP), $m$-salesmen TSP, Time dependent TSP, Period TSP, Delivery man problem, Black and white TSP, Angle TSP, Film-copy Deliverer problem, Selective TSP, Resource constrained TSP, Serdyukov TSP, Ordered Cluster TSP, Precedence constrained TSP, k-Peripatetic Salesman Problem, Covering Salesman Problem, TSP with time windows, Moving target TSP, Remote TSP, Distances one and two, and asymmetrical distance matrices. There are many more. For a comprehensive treatment of some of the most important variations of the TSP, consult [Gut02] and [Law85].
+
+\subsection{Applications of the TSP}
+
+Although solving the TSP has considerable theoretical importance, this problem also has many concrete and practical applications. Apart from the obvious task of routing a salesman through a given number of cities covering the shortest distance, there are applications of the Traveling Salesman Problem to be found in biology, astronomy, health care, construction, industrial manufacturing, and the arts. Some of the applications of the TSP include: Machine Scheduling, Cellular Manufacturing, Arc Routing Problems, Frequency Assignment, Structuring of Matrices, Data analysis in psychology, X-Ray crystallography, Overhauling gas turbine engines, Warehouse order-picking problems, Wall paper cutting. See [Coo11] for a fascinating discussion of many of the most common applications of the TSP.
+
+\subsection{Defining the TSP}
+
+The Traveling Salesman Problem, in its simplest form, can be stated as follows: given $n$ nodes in some space having $k$ dimensions, determine a closed path of minimal cost that visits each node exactly once. Costs are typically given by some distance value $d_{(i,j)}$ for each pair $(i,j)$ of distinct nodes, hence the cost of the minimal length salesman tour would be the sum $\Sigma {d_{\sigma (k)}}$, of the distances along the tour. Since the distances are known, or at least are easy to determine, then solving the problem amounts to determining the function $\sigma : \{1..n\} \rightarrow \{1..n\}$ which gives the ordering of nodes to visit corresponding to such a path.
+
+The Metric TSP can be defined as follows. Given a graph with weights assigned to the edges, find a minimum weight tour that visits each vertex at least once. This is called metric TSP because it is equivalent to solving the original TSP (without revisiting vertices) on the “metric completion” of the graph. By metric completion, we mean that we put an edge between every pair of nodes in the graph with length equal to the length of the shortest path between them. The shortest path function on a connected graph forms a metric. A metric is an assignment of length to every pair of nodes, $u$, $v$, and $w$, such that $d(u,y) >= 0$, $d(u,v) = 0 iff u = v$, $d(u,v) = d(v,u)$, $d(u,v) <= d(u,w) + d(w,v)$.
+
+The Euclidean TSP is a special case of the Metric TSP and can be defined as follows. Given $n$ points in the $d$-dimensional Euclidean metric space (for some fixed $d$), find a minimum length tour that visits them all. The points are typically taken from $\Re^{2}$ and the metric used is typically the $l_{2}$ norm, although higher dimensions may be used (i.e. $\Re^{d}$ where $d > 2$) and other norms are possible (i.e. $l_{p}$ for other values of $p$).
+
+\subsection{Complexity of the TSP}
+
+Although it is simple to define, the Traveling Salesman Problem is considerably difficult to solve. Papadimitriou showed that exact optimization is NP-Hard [Pap77]. It has been shown that approximating the optimum within any constant factor is also NP-Hard [Sah76], [Vaz01]. Trevisan has shown that the Euclidean TSP becomes MAX-SNP-hard in $O(log n)$ dimensions [Tre97].
+
+\subsection{Heuristic Approaches to the TSP}
+
+There exist a number of solution heuristics for the TSP. Although, as opposed to algorithms, heuristics provide no guarantees on solution quality or run time bounds. Perhaps the simplest heuristic for finding a short tour of a set of points is through trial and error, i.e. generating some number of different tours, calculating the length of each, and keeping the shortest one found. However, since the space of possible tours grows as the factorial of the number of cities, any trial and error approach that stops after having considered a constant and fixed number of tour candidates will have progressively decreasing solution quality performance as the number of cities grows.
+
+For this reason heuristics for solving the TSP often perform what is known as hill-climbing, wherein the vast space of solutions is viewed as a landscape one can traverse via local search. One way to perform local search when solving the TSP is to perform $k$-opt moves. A $k$-opt move selects k edges in the candidate TSP tour and looks at all possible ways of reconnecting the vertices directly accessed by these edges that still results in a valid tour. If a shorter tour is formed by reconnecting these vertices differently, then this new tour becomes the current candidate tour, otherwise that given $k$-opt move leaves the candidate tour unchanged. This process of considering “neighboring tours” continues until some stopping criteria has been met, which is typically either a distance threshold, a predefined number of trials, or a predefined run time threshold.  There have been many strategies devised for solving the TSP that fall under the rubric of local search heuristics. For a good survey of some of the most popular probabilistic techniques see [Gre08], which include genetic algorithms, bio-inspired algorithms, Ant Colony Optimization (ACO), Evolutionary Computing, Particle Swarm Optimization (PSO), and Neural Networks. Dorigo gives an in depth survey and history of Ant Colony Optimization in [Dor04], and he places ACO in the context of other probabilistic approaches. An advantage to these techniques is that with the proper tuning of their algorithmic parameters, they are often able to solve many problem instances quickly. It remains challenging, however, to establish their algorithmic complexity and provide tight and consistent solution quality bounds, since they are sometimes subject to getting trapped in suboptimal minima.
+
+\subsection{Algorithmic Approaches to the TSP}
+
+In the category of algorithmic approaches to the TSP, the Nearest Neighbor algorithm is one of the simplest approaches. It starts at a given city and at every step adds the nearest city and grows the tour iteratively in this manner. The problem with this approach is that the final city is often very far from the original city. As a result this algorithm rarely finds a shortest-possible solution, and it is easy for an adversary to construct a TSP instance for which the nearest neighbor algorithm chooses a tour that is much longer than the optimal tour. The worst-case guarantee of nearest neighbor is $1 + log(n) / 2$ times the cost of an optimal tour for an $n$-city TSP.
+
+The Greedy Algorithm is similar to nearest neighbor, except that it grows separate subpaths by adding the shortest edge to one of the subpaths at every step. Like with nearest neighbor, one can begin with any city. Plus, the greedy algorithm does allow slight variations on how successive cities are chosen. However, the greedy algorithm does not produce very good solutions. Despite numerous attempts to improve its performance in handling certain particularly hard instances, the worst-case guarantee of this algorithm is $1 / 2 + log(n) / 2$ times the optimal tour length for instances that satisfy the triangle inequality. Thus, it is a slight improvement over nearest neighbor. 
+
+\textbf{[TODO explain difference between nearest neighbor and greedy better]}
+
+There are a variety of different insertion algorithms, i.e. algorithms that grow a tour by starting with a complete tour of just three points and adding points using some selection policy. Some popular selection policies are cheapest, nearest, farthest, and random. Using this mechanism the tour grows until it includes all of the instance points. Cheapest and nearest insertion have been shown to produce tours no worse than twice the length of optimal solutions when the triangle inequality holds.
+
+Another well-known algorithm for solving the TSP is to determine the minimum spanning tree (MST) of the instance points, then perform a depth-first-search traversal of the tree. This algorithm guarantees that the resulting tour is never longer than twice the length of the MST, and the length of the MST is always less than the length of the optimal tour.
+
+In addition to tour growing algorithms, there are also tour improvement algorithms. A notable family of such algorithms is due to Shen Lin \& Brian Kernighan [LK73], and it starts by selecting an initial tour, then it makes a number of adjustments, known as $k$-opt moves. A $k$-opt move considers $k$ edges at a time and, for a given set of $k$ edges determines the best way to connect the vertices. Using $k$-opt moves is the same technique for iteratively improving tours that was discussed above in the context of heuristic solution techniques, except that in this case all possible $k$-opt moves are attempted until no further improvements have been found. The Lin-Kernighan and the family of algorithms later developed due to Lin, Kernighan, & Helsgaun, all rely on a fundamental result, which is that an optimal tour will never cross itself [Flo56]. Implementations have been developed for $k = 2$ up to $k = 10$, and one of the most recent ones was able to solve a 24,978-city instance to optimality.
+
+Perhaps the most successful of all known implemented TSP solution methods, indeed the one adopted by the Concorde implementation (considered by many to be the current state-of-the-art of TSP solvers), is linear programming. To delve into the finer points of linear programming and how it has been leveraged to create efficient TSP solvers is beyond the scope of this document. There exists an enormous amount of research concerning these methods. For a good survey of the prominent LP methods, consult [Coo11].
+
+Finally, the algorithm with the best worst-case guarantee is due to Christofides, who designed an approximation algorithm that runs in polynomial time and for every instance of the metric TSP computes a tour of cost at most $3/2$ times the optimum [Chr76]. Christofides' algorithm solves the TSP by creating a minimum spanning tree of the input points. It then finds a perfect matching with minimum weight in the complete graph over the vertices that have odd degree. It combines the edges from the perfect matching with those of the minimum spanning tree to form a multigraph. It then forms an Eulerian circuit in that multigraph. Finally, the algorithm finds the salesman tour of the original points by skipping visited nodes in the Eulerian circuit.
+
+\subsection{Arora's PTAS}
+
+In this section we give a brief introduction to Arora's PTAS.
+
+\section{Other Optimization Problems Investigated}
+
+\subsection{Fibonacci}
+
+\subsection{Longest Common Subsequence}
+
+\subsection{Knuth Morris Pratt}
+
+
+
+\subsection{Sequence Alignment and Levenshtein Distance}
+
+Reason why we skipped Sequence alignment and edit distance.
+
+\section{Remaining Chapters}
+
+In the next chapter we develop some conventions and terminology that are useful for discussing the results of our cache replacement policy performance experiments. We also survey some background pertaining to characterizing approximation algorithms and present a unified approach to memoizing any recursive function.
+
+In chapter three we discuss our implementation of Arora's PTAS for the Euclidean TSP and present empirical results on its performance when memoized using an "unlimited" cache.
+
+In chapter four we cover several variations of recursive strategies to solving the above optimization problems, plus we present empirical results arising from an investigation of their performance using least recently used (LRU) caching. 
+
+In chapter five we present a novel cache replacement policy called Not Recently Inserted (NRI).
+
+In chapter six we extend on the ideas of NRI caching to develop the concept of Not Recently Used (NRU) caching.
+
+In chapter seven we draw some conclusions from the work conducted in this project plus suggest some future extensions to this research.

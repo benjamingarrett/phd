@@ -1,0 +1,15 @@
+\section{Scalability and Performance Tradeoffs}
+
+In the preceding sections we have reported confirming data about the performance guarantees the our three novel caching algorithms provide. In this section we consider some of the implications of the NRU parameters with regard to the load factor and freshness guarantees that are achievable as cache size grows. When originally devised, the NRU algorithm was meant to allocate a limited number of bits per item for the timestamp that is used for determining eligibility for eviction. In our implementation we use one sentinel value for the sake of distinguishing whether a table slot is empty or not. We allocate one byte per item for timestamp administration, so with one value unavailable due to the sentinel, we are left with 255 timestamp values. This maximum number of timestamps is in reality an arbitrary limit, but for the sake of limiting administrative overhead in our hash table implementation, we would like to gain as much as possible in the way of performance guarantees.
+
+Conjecture about limit of highest phi attainable for a given cache size.
+\begin{conj} \label{nru_scalability_01}
+The limit of highest phi attainable using one byte of memory for timestamps is less than 0.996.
+\end{conj}
+
+Conjecture about limit of alpha
+\begin{conj} \label{nru_scalability_02}
+The alpha corresponding to the best phi.
+\end{conj}
+
+High $\phi$ means that the minimum eviction age is close to the cache size itself. If high $\phi$ is desired, then necessarily high load factors arise as a consequence. 

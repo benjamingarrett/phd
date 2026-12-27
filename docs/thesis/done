@@ -2252,6 +2252,7 @@ cuckoo (k=4)
 How is CUCKOO_LOAD_FACTOR supposed to be set? <-- right now this is table_size = cuckoo_k * 2^k and choose k such that
 table_size >= original_size
 Make one test that checks what the table size should be then make all tests correspond
+
 Resolutions and goals for 2017
 1. Improve time management
 2. Take my shots early (on the squash court and in life)
@@ -2486,9 +2487,12 @@ probes_per_operation surpasses a threshold
 Add num points to batch results
 tsplib
 <-- remove unsolvable cases
+
+PERTURB
 perturb must ensure minimum distance at least eight and all data points
 aren't multiples of three
 <-- done
+
 Partitioning still has problems
 <-- Minimum integer distance must be at least eight, but for ali535 is as low as 1
 <-- Found bugs with getting min distance

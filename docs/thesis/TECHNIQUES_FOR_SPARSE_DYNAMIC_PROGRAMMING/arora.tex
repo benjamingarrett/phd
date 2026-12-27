@@ -1,0 +1,104 @@
+
+
+\chapter{IMPLEMENTING ARORA'S ALGORITHM}
+
+\section{High-level Description of Arora's PTAS}
+
+Arora's algorithm finds the shortest tour of a series of original data points by recursively partitioning the space of data points, thereby forming a tree of partitions. The solution is found using memoization to exhaustively search a problem space formed by restricting the salesman tour to cross partitions only at predefined points, called portal points. The input to SOLVE-ARORA is a sequence $P_{original}$ consisting of $n$ two-dimensional data points given by their coordinates. The output is a sequence, $T$, consisting of $n$ data point indices $t_{1}, t_{2}, ..., t_{n}$ which indicate the order to visit the original data points that results in a nearly optimal tour.
+
+\vspace{-0.2cm}%
+\alglanguage{pseudocode}
+\begin{algorithm}[h]
+\small
+\caption{SOLVE-ARORA}
+\label{Algorithm:solve_arora}
+\textbf{Input: $P_{original}=(p_{1}, p_{2}, ..., p_{n})$, $p_{i} in R^2$ of input data points} \\
+\textbf{Output: $T = (t_{1}, t_{2}, ..., t_{n})$, $t_{i} in N$ of original data point indices} \\
+\textbf{Input/Output Relation: $T$ is a nearly optimal tour through $P_{original}$ }
+\begin{algorithmic}[1]
+\Procedure{$\mathbf{SOLVE-ARORA}$}{$P_{original}$}
+  \State $P_{rounded} \leftarrow PERTURB-DATA-POINTS( P_{original} )$
+  \State $G \leftarrow PARTITION-INSTANCE( P_{rounded} )$
+  \State $G_{p} \leftarrow PORTALIZE( G )$
+  \State $S_{best} \leftarrow GET-BEST-DISTANCE( G_{p} )$
+  \State $T \leftarrow GET-BEST-TOUR( R_{p}, S_{best} )$
+  \State {\textbf{return $T$}}
+\EndProcedure
+\Statex
+\end{algorithmic}
+\vspace{-0.4cm}%
+\end{algorithm}
+
+The first step in Solve-Arora is to convert the data points so they lie on a grid of even values and have integral values. This step returns a new set $P_{rounded}$ of converted data points. Input points are converted and rounded to have integral, even values, where the minimum distance between any two nodes is eight. The effect of this transformation of data points was shown in [Aro98] to introduce a degree of error into the final solution that is bounded by a constant additive. Since carrying out this step requires that only one pass be made over the data points, this portion of the algorithm can be completed in $O(n)$ time.
+
+The second step consists of partitioning the entire space of data points and placing them into a binary tree structure. The Partition-Instance function returns a tree, $G = (V, E)$, of partitions, where each vertex V is a bounding box and each vertex has two edges pointing to left and right child partitions. Partitioning is discussed in greater depth in later chapters, however in terms of run time characterizations, we note that some partitioning policies may result in empty leaf partitions, i.e., partitions containing no data points. If this happened at every leaf node, then there could be a maximum of 2n leaves, resulting in $2(2n) - 1 = 4n - 1$ total partitions. Since each partition takes a constant amount of time to create, this portion of the algorithm can be completed in $O(n)$ time.
+
+The third step takes as input the tree of partitions, $G$, and returns tree $G_{p}$ having $m$ portal points placed along the borders of each partition. The number of portal points placed has an impact over the error introduced by having tour deviate to pass through them. The fewer portal points are used, the greater the chance that the tour may be an optimal tour due to this error. However, the more portal points are used, the longer the algorithm will take to terminate, because it must consider every combination of portal points as it searches for a shortest tour. Typically some fixed number of portals is placed along the partition borders. Since the number of partitions is always less than $4n$ and it takes constant time to place portal points along the partition edge, then this portion of the algorithm takes $O(n)$ time.
+
+The fourth step takes as input the portalized partition tree $G_{p}$ and returns a sequence $S_{best}$ consisting of $k$ indices, $s_{1}, s_{2}, ..., s_{k}$ which indicate the top level portal points that are used to form the shortest tour. In our implementation $k in {2,4}$ but it can be any even number, since it indicates which top level portals the best tour enters and leaves. The objective of this step is to find the distance of the shortest portal respecting salesman tour, i.e., the tour of all data points that passes through portal points as it crosses partition boundaries. Knowing the distance is not what the final step needs in order to find actual shortest salesman tour. Instead, knowing which top level portal points lead to the best portal respecting tour allows the final step to consult the memoization table and reconstruct the sequence of subproblems that find the shortest tour. In terms of run time this step requires reaching leaf nodes from the root of the tree. There are $O(n)$ leaves. Reaching a leaf node requires $log(n)$ steps, which is the height of a binary tree having $n$ leaves. Solving the base case at the leaf level takes constant time. At each node in the tree there are $c = 1/epsilon$ subproblems, and this constant depends on how many portal points are at each node. Therefore, this step of the algorithm takes $O(n(log n)^{c}) = O(n(log n)^{1/epsilon})$ steps to complete. [TODO The derivation of runtime and memory performance of my implementation of Arora’s algorithm deserves its own section.]
+
+The sequence $S_{best}$, together with a memoization table that will have been filled in, is used by the final step, GET-BEST-TOUR, to generate the indices of the shortest tour. Since the costs associated with each subproblem are already known and stored in the memoization table, each node is visited once and constant time is spent at each. There are $O(n)$ nodes, so it takes $O(n)$ steps to complete this portion of the algorithm.
+
+\subsection{Partitioning the Data Space}
+
+After all data points have been converted, the entire space is partitioned recursively to form a tree of nested partitions. In [Aro98] Arora discusses partitioning the space into a quad tree by dividing every bounding box into four subdivisions. Arora refines this approach and discusses slicing every bounding box in two to form a binary tree. We opted to partition bounding boxes into two child partitions, in order to simplify the implementation details.
+
+TODO insert figure partitioning a TSP problem instance
+
+As child partitions are formed from parent partitions, the number of data points contained in them decreases until the partitions at the lowest level of the tree contain either zero or one data point. The binary tree formed by this partitioning process allows for the problem to be solved recursively by a divide-and-conquer approach. The initial bisecting line may be placed either horizontally or vertically and it may be placed at any point within the bounding box of all data points. Figure 3.1 shows an example of a TSP instance that has been partitioned using a simple policy, namely to cut every partition in half along its longer side. Note that this partitioning policy results in some partitions containing no data points, although this does not prevent the algorithm from solving the instance.
+
+\subsection{Placing Portal Points}
+
+After the space is partitioned, we place portal points along the partition edges. The purpose of these portal points is that as we consider various tours of the data points, we constrain the tour to pass through the portal points that have been placed along the edges of the partitions. We define a salesman path to be a sequence of path points, with perturbed data points and portal points occurring in alternating order. Instead of directly finding the shortest tour of the original data points, the algorithm finds a salesman path of minimal length. Having found the shortest salesman path, a tour can be formed by removing the portal points. Figure 3.2 shows our example problem instance with two portals placed along each partition border. We note that certain partitions have more than two portal points placed along a given edge, and this is because those partitions border more than one partition along that edge.
+
+TODO insert figure Setting Portal Points along Partition Borders
+
+\subsection{Finding the Length of the Shortest Salesman Path}
+
+The algorithm that finds the length of the shortest salesman path, Get-Best, is the part of the solver where most of the work is done. It recursively solves subproblems that are defined in terms of the portal points placed along the edges of the partition in question. For a given partition, for a given subset of the portals associated with that partition, and for a given order of those portal points, referred to below as pairings, the algorithm determines the length of the shortest salesman path segment set that utilizes the given portal points. We refer to the subset of portal points as pairings because their order matters. The number of portal points given by pairings is always even, because they are considered to be entry and exit points to the partition.
+
+\vspace{-0.2cm}%
+\alglanguage{pseudocode}
+\begin{algorithm}[h]
+\small
+\caption{GET-BEST}
+\label{Algorithm:get_best}
+\textbf{Input: partition, pairings} \\
+\textbf{Output: distance} \\
+\textbf{Input/Output Relation: distance is the length of the segment set corresponding to the shortest tour passing through this partition and utilizing these pairings. }
+\begin{algorithmic}[1]
+\Procedure{$\mathbf{GET-BEST}$}{$partition, pairings$}
+  \If {$partition$ is a leaf node}
+    \State \textbf{return LEAF-COST( $partition$, $pairings$ ) }
+  \Else
+    \State for each valid parent-child mapping $m_{i} in PSI$
+    \State for each combination of sibling portals $c_{j}$
+    \State $(left pairings, right pairings) \leftarrow GET-CHILD-INDICES(pairings, m_{i}, c_{j})$
+    \State $cost_{i,j} \leftarrow GET-BEST( left child partition, left pairings ) + GET_BEST( right child partition, right pairings )$
+    \State \textbf{return $min(cost_{i,j})$}
+  \EndIf
+\EndProcedure
+\Statex
+\end{algorithmic}
+\vspace{-0.4cm}%
+\end{algorithm}
+
+\subsection{Solving the Base Case - Leaf Partitions}
+
+If the partition is a leaf, then determining the minimum cost is straightforward, although there are several cases to consider, based on how many pairings are given and whether the leaf contains a data point. If there is only one pairing, i.e. two portal points chosen, $p_{1}$ and $p_{2}$, and one data point $p_{d}$, Leaf-Cost returns the sum of their distances, namely $d(p_{1}, p_{d}) + d(p_{d}, p_{2})$ . If there is more than one pairing, then one must consider all of the possible ways of connecting the portals of those pairings with the data point, and the number of possible cases to consider is proportional to the number of pairings given.
+
+In the case of two pairings and one data point, there are two cases to consider. To illustrate this, let the pairings be $(p_{1}, p_{2})$ and $(p_{3}, p_{4})$ , and let the data be $p_{d}$. Then, Leaf_Cost returns $min(d_{1}, d_{2})$ where $d_{1} = d(p_{1}, p_{d}) + d(p_{d}, p_{2}) + d(p_{3}, p_{4})$ and $d_{2} = d(p_{1}, p_{2}) + d(p_{3}, p_{d}) + d(p_{d}, p_{4})$. Likewise, three pairings necessitate a three-way comparison, and LEAF-COST returns $min(d_{1}, d_{2}, d_{3})$ where $d_{1} = d(p_{1}, p_{d}) + d(p_{d}, p_{2}) + d(p_{3}, p_{4}) + d(p_{5}, p_{6})$, $d_{2} = d(p_{1}, p_{2}) + d(p_{2}, p_{d}) + d(p_{d}, p_{3}) + d(p_{4}, p_{5})$, $d_{3} = d(p_{1}, p_{2}) + d(p_{3}, p_{4}) + d(p_{5}, p_{d}) + d(p_{d}, p_{6})$.
+
+The four-pairing case follows the same pattern, namely LEAF-COST returns $min(d_{1}, d_{2}, d_{3})$ where $d_{1} = d(p_{1}, p_{d}) + d(p_{d}, p_{2}) + d(p_{3}, p_{4}) + d(p_{5}, p_{6}) + d(p_{7}, p_{8})$, $d_{2} = d(p_{1}, p_{2}) + d(p_{3}, p_{d}) + d(p_{d}, p_{4}) + d(p_{5}, p_{6}) + d(p_{7}, p_{8})$, $d_{3} = d(p_{1}, p_{2}) + d(p_{3}, p_{4}) + d(p_{5}, p_{d}) + d(p_{d}, p_{6}) + d(p_{7}, p_{8})$, $d_{4} = d(p_{1}, p_{2}) + d(p_{3}, p_{4}) + d(p_{5}, p_{6}) + d(p_{7}, p_{d}) + d(p_{d}, p_{8})$.
+
+Note that when the base case involves a partition that does not contain a data point, no comparisons need be made. In this case, LEAF-COST returns $d(p_{1}, p_{2})$, $d(p_{1}, p_{2}) + d(p_{3}, p_{4})$, $d(p_{1}, p_{2}) + d(p_{3}, p_{4}) + d(p_{5}, p_{6})$ and $d(p_{1}, p_{2}) + d(p_{3}, p_{4}) + d(p_{5}, p_{6}) + d(p_{7}, p_{8})$ for the one-pairing, two-pairing, three-pairing, and four-pairing cases respectively.
+
+\subsection{Solving non-base cases}
+
+In algorithm GET-BEST above, when the subproblem involves a partition that is not a leaf partition, then two recursive subproblems are generated, because as previously mentioned, we divide every partition into two child partitions. A subproblem is identified by pairings of portal points at which the candidate tour segment enters and leaves the partition in question. We can represent the parent pairings as $P_{parent} = (p_{1,1}, p_{1,2}, p_{2,1}, p_{2,2}, ..., p_{k,1}, p_{k,2})$, $k in {1,2,3,4}$, $p_{i,j} in N$. Each $p_{i,j}$ is simply an index indicating a portal point within the partition. The values of $k$ are constrained as indicated above because we limit the number of times the tour can cross any partition side to two crossings. This limits the possible number of pairings of a subproblem to four pairings.
+
+\section{Performance with unlimited cache}
+
+The strategy is to measure critical cache size and/or run times and attempt a conjecture of the run time complexity based on the growth observed.
+
+

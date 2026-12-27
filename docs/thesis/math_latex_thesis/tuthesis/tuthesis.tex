@@ -1,0 +1,79 @@
+\documentclass[12pt]{tuthesis}
+\def\dsp{\def\baselinestretch{2.0}\large\normalsize}
+%If you want double-spacing, uncomment this line
+%\dsp 
+%
+%Read the READIT file!!!!
+%
+\usepackage{amsmath}
+\usepackage{amscd}
+\setlength{\oddsidemargin}{.75in}
+\setlength{\evensidemargin}{.75in}
+\setlength{\textwidth}{5.5in}
+
+\begin{document}
+
+%% Declarations for Front Matter
+
+\title{THE ELEMENTS OF DISSERTATION}
+\author{Perry H. Disdainful}
+\degreeyear{January, 2000}
+\degree{DOCTOR OF PHILOSOPHY}
+\chair{Professor Ignatius Arrogant}
+\field{MATHEMATICS}
+\campus{}
+\maketitle
+
+\begin{frontmatter}
+
+\copyrightpage
+
+
+\begin{abstract}
+
+Theses have elements.  Isn't that nice?
+
+\end{abstract}
+
+\begin{acknowledgements}
+I want to ``thank'' my committee, without whose ridiculous demands, I
+would have graduated so, so, very much faster.
+\end{acknowledgements}
+
+\begin{dedication}\Large
+To myself,\\\vspace{12pt}
+Perry H. Disdainful,\\\vspace{12pt}
+the only person worthy of my company.
+\end{dedication}
+
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\end{frontmatter}
+
+\newtheorem{notation}{Notation}[chapter]
+\newtheorem{rem}{Remark}[chapter]
+\newtheorem{lem}{Lemma}[chapter]
+\newtheorem{cor}{Corollary}[chapter]
+\newtheorem{tem}{Theorem}[chapter]
+\newtheorem{prop}{Proposition}[chapter]
+\newtheorem{example}{Example}[chapter]
+\newtheorem{def1}{Definition}[chapter]
+
+\include{intro}
+\include{cube}
+\include{tables}
+\include{figures}
+
+%\nocite{*}
+\bibliographystyle{plain}
+\bibliography{tuthesis}
+
+%\appendix
+%\chapter{Some Ancillary Stuff}
+%Ancillary material should be put in appendices, which appear after the
+%bibliography. 
+
+\end{document}

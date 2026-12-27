@@ -1,0 +1,139 @@
+Algorithm \ref{alg:lcs1} shows the first way of executing the recursive calls.
+
+%\vspace{-0.2cm}%
+\alglanguage{pseudocode}
+\begin{algorithm}[h]
+\small
+\caption{LCS Cost Version 1}
+\label{alg:lcs1}
+\textbf{Input:} $X=(x_{1}x_{2}...x_{m})$, $Y=(y_{1}y_{2}...y_{n})$ \\
+\textbf{Output:} the length of the longest subsequence common to $X$ and $Y$
+\begin{algorithmic}
+\Procedure{$\mathbf{LCS1}$}{$i$, $j$}
+  \If {$i < 0$ or $j < 0$}
+    \State {\textbf{error()}}
+  \EndIf
+  \If {$X_{i}$ = $Y_{j}$}
+    \State {\textbf{return $LCS_{1}(i-1, j-1)$}}
+  \Else
+    \State $c1 \leftarrow LCS_{1}(i, j-1)$
+    \State $c2 \leftarrow LCS_{1}(i-1, j)$
+    \State {\textbf{return $max(c_{1}, c_{2})$}}
+  \EndIf
+\EndProcedure
+\Statex
+\end{algorithmic}
+\vspace{-0.4cm}%
+\end{algorithm}
+
+\noindent In the above listing we present the classic version of the dynamic programming solution.
+
+
+\section{Traceback Function}
+
+The LCS traceback function consists of finding a subsequence common to $X$ and $Y$ having length equal to that determined by the LCS cost function. Given two sequences the longest subsequence common to both is not necessarily unique, therefore the LCS traceback function outputs one possible subsequence of which there could be exponentially many. 
+
+\vspace{-0.2cm}%
+\alglanguage{pseudocode}
+\begin{algorithm}[h]
+\small
+\caption{LCS Traceback}
+\label{alg:lcs_traceback}
+\textbf{Input: $X=(x_{1}x_{2}...x_{m})$, $Y=(y_{1}y_{2}...y_{n})$} \\
+\textbf{Output:} a subsequence common to $X$ and $Y$ having maximal length
+\begin{algorithmic}[1]
+\Procedure{$\mathbf{LCS-TRACEBACK}$}{$X$, $Y$}
+  \State $i \leftarrow length(X) - 1$
+  \State $j \leftarrow length(Y) - 1$
+  \State $S \leftarrow \emptyset$
+  \While { $i >= 0$ \mathbf{and} $j >= 0$ }
+    \If {$X_{i} == Y_{j}$}
+      \State append $X_{i}$ to $S$
+    \ElsIf {$LCS(i-1, j) > LCS(i, j-1)$}
+      \State $i \leftarrow i + 1$
+    \Else
+      \State $j \leftarrow j + 1$
+    \EndIf
+  \EndWhile
+  \State \textbf{return $S$}
+\EndProcedure
+\Statex
+\end{algorithmic}
+\vspace{-0.4cm}%
+\end{algorithm}
+
+
+
+
+
+\section{Unintegrated}
+
+
+
+\subsubsection{Non-oblivious LCS}
+
+
+
+\vspace{-0.2cm}%
+\alglanguage{pseudocode}
+\begin{algorithm}[h]
+\small
+\caption{LCS Version 2}
+\label{alg:lcs2}
+\textbf{Input: $X=(x_{1}x_{2}...x_{m})$, $Y=(y_{1}y_{2}...y_{n})$} \\
+\textbf{Output:} the length of the longest subsequence common to $X$ and $Y$
+\begin{algorithmic}[1]
+\Procedure{$\mathbf{LCS_{2}}$}{$i$, $j$}
+  \If {$i < 0$ or $j < 0$}
+    \State \textbf{error()}
+  \EndIf
+  \If {$X_{i}$ == $Y_{j}$}
+    \State \textbf{return $LCS_{2}(i-1, j-1)$}
+  \Else
+    \State $c2 \leftarrow LCS_{2}(i-1, j)$
+    \State $c1 \leftarrow LCS_{2}(i, j-1)$
+    \State \textbf{return $max(c_{1}, c_{2})$}
+  \EndIf
+\EndProcedure
+\Statex
+\end{algorithmic}
+\vspace{-0.4cm}%
+\end{algorithm}
+
+\subsubsection{Oblivious Longest Common Subsequence}
+
+\vspace{-0.2cm}%
+\alglanguage{pseudocode}
+\begin{algorithm}[h]
+\small
+\caption{OLCS Version 1}
+\label{alg:olcs1}
+\textbf{Input: $X=(x_{1}x_{2}...x_{m})$, $Y=(y_{1}y_{2}...y_{n})$} \\
+\textbf{Output:} the length of the longest subsequence common to $X$ and $Y$
+\begin{algorithmic}[1]
+\Procedure{$\mathbf{OLCS_{1}}$}{$i$, $j$}
+  \If {$i < 0$ or $j < 0$}
+    \State \textbf{error()}
+  \EndIf
+  \State $cost \leftarrow 1$
+  \If {$X_{i}$ == $Y_{j}$}
+    \State \textbf{return $0$}
+  \Else
+    \State $c1 \leftarrow OLCS_{1}(i, j-1)$
+    \State $c2 \leftarrow OLCS_{1}(i-1, j)$
+    \State $c3 \leftarrow OLCS_{1}(i-1, j-1) + cost$
+    \State \textbf{return $max(c_{1}, c_{2}, c_{3})$}
+  \EndIf
+\EndProcedure
+\Statex
+\end{algorithmic}
+\vspace{-0.4cm}%
+\end{algorithm}
+
+\subsection{Sequence Alignment and Levenshtein Distance}
+
+Reason why we skipped Sequence alignment and edit distance, because they have the same access pattern as OLCS..
+
+Edit distance, Needleman-Wunsch sequence alignment, and OLCS all have the same access patterns
+
+

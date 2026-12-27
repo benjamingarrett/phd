@@ -1,0 +1,433 @@
+
+\chapter{LRU}
+
+\section{Implementation Considerations}
+
+A variety of approaches exist for implementing LRU cache replacement, some of which maintain an additional priority queue alongside the hashtable, thereby requiring twice the memory. Other approaches involve keeping only one copy of the data but incur a runtime slow down proportional to the logarithm of the cache size. We opted for the former approach, as it trades memory for runtime performance. 
+
+\section{Fibonacci}
+
+We consider several variants on the classical formulation of the Fibonacci algorithm, which make two recursive calls at every level of recursion. 
+
+\subsection{Version 0}
+
+The first version, Fibonacci Version 0A, handles the larger subproblem first. The second version, Fibonacci Version 0B, handles the smaller supproblem first. The third version, Fibonacci Version 0C, handles the larger subproblem first depending on the parity of $n$.
+
+\vspace{-0.2cm}%
+\alglanguage{pseudocode}
+\begin{algorithm}[h]
+\small
+\caption{Fibonacci Version 0A}
+\label{Algorithm:fib0a}
+\textbf{Input: $n$, a positive integer} \\
+\textbf{Output: the $n^{th}$ Fibonacci number} 
+\begin{algorithmic}[1]
+\Procedure{$\mathbf{F_{0A}}$}{$n$}
+  \If {$n < 0$}
+    \State \textbf{error()}
+  \EndIf
+  \If {$n == 0$}
+    \State \textbf{return 0}
+  \EndIf
+  \If {$n == 1$}
+    \State \textbf{return 1}
+  \EndIf
+  \State \textbf{return $F_{0A}(n-1) + F_{0A}(n-2)$}
+\EndProcedure
+\Statex
+\end{algorithmic}
+\vspace{-0.4cm}%
+\end{algorithm}
+
+\begin{obs}
+When $C > 2$, for all positive $n$, $M_{LRU}(F_{0A}(n)) = n+1$. It follows that, $\hat{C}_{LRU}(F_{0A}) = 3$.
+\end{obs}
+
+\begin{obs}
+When $C = 2$, for $n > 3$, $M_{LRU}(F_{0A}(n)) = M_{LRU}(F_{0A}(n-1)) + M_{LRU}(F_{0A}(n-4)) + 2$, with initial conditions $M_{LRU}(F_{0A}(1)) = 1$, $M_{LRU}(F_{0A}(2)) = 3$, $M_{LRU}(F_{0A}(3)) = 5$, $M_{LRU}(F_{0A}(4)) = 8$.
+\end{obs}
+
+\begin{conj}
+When $C = 2$, for $n > 1$, $M_{LRU}(F_{0A}(n)) = round(2.63 * 1.38n - 2)$.
+\end{conj}
+
+The above expression was obtained by evaluating the Wolfram Language expression N[RSolve[{f[n]==2+f[-1+n] + f[-4+n],f[1]==1, f[2] == 3, f[3] == 5, f[4] == 8},{f[n]},n],50] at {\bf www.wolframcloud.com} and taking the largest summand of the returned result.
+
+
+INSERT GRAPH FOR THIS CURVE FIT.
+
+\begin{obs}
+When $C < 2$, for all positive $n$, $M(F_{0A}(n)) = 2F(n+1) - 1$.
+\end{obs}
+
+\vspace{-0.2cm}%
+\alglanguage{pseudocode}
+\begin{algorithm}[h]
+\small
+\caption{Fibonacci Version 0B}
+\label{Algorithm:fib0b}
+\textbf{Input: $n$, a positive integer} \\
+\textbf{Output: the $n^{th}$ Fibonacci number} 
+\begin{algorithmic}[1]
+\Procedure{$\mathbf{F_{0B}}$}{$n$}
+  \If {$n < 0$}
+    \State \textbf{error()}
+  \EndIf
+  \If {$n$ == 0}
+    \State \textbf{return 0}
+  \EndIf
+  \If {$n$ == 1}
+    \State \textbf{return 1}
+  \EndIf
+  \State \textbf{return $F_{0B}(n-2) + F_{0B}(n-1)$}
+\EndProcedure
+\Statex
+\end{algorithmic}
+\vspace{-0.4cm}%
+\end{algorithm}
+
+\begin{obs}
+When $C > 1$, for all positive $n$, $M_{LRU}(F_{0B}(n)) = n + 1$.
+\end{obs}
+
+\begin{obs}
+When $C < 2$, for all positive $n$, $M(F_{0B}(n)) = 2F(n+1)-1$.
+\end{obs}
+
+\begin{obs}
+When $C > 1$, for all positive $n$, $M_{LRU}(F_{0C}(n)) = n + 1$.
+\end{obs}
+
+\begin{obs}
+When $C < 2$, when $n > 3$, $M(F_{0C}(n)) = M(F_{0C}(n-1))+1$ if $n$ is even. When $n$ is odd, $M(F_{0C}(n)) = 2M(F_{0C}(n-1))$, with initial cases $M(F_{0C}(1)) = 1$, $M(F_{0C}(2)) = 3$, $M(F_{0C}(3)) = 5$. 
+When $n$ is even, $M(F_{0C}(n)) = M(F_{0C}(n-1)) + 1 = 2M(n-2)+1$.
+When $n$ is odd, $M(n) = 2M(n-1) = 2M(n-2)+2$.
+\end{obs}
+
+\begin{conj}
+When $C < 2$, for all positive $n$, $M(F_{0C}(n)) = (7/4)^{\sqrt{2}(n + 1)}$.
+\end{conj}
+
+\vspace{-0.2cm}%
+\alglanguage{pseudocode}
+\begin{algorithm}[h]
+\small
+\caption{Fibonacci Version 0C}
+\label{Algorithm:fib0c}
+\textbf{Input: $n$, a positive integer} \\
+\textbf{Output: the $n^{th}$ Fibonacci number} 
+\begin{algorithmic}[1]
+\Procedure{$\mathbf{F_{0C}}$}{$n$}
+  \If {$n < 0$}
+    \State \textbf{error()}
+  \EndIf
+  \If {$n$ == 0}
+    \State \textbf{return 0}
+  \EndIf
+  \If {$n$ == 1}
+    \State \textbf{return 1}
+  \EndIf
+  \If {$n$ is odd}
+    \State \textbf{return F_{0C}(n-1) + F_{0C}(n-2)}
+  \Else
+    \State \textbf{return F_{0C}(n-2) + F_{0C}(n-1)}
+  \EndIf
+\EndProcedure
+\Statex
+\end{algorithmic}
+\vspace{-0.4cm}%
+\end{algorithm}
+
+\subsection{Version 1}
+
+In this series of versions of the Fibonacci, we make repeated calls.
+
+\vspace{-0.2cm}%
+\alglanguage{pseudocode}
+\begin{algorithm}[h]
+\small
+\caption{Fibonacci Version 1A}
+\label{Algorithm:fib1a}
+\textbf{Input: $n$, a positive integer} \\
+\textbf{Output: the $n^{th}$ Fibonacci number} 
+\begin{algorithmic}[1]
+\Procedure{$\mathbf{F_{1A}}$}{$n$}
+  \If {$n < 0$}
+    \State \textbf{error()}
+  \EndIf
+  \If {$n$ == 0}
+    \State \textbf{return 0}
+  \EndIf
+  \If {$n$ == 1 or $n$ == 2}
+    \State \textbf{return 1}
+  \EndIf
+  \State $k \leftarrow \lfloor n / 2 \rfloor$
+  \State $f_1 \leftarrow F_{1A}(k+1)$
+  \State $f_2 \leftarrow F_{1A}(k-1)$  
+  \If {$n$ is even}
+    \State \textbf{return $(f_1+f_2) * (f_1-f_2)$}
+  \Else
+    \State \textbf{return $(f_1+f_2) * f_1 - (-1)^{k}$}
+  \EndIf
+\EndProcedure
+\Statex
+\end{algorithmic}
+\vspace{-0.4cm}%
+\end{algorithm}
+
+\begin{conj}
+When $C = 1$, for all positive $n$, $M(F_{1A}(n))$ is between $0.5n$ and $1.3n$.
+\end{conj}
+
+Repeating recursive calls does not improve the cache miss performance. (1AR, 1AR3CALLS, 1AR4CALLS)
+
+TODO what about changing the order of calls?
+
+1a vs 1b vs 1c vs 1d have different lru performance 
+
+TODO add graph
+
+TODO Need to find min in latex
+
+\subsection{Version 2}
+
+\begin{conj}
+When $C > 4$, for all positive $n$, $M_{LRU}(F_{2A}(n)) = 2 \lfloor log_{2}(n) \rfloor + 1$.
+\end{conj}
+
+\begin{conj}
+When $C > 3$, for all positive $n$, $M_{LRU}(F_{2AR}(n)) = 2 \lfloor log_{2}(n) \rfloor + 1$.
+\end{conj}
+
+\vspace{-0.2cm}%
+\alglanguage{pseudocode}
+\begin{algorithm}[h]
+\small
+\caption{Fibonacci Version 2A}
+\label{Algorithm:fib2a}
+\textbf{Input: $n$, a positive integer} \\
+\textbf{Output: the $n^{th}$ Fibonacci number} 
+\begin{algorithmic}[1]
+\Procedure{$\mathbf{F_{2A}}$}{$n$}
+  \If {$n < 0$}
+    \State \textbf{error()}
+  \EndIf
+  \If {$n$ == 0}
+    \State \textbf{return 0}
+  \EndIf
+  \If {$n$ == 1}
+    \State \textbf{return 1}
+  \EndIf
+  \State $k \leftarrow \lfloor n / 2 \rfloor$
+  \If {$n$ is even}
+    \If {$k$ is even}
+      \State $f_1 \leftarrow F_{2A}(k)$
+      \State $f_2 \leftarrow F_{2A}(k+1)$  
+      \State \textbf{return $f_1 * (2 * f_2 - f_1)$}
+    \Else
+      \State $f_3 \leftarrow F_{2A}(k)$
+      \State $f_4 \leftarrow F_{2A}(k-1)$
+      \State \textbf{return $f_3 * (f_3 + 2 * f_4)$}
+    \EndIf
+  \Else
+    \If {$k$ is even}
+      \State $f_5 \leftarrow F_{2A}(k+1)$
+      \State $f_6 \leftarrow F_{2A}(k)$
+      \State \textbf{return $f_5 * (2 * f_5 - f_6) - (-1)^{k}$}
+    \Else
+      \State $f_7 \leftarrow F_{2A}(k)$
+      \State $f_8 \leftarrow F_{2A}(k-1)$
+      \State \textbf{return ($f_7 + f_8) * (f_7 + 2 * f_8) - (-1)^{k}$}
+    \EndIf
+  \EndIf
+\EndProcedure
+\Statex
+\end{algorithmic}
+\vspace{-0.4cm}%
+\end{algorithm}
+
+\vspace{-0.2cm}%
+\alglanguage{pseudocode}
+\begin{algorithm}[h]
+\small
+\caption{Fibonacci Version 2AR}
+\label{Algorithm:fib2ar}
+\textbf{Input: $n$, a positive integer} \\
+\textbf{Output: the $n^{th}$ Fibonacci number} 
+\begin{algorithmic}[1]
+\Procedure{$\mathbf{F_{2AR}}$}{$n$}
+  \If {$n < 0$}
+    \State \textbf{error()}
+  \EndIf
+  \If {$n$ == 0}
+    \State \textbf{return 0}
+  \EndIf
+  \If {$n$ == 1}
+    \State \textbf{return 1}
+  \EndIf
+  \State $k \leftarrow \lfloor n / 2 \rfloor$
+  \If {$n$ is even}
+    \If {$k$ is even}
+      \State $f_1 \leftarrow F_{2AR}(k)$
+      \State $f_2 \leftarrow F_{2AR}(k+1)$
+      \State $f_1 \leftarrow F_{2AR}(k)$
+      \State \textbf{return $f_1 * (2 * f_2 - f_1)$}
+    \Else
+      \State $f_3 \leftarrow F_{2AR}(k)$
+      \State $f_4 \leftarrow F_{2AR}(k-1)$
+      \State $f_3 \leftarrow F_{2AR}(k)$
+      \State \textbf{return $f_3 * (f_3 + 2 * f_4)$}
+    \EndIf
+  \Else
+    \If {$k$ is even}
+      \State $f_5 \leftarrow F_{2AR}(k+1)$
+      \State $f_6 \leftarrow F_{2AR}(k)$
+      \State $f_5 \leftarrow F_{2AR}(k+1)$
+      \State \textbf{return $f_5 * (2 * f_5 - f_6) - (-1)^{k}$}
+    \Else
+      \State $f_7 \leftarrow F_{2AR}(k)$
+      \State $f_8 \leftarrow F_{2AR}(k-1)$
+      \State $f_7 \leftarrow F_{2AR}(k)$
+      \State $f_8 \leftarrow F_{2AR}(k-1)$
+      \State \textbf{return ($f_7 + f_8) * (f_7 + 2 * f_8) - (-1)^{k}$}
+    \EndIf
+  \EndIf
+\EndProcedure
+\Statex
+\end{algorithmic}
+\vspace{-0.4cm}%
+\end{algorithm}
+
+
+
+
+
+\section{Longest Common Subsequence}
+
+\subsection{Non-oblivious LCS}
+
+\vspace{-0.2cm}%
+\alglanguage{pseudocode}
+\begin{algorithm}[h]
+\small
+\caption{LCS Version 1}
+\label{Algorithm:lcs1}
+\textbf{Input: $X=(x_{1}x_{2}...x_{m})$, $Y=(y_{1}y_{2}...y_{n})$} \\
+\textbf{Output:} the length of the longest subsequence common to $X$ and $Y$
+\begin{algorithmic}[1]
+\Procedure{$\mathbf{LCS_{1}}$}{$i$, $j$}
+  \If {$i < 0$ or $j < 0$}
+    \State \textbf{error()}
+  \EndIf
+  \If {$X_{i}$ == $Y_{j}$}
+    \State \textbf{return $LCS_{1}(i-1, j-1)$}
+  \Else
+    \State $c1 \leftarrow LCS_{1}(i, j-1)$
+    \State $c2 \leftarrow LCS_{1}(i-1, j)$
+    \State \textbf{return $max(c_{1}, c_{2})$}
+  \EndIf
+\EndProcedure
+\Statex
+\end{algorithmic}
+\vspace{-0.4cm}%
+\end{algorithm}
+
+\vspace{-0.2cm}%
+\alglanguage{pseudocode}
+\begin{algorithm}[h]
+\small
+\caption{LCS Version 2}
+\label{Algorithm:lcs2}
+\textbf{Input: $X=(x_{1}x_{2}...x_{m})$, $Y=(y_{1}y_{2}...y_{n})$} \\
+\textbf{Output:} the length of the longest subsequence common to $X$ and $Y$
+\begin{algorithmic}[1]
+\Procedure{$\mathbf{LCS_{2}}$}{$i$, $j$}
+  \If {$i < 0$ or $j < 0$}
+    \State \textbf{error()}
+  \EndIf
+  \If {$X_{i}$ == $Y_{j}$}
+    \State \textbf{return $LCS_{2}(i-1, j-1)$}
+  \Else
+    \State $c2 \leftarrow LCS_{2}(i-1, j)$
+    \State $c1 \leftarrow LCS_{2}(i, j-1)$
+    \State \textbf{return $max(c_{1}, c_{2})$}
+  \EndIf
+\EndProcedure
+\Statex
+\end{algorithmic}
+\vspace{-0.4cm}%
+\end{algorithm}
+
+\subsection{Oblivious Longest Common Subsequence}
+
+\vspace{-0.2cm}%
+\alglanguage{pseudocode}
+\begin{algorithm}[h]
+\small
+\caption{OLCS Version 1}
+\label{Algorithm:olcs1}
+\textbf{Input: $X=(x_{1}x_{2}...x_{m})$, $Y=(y_{1}y_{2}...y_{n})$} \\
+\textbf{Output:} the length of the longest subsequence common to $X$ and $Y$
+\begin{algorithmic}[1]
+\Procedure{$\mathbf{OLCS_{1}}$}{$i$, $j$}
+  \If {$i < 0$ or $j < 0$}
+    \State \textbf{error()}
+  \EndIf
+  \State $cost \leftarrow 1$
+  \If {$X_{i}$ == $Y_{j}$}
+    \State \textbf{return $0$}
+  \Else
+    \State $c1 \leftarrow OLCS_{1}(i, j-1)$
+    \State $c2 \leftarrow OLCS_{1}(i-1, j)$
+    \State $c3 \leftarrow OLCS_{1}(i-1, j-1) + cost$
+    \State \textbf{return $max(c_{1}, c_{2}, c_{3})$}
+  \EndIf
+\EndProcedure
+\Statex
+\end{algorithmic}
+\vspace{-0.4cm}%
+\end{algorithm}
+
+\vspace{-0.2cm}%
+\alglanguage{pseudocode}
+\begin{algorithm}[h]
+\small
+\caption{LCS Traceback}
+\label{Algorithm:lcs_traceback}
+\textbf{Input: $X=(x_{1}x_{2}...x_{m})$, $Y=(y_{1}y_{2}...y_{n})$} \\
+\textbf{Output:} a subsequence common to $X$ and $Y$ having maximal length
+\begin{algorithmic}[1]
+\Procedure{$\mathbf{LCS-TRACEBACK}$}{$X$, $Y$}
+  \State $i \leftarrow length(X) - 1$
+  \State $j \leftarrow length(Y) - 1$
+  \State $S \leftarrow \emptyset$
+  \While { $i >= 0$ and $j >= 0$ }
+    \If {$X_{i} == Y_{j}$}
+      \State append $X_{i}$ to $S$
+    \ElsIf {$LCS(i-1, j) > LCS(i, j-1)$}
+      \State $i \leftarrow i + 1$
+    \Else
+      \State $j \leftarrow j + 1$
+    \EndIf
+  \EndWhile
+  \State \textbf{return $S$}
+\EndProcedure
+\Statex
+\end{algorithmic}
+\vspace{-0.4cm}%
+\end{algorithm}
+
+\section{Knuth Morris Pratt String Matching}
+
+TODO the recursive version
+
+Original iterative version
+
+Prefix-suffix function (PS)
+
+Failure function (FF)
+
+
+\section{Arora}
+
+exponential relationship

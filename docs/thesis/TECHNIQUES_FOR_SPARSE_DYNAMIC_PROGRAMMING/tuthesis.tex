@@ -1,0 +1,90 @@
+\documentclass[12pt]{tuthesis}
+\def\dsp{\def\baselinestretch{2.0}\large\normalsize}
+%If you want double-spacing, uncomment this line
+%\dsp 
+%
+%Read the READIT file!!!!
+%
+\usepackage{amsmath}
+\usepackage{amscd}
+%\usepackage{algorithmic}
+%\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\usepackage{algorithmicx}
+\usepackage[ruled]{algorithm}
+\usepackage{algpseudocode}
+%\usepackage{algpseudocode}
+\setlength{\oddsidemargin}{.75in}
+\setlength{\evensidemargin}{.75in}
+\setlength{\textwidth}{5.5in}
+\begin{document}
+
+%% Declarations for Front Matter
+
+\title{TECHNIQUES FOR SPARSE DYNAMIC PROGRAMMING WITH APPLICATIONS TO ARORA'S TRAVELING SALESMAN PROBLEM ALGORITHM}
+\author{Benjamin Garrett}
+\degreeyear{August, 2021}
+\degree{DOCTOR OF PHILOSOPHY}
+\chair{Dr. Richard Beigel}
+\field{Computer & Information Sciences}
+\campus{}
+\maketitle
+
+\begin{frontmatter}
+
+\copyrightpage
+
+\begin{abstract}
+
+Dynamic programming...
+
+\end{abstract}
+
+\begin{acknowledgements}
+Many thanks are due to...
+\end{acknowledgements}
+
+\begin{dedication}\Large
+To Anand and Aarav.
+\end{dedication}
+
+\tableofcontents
+
+\listoffigures
+
+\listoftables
+
+\end{frontmatter}
+
+\newtheorem{notation}{Notation}[chapter]
+\newtheorem{rem}{Remark}[chapter]
+\newtheorem{lem}{Lemma}[chapter]
+\newtheorem{cor}{Corollary}[chapter]
+\newtheorem{tem}{Theorem}[chapter]
+\newtheorem{prop}{Proposition}[chapter]
+\newtheorem{example}{Example}[chapter]
+\newtheorem{def1}{Definition}[chapter]
+
+\newtheorem{obs}{Observation}[chapter]
+\newtheorem{conj}{Conjecture}[chapter]
+
+\include{intro}
+\include{background}
+\include{arora}
+\include{lru}
+\include{nri}
+\include{nru}
+\include{conclusions}
+\include{mybibliography}
+
+\nocite{*}
+%\bibliography{mybibliography}
+%\bibliographystyle{plain}
+
+%\appendix
+%\chapter{Some Ancillary Stuff}
+%Ancillary material should be put in appendices, which appear after the
+%bibliography. 
+\bibliographystyle{plain}
+\bibliography{mybibliography.bib}
+\end{document}

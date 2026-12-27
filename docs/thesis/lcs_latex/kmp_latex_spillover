@@ -1,0 +1,6 @@
+$$
+next[j] =\begin{cases}
+  \text{f[j]}, & \text{if $P[j]$ $\neq$ $P[f][j]]$}\\
+  \text{next[f[j]]}, & \text{if $P[j]$ $=$ $P[f[j]]$}
+		 \end{cases}
+$$

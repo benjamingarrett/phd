@@ -1,0 +1,32 @@
+
+\chapter{BACKGROUND AND CONVENTIONS}
+
+\section{Cache Replacement Policies}
+
+Unless otherwise stated we assume $n$ refers to the problem instance size with respect to some problem $P$, and we assume $C_{S}$ refers to the cache size used with respect to some cache replacement strategy $S$.
+
+\begin{def1}
+A {\bf cache miss} happens when a memoized procedure consults the cache and does not find the desired key therein.
+\end{def1}
+
+\begin{def1}
+{\bf $M_S(P)$} denotes the number of cache misses encountered when solving problem $P$ using cache replacement strategy $S$.
+\end{def1}
+
+\begin{def1}
+We let {\bf $\hat{C}_{S}(P)$} denote the {\bf critical cache size} for problem $P$ using cache replacement strategy $S$, which is the smallest cache size for which the only cache misses that occur when solving $P$ using strategy $S$ are those not due to eviction of previously inserted keys.
+\end{def1}
+
+An intuitive perspective on the notion of the critical cache size is that is a measure of how many total subproblems are encountered when solving $P$ using $S$.
+
+\section{Approximation Algorithms}
+
+In this section we intend to establish terminology for evaluating algorithmic approaches here, the five categories in Gary & Johnson and say what is the case for TSP with and without triangular inequality. Five categories: $R_{min}(capital PI) = 1$ with difference guarantee; $R_{min}(capital PI) = 1$ fully polynomial scheme; $R_{min}(capital PI) = 1$ polynomial scheme; $1 < R_{min}(capital PI) < infinity$; $R_{min}(capital PI) = infinity$.
+
+In order to discuss the results of approximation methods, a measure of solution quality is needed. For our purposes, solution quality is measured by determining the difference in length between the obtained solution and the optimal solution. We use $OPT(I)$ to denote the quality associated with an optimal solution for a given problem, and $ALG(I)$ to denote the quality produced by the approximation algorithm under consideration. Ideally we would like to provide a guarantee that $ALG(I) <= alpha OPT(I)$ where $alpha >= 1$ and $alpha$ is as close to unity as possible. The I above denotes any instance of the optimization problem being solved. In this context, we refer to $alpha$ as the approximation factor. Often approximation factors are stated as percentages. For example, if we solve a problem instance for which $ALG(I) = alpha OPT(I)$ where $alpha = 1.05$ then we say we've solved instance to within 105 percent of optimality. Approximation factors may depend only on some constant factor inherent in the approximation algorithm being used. In this case we represent the approximation factor as $alpha = (1 + epsilon)$ where $epsilon > 0$ . In the case of a (1+epsilon)-approximation algorithm, we call such an algorithm a polynomial time approximation scheme, PTAS. If an algorithm is polynomial in n and $1/epsilon$ then we call such an algorithm a fully polynomial time approximation scheme, FPTAS. This is one of the best scenarios for approximation algorithms. Other less favorable situations exist where the approximation factor, $alpha$ , may be some function of $n$, where $n$ is the size of the instance. Note that Arora's algorithm is a PTAS and not a FPTAS, since it is not polynomial in $1/epsilon$. {TODO explain this better}
+
+\section{Dynamic Programming and Memoization}
+
+Using a storage table can drastically accelerate the run time of a combinatorial optimization solver, if subproblems are repeatedly encountered. Close attention must be paid to the efficiency of the storage and retrieval techniques used to implement memoization. Dynamic programming and memoization are both techniques for solving problems that can be broken up into subproblems. They make use of a table for the purpose of storing the results of intermediate subproblems. After the table is filled, the algorithm makes a second pass over the table in order to generate the overall solution to the problem. In dynamic programming the table is filled bottom-up until full.
+
+Memoization, instead, stores the results of subproblems as they are solved. This strategy can be advantageous if the total number of subproblems is much greater than the number that are likely to be encountered in a given solution attempt. This is what happens in the case of Arora's algorithm. We need not (and cannot) store the cost associated with every subproblem can could exist, but instead we store the costs of subproblems only if they are encountered.

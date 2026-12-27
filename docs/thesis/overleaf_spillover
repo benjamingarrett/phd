@@ -1,0 +1,107 @@
+See double buffering and their relation to compilers, and mention this during LRU.
+
+\subsection{LRU Variants}
+
+Cache oblivious algorithms or optimal cache-oblivious algorithm
+
+See Harald Prokop. "Cache-Oblivious Algorithms" Master's thesis, MIT. 1999.
+The idea (and name) for cache-oblivious algorithms was conceived by Charles E. Leiserson as early as 1996 and first
+published by Harald Prokop in his master's thesis at MIT in 1999.
+
+Paul V. Bolotoff. "Functional Principles of Cache Memory". 2007.
+
+Hong-Tai Chou and David J. Dewitt. An Evaluation of Buffer Management Strategies for Relational Database Systems. VLDB,
+1985.
+
+An Efficient Simulation Algorithm for Cache of Random Replacement Policy
+
+Ramakrishna Karedia, J. Spencer Love, and Bradley G. Wherry. Caching Strategies to Improve Disk System Performance.
+In Computer, 1994.
+
+Bilal, Muhammad, et al. "A Cache Management Scheme for Efficient Content Eviction and Replication in Cache Networks"
+IEEE Access.
+
+Background about caching, aka cache replacement algorithms, aka cache replacement policies
+
+tardos book about lru
+
+Least Recently Used LRU
+Time aware LRU (TLRU)
+Segmented (SLRU)
+
+FIFO
+LIFO
+Most Recently Used (MRU)
+Pseudo-L
+
+CRU
+Random Replacement
+Least-Frequently Used (LFU)
+LFU with Dynamic Aging (LFUDA)
+Low Inter-reference Recency Set (LIRS)
+Adaptive Replacement Cache (ARC)
+Clock with Adaptive Replacement (CAR)
+Multi Queue (MQ) caching algorithm
+
+
+=======from inntroduction=======
+
+Our proposed cache replacement policy, known as Not Recently Used (NRU), provides a guaranteed lower bound on the relative or absolute usage age of evicted items (we refer to this as the \textit{freshness} or \textit{recency} guarantee), and it provides a guaranteed upper bound on the load factor of the cache for the given recency bound. We obtain empirical results, first, using LRU on six different optimization problems (Fibonacci, KMP, LCS, Levenshtein distance, Needleman-Wunsch algorithm for sequence alignment, TSP), in terms of cache misses as a function of problem size and in terms of the cache misses as a function of cache size. For the Fibonacci problem, KMP, and LCS we present modified versions which exploit the eviction guarantees of LRU and NRU, thereby allowing them to solve instances using reduced cache memory without prohibitively worsening run time performance, as measured by cache miss growth. We then perform the same experiments using three variants of our NRU algorithm (NRI, NRU Absolute, and NRU Relative), and show that for all problem scenarios investigated, NRU performs at least as good as LRU, often better. 
+
+This dissertation tackles two separate challenges. The first one involves attempting to implement a well known polynomial time approximation scheme for the Euclidean Traveling Salesman problem, due to Sanjeev Arora, in the hopes of crafting it into a practical tool. Given the constant factors inherent in Arora's algorithm it has been a long standing open question whether or not this is possible. Our implementation has the ability to provide faster approximate solutions or high quality solutions, depending the configuration options chosen. In Arora's original description of his PTAS several parameter choices are left open, such as how many portal points to set along partition borders, which shifts of the data points to apply before partitioning, and which partitioning strategy to employ. We explore the effect of changing these parameters on run times and solution quality. 
+
+The second challenge investigated in this thesis involves providing a novel cache replacement algorithm capable of guaranteeing the minimum eviction age of all items across a sequence of insertions and updates to a cache, while keeping memory overhead to a minimum and preserving the amortized fast run times that modern caches enjoy. We compare the performance of our caching algorithm to that of LRU by performing experiments on memoized versions of several optimization problems.
+
+================================
+
+\section{Dynamic Programming}
+
+contrast between memoization and dynamic programming --> mention constant factor improvement when number of subproblems is under threshold
+
+aho hopcroft ullman design analysis of algorithms discuss dynamic programming
+
+Using a storage table can drastically accelerate the run time of a combinatorial optimization solver, if subproblems are repeatedly encountered. Close attention must be paid to the efficiency of the storage and retrieval techniques used to implement memoization. Dynamic programming and memoization are both techniques for solving problems that can be broken up into subproblems. They make use of a table for the purpose of storing the results of intermediate subproblems. After the table is filled, the algorithm makes a second pass over the table in order to generate the overall solution to the problem. In dynamic programming the table is filled bottom-up until full.
+
+
+============================
+
+
+\section{Determining $aN$}
+
+The maximum number of items per timestamp, $aN$, determines the threshold for when the current timestamp must take on a successive value, thereby establishing a distinction between items that have just been accessed/inserted and the rest of the items. Given $d$ recent timestamps and $N$ table entries in order to arrive at the optimal value for $a$, we can consider two extremes first. If we only allocated one item per timestamp, the load factor would be excessively low. Although a number of different choices for $a$ will yield a functioning cache, we find that the default value should be:
+\begin{equation} \label{a_determination}
+    a = \frac{ \lceil N / d \rceil - 1 }{ N }
+\end{equation}
+\noindent We prefer the maximum items per timestamp to be an integer, and we note that checking whether the expression for $a$ in equation \ref{a_determination} results in an integer is hard in practice\footnote{For arbitrary floating point values of $a$ and $N$, any truly exhaustive test of whether $aN$ is an integer must confront issues of round-off error.}. Therefore, when determining the maximum number of items per timestamp $aN$, it's more useful to bound it as:
+\begin{equation} \label{aN_determination}
+    aN \leq \lceil N / d \rceil - 1 
+\end{equation}
+\noindent If we're tracking the timestamp counts for $d$ timestamps, we don't want all $N$ items in the cache to have timestamps that have only $d$ different values. That's because the remaining $\kappa - d$ timestamp(s) would go unused, therefore we avoid choosing $aN \geq \lceil N / d \rceil$. On the other hand, choosing $aN$ much lower than $\lceil N / d \rceil - 1$ would fail to exploit the potential load factor that's possible for the given cache size $N$, thereby yielding weaker freshness performance guarantees than what can be achieved.
+
+\section{Invalid parameter scenarios}
+
+There are certain invalid parameter choices, and we examine these scenarios in this section. Consider the case when $N = 16$, $\kappa = 5$, $d = 4$. According to the optimal value of $aN$ discussed above, we have $aN = 3$. We notice that these parameter choices yield
+\begin{equation} \label{phi_example_1}
+    \phi = -0.1875
+\end{equation}
+\begin{equation} \label{phi_n_example_1}
+    \phi N = -3 
+\end{equation}
+\noindent Any non-positive freshness guarantee indicates an anomaly. In the case of these parameter choices, as items are inserted, a situation arises when $S_{t} = 3$ for all $0 \leq t \leq \kappa$. At this point the algorithm has no way to determine which timestamp has the fewest number of items, and undefined behavior results. Contrast this with the case when $N = 16$, $\kappa = 3$, $d = 2$, which yields $aN = 7$, and $\phi N = 5$. In this latter case the algorithm always has a clear choice of successive timestamp value as items are inserted.
+
+To generalize this phenomenon, when $d = \kappa - 1$, the largest cache size for which $\phi \leq 0$ is $N = \kappa d$. When $N \leq \kappa d$ and $N$ mod $\kappa = 0$ then $\phi = 0$, because all timestamp counts become equal when the cache is full. For certain cache sizes when $N < \kappa d$, we sometimes find $\phi < 0$. The smallest such case is $N = 4$, $\kappa = 3$, $d = 2$, which yields $\phi N = -1$. Under this configuration, $aN = 1$, and a point is reached when there are three items in the cache and all timestamp counts are $1$. When the fourth item is inserted, if a collision occurs the cache eviction policy tries to find a candidate for eviction, despite the cache not being full. No eviction should be warranted, but it attempts eviction anyway, because the current timestamp has count equal to $aN$. However, all the other timestamp counts equal $aN$, so the eviction attempt has undefined behavior. Therefore, the freshness guarantees risk being compromised again and the load factor suffers as well. Therefore when $N < \kappa d$ and $a \kappa < 1$ then $\phi < 0$, because all timestamps become equal but the cache doesn't reach capacity.
+
+\section{Implementation Considerations}
+
+In creating a caching module capable of conducting experiments on memoized versions of the algorithms discussed in this project, we designed the module to be completely data type agnostic in size of both keys and values being stored. 
+
+The memory overhead needed for timestamp administration as well as marking table slots as deleted/empty can be as low as three bits per table entry. Contrast this with the overhead associated with most implementations of LRU, which either suffer a run time hit proportional to the logarithm of the table size or suffer a memory hit proportional to the size of the table.
+
+When choosing how to determine hash values for items, we found MurmurHash to perform well both in terms of speed and collision avoidance. We opted to truncate hash values by masking with the AND operator instead of using modulus, because we noticed a slightly improvement in run time performance. In experimental trials we pass $a$ as a float even though that makes it hard to test whether $aN$ is an integer. An improvement would be to pass $aN$ as a single value instead. This design decision requires $N$ to be a power of $2$ as a workaround for passing $a$ as a float.
+
+\section{Parameter Constraints and Tradeoffs}
+
+There are trade-offs between recency, the amortized speed of insertions and lookups, and memory overhead. Those concrete performance measures are affected quantitatively by how one chooses $N$, $\kappa$, $d$, and $a$. As $\alpha \rightarrow 1$, insertion times degrade considerably. We implement FFRU using cuckoo hash tables, which preserves the constant time lookup guarantee. However, the trade-off of this choice is that the degradation in insertion speed is not graceful\footnote{It is commonly known that linear probe hash tables degrade gracefully in both insertion and lookup speed from O(1) to O(n) time.}. When using cuckoo hash tables we require $\alpha$ to be maintained below a suitable threshold in order to avoid insertion failure due to excessive table rebuilding. In practice we have observed that when using four cuckoo tables, i.e. $k = 4$, and a well chosen hash function, we are able to support load factors as high as $0.9960$ without incurring insertion failure due to excessive cuckoo table rebuilds.
+
+
+

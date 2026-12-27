@@ -1,0 +1,48 @@
+\chapter{FIGURE PLACEMENT}
+
+Below are some figure placement examples.
+
+\begin{figure}[h]
+\setlength{\unitlength}{1pc}
+\parbox{2.5in}{
+\begin{center}
+\begin{picture}(10,10)(0,0)%\thicklines
+\put(2,1){\circle*{.3}}
+\put(2,1){\vector(1,1){6.85}}\put(2,1){\vector(1,0){6.85}}
+\put(2,8){\circle*{.3}}\put(2,8){\vector(1,-1){6.85}}
+\put(2,8){\vector(1,0){6.85}}
+\put(9.1,8){\circle*{.3}}
+\put(9.1,1){\circle*{.3}}
+\put(0,9){Input}\put(1,7.7){$0$}\put(4.8,8.5){$1-\epsilon_1$}\put(9,9){Output}
+\put(9.7,7.7){$0$}
+\put(1,.7){$1$}\put(4.5,1.5){$1-\epsilon_2$}\put(9.7,.7){$1$}
+\put(2.65,3){$\epsilon_2$}\put(4.4,6){$\epsilon_1$}
+\end{picture}
+\caption{A first figure.}
+\end{center}
+}
+\end{figure}
+
+
+\begin{figure}
+\setlength{\unitlength}{.5in}
+\parbox{4in}{
+\begin{center}
+\begin{picture}(7,5)(-1.5,-1)\thicklines
+\put(-1,0){\line(1,0){7}}\put(0,-1){\line(0,1){4}}
+\put(6,0){$x$}\put(-.2,3.1){$F_X(x)$}
+\put(1,0){\line(0,1){.1}}\put(3,0){\line(0,1){.1}}
+\put(0,.9){\line(1,0){.1}}\put(0,1.68){\line(1,0){.1}}\put(0,2.2){\line(1,0){.1}}
+%\put(-1,.4){\line(1,0){.75}}
+\put(0,.4){\line(1,0){1}}
+\put(1,.9){\line(5,2){2}}\put(3,2.15){\line(1,0){3}}
+\put(-.2,.4){\small$\frac{1}{8}$}
+\put(-.2,.9){\small$\frac{1}{4}$}\put(-.2,1.68){\small$\frac{7}{8}$}\put(-.2,2.2){\small$1$}
+\put(0,.4){\circle*{.1}}\put(1,.9){\circle*{.1}}\put(3,2.15){\circle*{.1}}
+\put(.95,-.3){\small$1$}\put(2.95,-.3){\small$3$}
+\end{picture}
+\caption{A second figure.}
+\end{center}
+}
+\end{figure}
+
